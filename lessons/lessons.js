@@ -897,5 +897,31 @@ window.LESSONS = [
     "title": "Thiết kế Key-Value Store phân tán",
     "description": "Bên trong NoSQL: LSM tree và SSTable, tombstone, CAP và PACELC, quorum và tunable consistency, consistent hashing với virtual node, gossip protocol, last write wins và vector clock.",
     "readTime": "17 phút đọc"
+  },
+  {
+    "id": "dg-01",
+    "path": "system-design/diagram/dg-01.html",
+    "khoa": "System Design",
+    "khoaSlug": "system-design",
+    "lop": "Diagram",
+    "lopSlug": "diagram",
+    "lopOrder": 4,
+    "order": 1,
+    "title": "Use case diagram và các đường nối",
+    "description": "Boundary, actor, use case và 4 loại đường nối: association, include, extend, generalization; hướng mũi tên, phân biệt include/extend và cách vẽ đúng nghiệp vụ.",
+    "readTime": "10 phút đọc"
+  },
+  {
+    "id": "dg-02",
+    "path": "system-design/diagram/dg-02.html",
+    "khoa": "System Design",
+    "khoaSlug": "system-design",
+    "lop": "Diagram",
+    "lopSlug": "diagram",
+    "lopOrder": 4,
+    "order": 2,
+    "title": "Class diagram và 6 loại mũi tên",
+    "description": "Đọc class box UML, ngữ pháp đường nối (nét, đầu, hướng) và 6 quan hệ: inheritance, realization, composition, aggregation, association, dependency; bội số và cách phân biệt.",
+    "readTime": "9 phút đọc"
   }
 ];

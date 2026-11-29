@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Use Case Diagram</title>
+<meta name="description" content="Boundary, actor, use case và 4 loại đường nối: association, include, extend, generalization; hướng mũi tên, phân biệt include/extend và cách vẽ đúng nghiệp vụ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#101418; --panel:#181d23; --line:#2b333c; --ink:#e6ebf0; --ink-dim:#94a1ae;
+    --abs:#60a5fa; --enc:#5eead4; --bad:#fb7185; --sdk:#f5a524; --key:#c084fc;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.6;padding:0 0 60px;overflow-x:hidden}
+  .wrap{max-width:860px;margin:0 auto;padding:0 16px}
+  header{padding:48px 16px 20px;text-align:center;max-width:900px;margin:0 auto}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:14px}
+  h1{font-size:clamp(26px,5.6vw,40px);font-weight:800;letter-spacing:-.01em;max-width:720px;margin:0 auto 14px;line-height:1.2}
+  h1 .a{color:var(--abs)} h1 .b{color:var(--enc)}
+  .lead-sub{color:var(--ink-dim);font-size:15px;max-width:620px;margin:0 auto}
+  .fig{margin:24px 0 22px}
+  .fig-card{background:#fff;border-radius:20px;padding:22px 24px;box-shadow:0 14px 36px rgba(0,0,0,.35);color:#1e293b}
+  @media (max-width:520px){.fig-card{padding:12px 8px;border-radius:14px}}
+  .fig-card svg.diagram{width:100%;height:auto;display:block;font-family:'Inter',sans-serif}
+  .fig-cap{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-dim);letter-spacing:.06em;text-align:center;margin-top:10px}
+  .cls{fill:#fff;stroke:#334155;stroke-width:2}
+  .sep{stroke:#334155;stroke-width:1.5}
+  .cname{font-size:16px;font-weight:700;fill:#1e293b}
+  .cname.it,.mem.it{font-style:italic}
+  .stereo{font-size:12px;font-weight:600;fill:#7c3aed;font-family:'JetBrains Mono',monospace}
+  .mem{font-size:13.5px;fill:#1e293b;font-family:'JetBrains Mono',monospace}
+  .mem.ul{text-decoration:underline}
+  .rel{fill:none;stroke:#334155;stroke-width:2}
+  .rel.dash{stroke-dasharray:8 6}
+  .mult{font-size:14px;font-weight:700;fill:#ea580c;font-family:'JetBrains Mono',monospace}
+  .rlabel{font-size:13px;font-weight:600;fill:#475569;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+  section{padding:40px 0;border-top:1px solid var(--line)}
+  .tag{font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:10px}
+  h2{font-size:22px;font-weight:700;margin-bottom:10px;line-height:1.3}
+  .c-abs{color:var(--abs)} .c-enc{color:var(--enc)} .c-bad{color:var(--bad)} .c-sdk{color:var(--sdk)} .c-key{color:var(--key)}
+  p.desc{color:var(--ink-dim);font-size:14.5px;margin-bottom:16px;max-width:680px}
+  p.desc b{color:var(--ink)}
+  code{font-family:'IBM Plex Mono',monospace;font-size:12.5px;background:rgba(255,255,255,.05);padding:1px 5px;border-radius:4px}
+  .list-lbl{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin:18px 0 10px}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+  @media (max-width:560px){.compare{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .card h3{font-family:'IBM Plex Mono',monospace;font-size:13px;margin-bottom:10px;letter-spacing:.04em}
+  .card.abs{border-top:2px solid var(--abs)} .card.abs h3{color:var(--abs)}
+  .card.enc{border-top:2px solid var(--enc)} .card.enc h3{color:var(--enc)}
+  .card.sdk{border-top:2px solid var(--sdk)} .card.sdk h3{color:var(--sdk)}
+  .card.bad h3{color:var(--bad)} .card.good h3{color:var(--enc)}
+  .card ul{padding-left:18px;font-size:13px;color:var(--ink-dim)}
+  .card ul li{margin-bottom:6px} .card ul li b{color:var(--ink);font-weight:600}
+  .formula{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink);background:#000;border:1px solid var(--line);padding:9px 11px;border-radius:6px;margin-bottom:12px;display:block;white-space:pre;overflow-x:auto;line-height:1.55}
+  .formula .c{color:#6b7785} .formula .k{color:var(--key)} .formula .e{color:var(--bad)} .formula .g{color:var(--enc)}
+  .chain{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-bottom:8px}
+  .chain-step{flex:1 1 160px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+  .chain-step .n{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--sdk);letter-spacing:.08em;margin-bottom:6px}
+  .chain-step h4{font-size:14px;margin-bottom:6px}
+  .chain-step p{font-size:12.5px;color:var(--ink-dim)}
+  .danger-list{display:flex;flex-direction:column;gap:8px}
+  .danger-list .row{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-size:13.5px}
+  .danger-list .ic{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:700;font-family:'IBM Plex Mono',monospace}
+  .ic.bad{background:rgba(251,113,133,.14);color:var(--bad)}
+  .ic.good{background:rgba(94,234,212,.12);color:var(--enc)}
+  .ic.key{background:rgba(192,132,252,.14);color:var(--key)}
+  .ic.sdk{background:rgba(245,165,36,.14);color:var(--sdk)}
+  .danger-list .row span.dim{color:var(--ink-dim)}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:18px;border:1px solid var(--line)}
+  th,td{text-align:left;padding:10px 12px;border:1px solid var(--line);vertical-align:top}
+  th{font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-dim);background:var(--panel)}
+  td.k{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink);white-space:nowrap}
+  .tbl{overflow-x:auto}
+  footer{text-align:center;padding:40px 20px 0;color:var(--ink-dim);font-size:12.5px;font-family:'IBM Plex Mono',monospace}
+  footer b{color:var(--ink)}
+
+  .uc{fill:#ecfdf5;stroke:#16a34a;stroke-width:2.2}
+  .uc.alt{fill:#fff7ed;stroke:#ea580c}
+  .uc.gen{fill:#eff6ff;stroke:#3b82f6}
+  .uctext{font-size:14px;font-weight:600;fill:#1e293b}
+  .actor{fill:none;stroke:#1e293b;stroke-width:2.2;stroke-linecap:round}
+  .alabel2{font-size:14px;font-weight:700;fill:#1e293b}
+  .boundary{fill:#f8fafc;stroke:#64748b;stroke-width:2}
+  .btitle{font-size:15px;font-weight:800;fill:#334155;letter-spacing:.02em}
+  .stereo2{font-size:13px;font-weight:600;fill:#7c3aed;font-family:'JetBrains Mono',monospace;paint-order:stroke;stroke:#fff;stroke-width:5px}
+  .sysbox{fill:#f1f5f9;stroke:#334155;stroke-width:2}
+</style>
+
+<!-- sdn:head -->
+  <meta name="lesson:id" content="dg-01">
+  <meta name="lesson:title" content="Use case diagram và các đường nối">
+  <meta name="lesson:description" content="Boundary, actor, use case và 4 loại đường nối: association, include, extend, generalization; hướng mũi tên, phân biệt include/extend và cách vẽ đúng nghiệp vụ.">
+  <meta name="lesson:order" content="1">
+  <meta name="lesson:khoa" content="System Design">
+  <meta name="lesson:lop" content="Diagram">
+  <meta name="lesson:lop-order" content="4">
+  <meta name="lesson:read-time" content="10 phút đọc">
+  <meta name="lesson:source" content="">
+  <link rel="stylesheet" href="../../../assets/shell.css">
+<!-- /sdn:head -->
+</head>
+<body>
+<!-- sdn:bar -->
+<nav class="sdn-bar" aria-label="Điều hướng"><a class="sdn-brand" href="../../../index.html">System Design Notes</a><span class="sdn-crumbs"><a href="../../../index.html">Category</a><span>›</span><a href="../../../index.html#/system-design">System Design</a><span>›</span><a href="../../../index.html#/system-design/diagram">Diagram</a></span></nav>
+<!-- /sdn:bar -->
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <marker id="m-open" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L13,7 L1,13" fill="none" stroke="#334155" stroke-width="2"/></marker>
+  <marker id="m-tri" viewBox="0 0 18 18" refX="17" refY="9" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L17,9 L1,17 z" fill="#fff" stroke="#334155" stroke-width="2"/></marker>
+  <marker id="m-dia-o" viewBox="0 0 26 14" refX="1" refY="7" markerWidth="26" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,7 L13,1 L25,7 L13,13 z" fill="#fff" stroke="#334155" stroke-width="2"/></marker>
+  <marker id="m-dia-f" viewBox="0 0 26 14" refX="1" refY="7" markerWidth="26" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,7 L13,1 L25,7 L13,13 z" fill="#334155" stroke="#334155" stroke-width="2"/></marker>
+</defs></svg>
+
+<header>
+  <div class="eyebrow">Diagram · UML · Phân tích yêu cầu</div>
+  <h1><span class="a">Use case diagram</span> và <span class="b">các đường nối</span></h1>
+  <div class="lead-sub">Ai dùng hệ thống, để làm gì. Bốn loại đường nối, trong đó include và extend là cặp hay bị vẽ ngược hướng nhất.</div>
+  <div class="fig"><div class="fig-card"><svg class="diagram" viewBox="0 0 1100 680" role="img" aria-label="Use case diagram quán cà phê có đủ 4 loại đường nối"><rect class="boundary" x="200" y="20" width="680" height="640" rx="16"/>
+<text class="btitle" x="220" y="48">Cafe order system</text>
+<ellipse class="uc " cx="400" cy="100" rx="96" ry="32"/><text class="uctext" x="400" y="105" text-anchor="middle">Xem menu</text>
+<ellipse class="uc " cx="400" cy="230" rx="112" ry="32"/><text class="uctext" x="400" y="235" text-anchor="middle">Order đồ uống</text>
+<ellipse class="uc alt" cx="700" cy="130" rx="96" ry="32"/><text class="uctext" x="700" y="135" text-anchor="middle">Order bánh</text>
+<ellipse class="uc " cx="700" cy="300" rx="96" ry="32"/><text class="uctext" x="700" y="305" text-anchor="middle">Pha chế</text>
+<ellipse class="uc " cx="400" cy="390" rx="96" ry="32"/><text class="uctext" x="400" y="395" text-anchor="middle">Thanh toán</text>
+<ellipse class="uc gen" cx="300" cy="530" rx="86" ry="32"/><text class="uctext" x="300" y="535" text-anchor="middle">Trả tiền mặt</text>
+<ellipse class="uc gen" cx="495" cy="530" rx="86" ry="32"/><text class="uctext" x="495" y="535" text-anchor="middle">Trả bằng ví</text>
+<ellipse class="uc " cx="710" cy="430" rx="86" ry="32"/><text class="uctext" x="710" y="435" text-anchor="middle">Chấm công</text>
+<ellipse class="uc " cx="720" cy="600" rx="90" ry="32"/><text class="uctext" x="720" y="605" text-anchor="middle">Gửi hoá đơn</text>
+<g class="actor"><circle cx="90" cy="214" r="12"/><path d="M90,226 V260 M70,238 H110 M90,260 L74,286 M90,260 L106,286"/></g><text class="alabel2" x="90" y="308" text-anchor="middle">Customer</text>
+<g class="actor"><circle cx="990" cy="154" r="12"/><path d="M990,166 V200 M970,178 H1010 M990,200 L974,226 M990,200 L1006,226"/></g><text class="alabel2" x="990" y="248" text-anchor="middle">Barista</text>
+<g class="actor"><circle cx="990" cy="354" r="12"/><path d="M990,366 V400 M970,378 H1010 M990,400 L974,426 M990,400 L1006,426"/></g><text class="alabel2" x="990" y="448" text-anchor="middle">Staff</text>
+<rect class="sysbox" x="915" y="570" width="150" height="62" rx="8"/><text class="stereo" x="990.0" y="592" text-anchor="middle">«system»</text><text class="alabel2" x="990.0" y="614" text-anchor="middle">Notification</text>
+<path class="rel" d="M112.0,238.0 L345.2,126.3"/>
+<path class="rel" d="M112.0,238.0 L288.5,233.1"/>
+<path class="rel" d="M112.0,238.0 L348.7,362.9"/>
+<path class="rel dash" d="M400.0,198.0 L400.0,132.0" marker-end="url(#m-open)"/><text class="stereo2" x="400.0" y="167.0" text-anchor="middle">«include»</text>
+<path class="rel dash" d="M632.1,152.6 L472.9,205.7" marker-end="url(#m-open)"/><text class="stereo2" x="552.5" y="167.2" text-anchor="middle">«extend»</text>
+<path class="rel dash" d="M621.4,281.6 L486.7,250.2" marker-end="url(#m-open)"/><text class="stereo2" x="554.1" y="287.9" text-anchor="middle">«include»</text>
+<path class="rel dash" d="M400.0,358.0 L400.0,262.0" marker-end="url(#m-open)"/><text class="stereo2" x="400.0" y="310.0" text-anchor="middle">«include»</text>
+<path class="rel" d="M322.1,499.1 L377.8,421.1" marker-end="url(#m-tri)"/>
+<path class="rel" d="M473.9,499.0 L421.2,421.2" marker-end="url(#m-tri)"/>
+<path class="rel dash" d="M561.0,550.5 L652.3,578.9" marker-end="url(#m-open)"/><text class="stereo2" x="606.6" y="586.7" text-anchor="middle">«include»</text>
+<path class="rel" d="M966.0,178.0 L756.4,274.1"/>
+<path class="rel" d="M990,252 V338" marker-end="url(#m-tri)"/>
+<path class="rel" d="M966.0,378.0 L785.5,414.7"/>
+<path class="rel" d="M810.0,600.5 L915.0,601.0"/></svg></div><div class="fig-cap">Quán cà phê · xanh lá: use case thường · cam: use case mở rộng (extend) · xanh dương: use case con (generalization)</div></div>
+</header>
+<div class="wrap">
+
+  <section>
+    <div class="tag">01. Use case diagram dùng để làm gì</div>
+    <h2 class="c-abs">Ai dùng hệ thống, để làm được việc gì</h2>
+    <p class="desc">Use case diagram thuộc nhóm <b>behavioral diagram</b> của UML: nó mô tả hệ thống <b>từ bên ngoài nhìn vào</b>, gồm những vai trò nào tương tác với hệ thống và mỗi vai trò làm được hành động gì. Nó không nói hệ thống làm thế nào bên trong.</p>
+    <div class="compare">
+      <div class="card abs"><h3>HAI MỤC ĐÍCH CHÍNH</h3><ul><li><b>Xác nhận đã hiểu đúng nghiệp vụ</b> với khách hàng trước khi thiết kế database hay viết code.</li><li><b>Tóm tắt requirement bằng hình</b>: một bản overview thay cho nhiều trang chữ.</li><li>Trong mô hình kiến trúc 4+1, đây là góc nhìn <b>Scenario</b> ở trung tâm: các diagram khác đều phải phục vụ những use case này.</li></ul></div>
+      <div class="card bad"><h3>KHÔNG DÙNG ĐỂ</h3><ul><li>Vẽ <b>trình tự</b> các bước (đó là activity hoặc sequence diagram).</li><li>Mô tả màn hình, API hay bảng database.</li><li>Chứa chi tiết xử lý: phần đó nằm trong tài liệu đặc tả functional requirement.</li></ul></div>
+    </div>
+    <div class="danger-list">
+      <div class="row"><span class="ic sdk">!</span><div>Sai lầm hay gặp: nhận đề là lao vào thiết kế bảng <code>product</code>, <code>order</code>, <code>payment</code> rồi làm CRUD. Đến lúc demo mới thấy luồng không khớp nghiệp vụ, phải vá bằng hàng loạt <code>if-else</code>. Vẽ use case trước là cách rẻ nhất để phát hiện hiểu sai.</div></div>
+      <div class="row"><span class="ic key">BA</span><div>Trong dự án thực tế, use case diagram thường do <b>BA</b> vẽ; Solution Architect cần đọc hiểu được và vẽ được khi không có BA.</div></div>
+    </div>
+  </section>
+  <section>
+    <div class="tag">02. Bốn nhóm thành phần</div>
+    <h2 class="c-enc">Boundary, actor, use case và đường nối</h2>
+    <div class="fig"><div class="fig-card"><svg class="diagram" viewBox="0 0 600 175" role="img"><rect class="boundary" x="170" y="20" width="260" height="140" rx="14"/>
+<text class="btitle" x="186" y="148">Hệ thống</text>
+<ellipse class="uc " cx="300" cy="70" rx="110" ry="32"/><text class="uctext" x="300" y="75" text-anchor="middle">Order đồ uống</text>
+<g class="actor"><circle cx="70" cy="44" r="12"/><path d="M70,56 V90 M50,68 H90 M70,90 L54,116 M70,90 L86,116"/></g><text class="alabel2" x="70" y="138" text-anchor="middle">Actor</text>
+<rect class="sysbox" x="470" y="50" width="120" height="62" rx="8"/><text class="stereo" x="530.0" y="72" text-anchor="middle">«system»</text><text class="alabel2" x="530.0" y="94" text-anchor="middle">Notification</text>
+<path class="rel" d="M92.0,70.0 L190.0,70.0"/>
+<path class="rel" d="M407.4,76.9 L470.0,81.0"/></svg></div><div class="fig-cap">Actor nằm ngoài khung · use case nằm trong khung hệ thống</div></div>
+    <div class="danger-list">
+      <div class="row"><span class="ic sdk">□</span><div><b>System boundary</b>: khung chữ nhật có tên hệ thống hoặc phân hệ. Use case bên trong khung thuộc phạm vi hệ thống đó. Bản vẽ lớn có thể có nhiều khung đặt cạnh nhau.</div></div>
+      <div class="row"><span class="ic key">A</span><div><b>Actor</b> (người que, tên ghi bên dưới): một <b>vai trò</b> nghiệp vụ như Customer, Barista, Shipper, không phải tên bảng <code>User</code> trong database. Nếu actor là một hệ thống khác (dịch vụ notification, cổng thanh toán), ghi kèm <code>«system»</code> và tên hệ thống.</div></div>
+      <div class="row"><span class="ic good">U</span><div><b>Use case</b>: hình <b>bầu dục nằm ngang</b> (kéo dài cho vừa chữ được, nhưng không biến thành hình tròn hay hình vuông). Tên bắt buộc là <b>động từ + đối tượng</b>: “Order đồ uống”, “Request Loan”, không phải “Coffee”, “Cash” hay “Loan”.</div></div>
+      <div class="row"><span class="ic bad">─</span><div><b>Đường nối</b>: 4 loại, phần chính của bài này.</div></div>
+    </div>
+    <div class="list-lbl">Actor chính và actor phụ</div>
+    <div class="danger-list">
+      <div class="row"><span class="ic key">1</span><div><b>Primary actor</b> chủ động dùng hệ thống để đạt mục tiêu; quy ước đặt <b>bên trái</b>.</div></div>
+      <div class="row"><span class="ic key">2</span><div><b>Secondary actor</b> được hệ thống nhờ hỗ trợ (gửi thông báo, xử lý thanh toán); quy ước đặt <b>bên phải</b>.</div></div>
+    </div>
+  </section>
+  <section>
+    <div class="tag">03. Bốn loại đường nối</div>
+    <h2 class="c-key">Hai cặp giống hệt nhau về hình, khác nhau về chữ</h2>
+    <p class="desc">Include và extend đều là <b>nét đứt + mũi tên thường</b>, nên <b>bắt buộc ghi nhãn</b> «include» hoặc «extend»; thiếu nhãn thì không ai phân biệt được. Association không có đầu mũi tên; generalization có tam giác rỗng.</p>
+    <div class="fig"><div class="fig-card"><svg class="diagram" viewBox="0 0 680 270" role="img" aria-label="Bảng ký hiệu quan hệ trong use case diagram"><path class="rel" d="M24,34 H164"/>
+<text class="cname" x="196" y="30">Association</text>
+<text class="mem" x="196" y="51">nét liền, không mũi tên → actor được làm use case</text>
+<path class="rel dash" d="M24,98 H164" marker-end="url(#m-open)"/>
+<text class="cname" x="196" y="94">«include»</text>
+<text class="mem" x="196" y="115">nét đứt + mũi tên mở, trỏ tới việc phải xong trước</text>
+<path class="rel dash" d="M24,162 H164" marker-end="url(#m-open)"/>
+<text class="cname" x="196" y="158">«extend»</text>
+<text class="mem" x="196" y="179">nét đứt + mũi tên mở, phần tuỳ chọn → use case gốc</text>
+<path class="rel" d="M24,226 H164" marker-end="url(#m-tri)"/>
+<text class="cname" x="196" y="222">Generalization</text>
+<text class="mem" x="196" y="243">nét liền + tam giác rỗng → cha (actor / use case)</text></svg></div><div class="fig-cap">Include trỏ tới việc phải xong trước · Extend trỏ về use case gốc mà nó mở rộng</div></div>
+  </section>
+  <section>
+    <div class="tag">04. Association</div>
+    <h2 class="c-abs">Nét liền, không mũi tên: actor được làm việc này</h2>
+    <p class="desc">Đường nối giữa actor và use case cho biết vai trò đó <b>được phép thực hiện</b> hành động. Công cụ vẽ như draw.io thường tự thêm đầu mũi tên cho đường mới; nhớ chọn kiểu kết thúc “none” để ra đúng nét liền trơn.</p>
+    <div class="fig"><div class="fig-card"><svg class="diagram" viewBox="0 0 600 170" role="img"><g class="actor"><circle cx="110" cy="44" r="12"/><path d="M110,56 V90 M90,68 H130 M110,90 L94,116 M110,90 L126,116"/></g><text class="alabel2" x="110" y="138" text-anchor="middle">Customer</text>
+<ellipse class="uc " cx="420" cy="85" rx="112" ry="32"/><text class="uctext" x="420" y="90" text-anchor="middle">Order đồ uống</text>
+<path class="rel" d="M134.0,70.0 L309.8,79.2"/></svg></div><div class="fig-cap">Customer được order đồ uống</div></div>
+    <div class="list-lbl">Ví dụ đọc thành câu</div><span class="formula">Customer ─── (Order đồ uống)
+<span class="c">// đọc: Customer được phép order đồ uống</span></span>
+    <div class="list-lbl">Ghi nhớ</div>
+    <div class="danger-list"><div class="row"><span class="ic good">✓</span><div>Chỉ nối <b>actor ↔ use case</b>. Hai use case không nối với nhau bằng association.</div></div><div class="row"><span class="ic bad">✗</span><div>Không nối <b>actor ↔ actor</b> để diễn tả hai người trao đổi với nhau; việc đó nằm ngoài hệ thống.</div></div><div class="row"><span class="ic key">−</span><div>Use case con đã gắn qua include/extend thì <b>không cần</b> nối thêm actor tới nó: ví dụ Customer không cần nối thẳng tới “Order bánh”.</div></div></div>
+  </section>
+  <section>
+    <div class="tag">05. Include</div>
+    <h2 class="c-enc">«include»: bắt buộc, mũi tên trỏ tới việc phải hoàn tất trước</h2>
+    <p class="desc">Đọc “A «include» B” là: <b>muốn làm A thì phải có B</b>. Mũi tên đi ra từ A và <b>trỏ tới B</b>. Trong quán cà phê: muốn order thì phải xem menu; muốn pha chế hay thanh toán thì phải có đơn order.</p>
+    <div class="fig"><div class="fig-card"><svg class="diagram" viewBox="0 0 600 170" role="img"><ellipse class="uc " cx="140" cy="85" rx="112" ry="32"/><text class="uctext" x="140" y="90" text-anchor="middle">Order đồ uống</text>
+<ellipse class="uc " cx="470" cy="85" rx="96" ry="32"/><text class="uctext" x="470" y="90" text-anchor="middle">Xem menu</text>
+<path class="rel dash" d="M252.0,85.0 L374.0,85.0" marker-end="url(#m-open)"/><text class="stereo2" x="313.0" y="71.0" text-anchor="middle">«include»</text>
+<text class="rlabel" x="300" y="150" text-anchor="middle">muốn order thì phải xem menu trước</text></svg></div><div class="fig-cap">Order đồ uống «include» Xem menu · mũi tên trỏ vào việc cần có trước</div></div>
+    <div class="list-lbl">Ví dụ đọc thành câu</div><span class="formula">(Order đồ uống) - - «include» - -&gt; (Xem menu)
+(Pha chế)       - - «include» - -&gt; (Order đồ uống)
+(Thanh toán)    - - «include» - -&gt; (Order đồ uống)</span>
+    <div class="list-lbl">Ghi nhớ</div>
+    <div class="danger-list"><div class="row"><span class="ic good">✓</span><div>Hướng: <b>A → B</b>, với B là điều kiện bắt buộc của A. Thiếu B thì A không trọn vẹn.</div></div><div class="row"><span class="ic bad">✗</span><div>Đừng hiểu theo từ khoá <code>include</code> của PHP (“nhét A vào trong B”) rồi vẽ ngược chiều.</div></div><div class="row"><span class="ic key">!</span><div>Include theo <b>ràng buộc nghiệp vụ</b>, không theo tiện ích giao diện. Nút “Add to cart” ngay ở trang danh sách là shortcut UX; về nghiệp vụ, thêm vào giỏ vẫn include xem chi tiết sản phẩm.</div></div><div class="row"><span class="ic bad">✗</span><div>Đừng include từng thao tác nhỏ (chọn điểm đón, chọn điểm đến…); gom chúng vào một use case như “Setup trip”.</div></div></div>
+  </section>
+  <section>
+    <div class="tag">06. Extend</div>
+    <h2 class="c-sdk">«extend»: tuỳ chọn, mũi tên trỏ về use case gốc</h2>
+    <p class="desc">Use case mở rộng là hành vi <b>không bắt buộc</b>, chỉ xảy ra khi có điều kiện, và gắn vào một use case gốc. Use case gốc vẫn chạy trọn vẹn khi không có phần mở rộng. Quán cà phê chỉ bán bánh <b>kèm theo</b> nước: “Order bánh” extend “Order đồ uống”.</p>
+    <div class="fig"><div class="fig-card"><svg class="diagram" viewBox="0 0 600 170" role="img"><ellipse class="uc " cx="140" cy="85" rx="112" ry="32"/><text class="uctext" x="140" y="90" text-anchor="middle">Order đồ uống</text>
+<ellipse class="uc alt" cx="470" cy="85" rx="96" ry="32"/><text class="uctext" x="470" y="90" text-anchor="middle">Order bánh</text>
+<path class="rel dash" d="M374.0,85.0 L252.0,85.0" marker-end="url(#m-open)"/><text class="stereo2" x="313.0" y="71.0" text-anchor="middle">«extend»</text>
+<text class="rlabel" x="300" y="150" text-anchor="middle">condition: khách đã order nước</text></svg></div><div class="fig-cap">Order bánh «extend» Order đồ uống · mũi tên trỏ về use case gốc</div></div>
+    <div class="list-lbl">Ví dụ đọc thành câu</div><span class="formula">(Order bánh) - - «extend» - -&gt; (Order đồ uống)
+<span class="c">// condition: khách đã order ít nhất một đồ uống</span></span>
+    <div class="list-lbl">Ghi nhớ</div>
+    <div class="danger-list"><div class="row"><span class="ic good">✓</span><div>Hướng: <b>phần mở rộng → use case gốc</b>, ngược với cách nghĩ “gốc gọi phần mở rộng”.</div></div><div class="row"><span class="ic good">✓</span><div>Có thể ghi chú <b>Condition</b> (và extension point) khi điều kiện không hiển nhiên, ví dụ “Nâng hạng thành viên” extend “Nạp tiền” khi đạt mức nạp nhất định.</div></div><div class="row"><span class="ic key">?</span><div>Khi điều kiện đã rõ từ ngữ cảnh (bánh chỉ order kèm nước) thì chỉ cần đường extend là đủ.</div></div></div>
+  </section>
+  <section>
+    <div class="tag">07. Generalization (actor)</div>
+    <h2 class="c-abs">Nét liền + tam giác rỗng: “là một”</h2>
+    <p class="desc">Giống kế thừa trong class diagram, tam giác trỏ về <b>cha</b>. Với actor, dùng để <b>bớt đường nối</b>: mọi nhân viên (Staff) đều chấm công; Barista là một Staff nên tự có quyền chấm công, chỉ cần nối thêm việc riêng là pha chế.</p>
+    <div class="fig"><div class="fig-card"><svg class="diagram" viewBox="0 0 600 170" role="img"><g class="actor"><circle cx="150" cy="44" r="12"/><path d="M150,56 V90 M130,68 H170 M150,90 L134,116 M150,90 L166,116"/></g><text class="alabel2" x="150" y="138" text-anchor="middle">Barista</text>
+<g class="actor"><circle cx="450" cy="44" r="12"/><path d="M450,56 V90 M430,68 H470 M450,90 L434,116 M450,90 L466,116"/></g><text class="alabel2" x="450" y="138" text-anchor="middle">Staff</text>
+<path class="rel" d="M180,70 H420" marker-end="url(#m-tri)"/>
+<text class="rlabel" x="300" y="56" text-anchor="middle">là một</text></svg></div><div class="fig-cap">Barista là một Staff: làm được mọi việc của Staff, cộng thêm việc riêng</div></div>
+    
+    <div class="list-lbl">Ghi nhớ</div>
+    <div class="danger-list"><div class="row"><span class="ic good">✓</span><div>Nối các use case chung vào actor cha; actor con chỉ nối use case riêng.</div></div><div class="row"><span class="ic bad">✗</span><div>Đừng vẽ một actor “System Admin” nối vào mọi thứ: bản vẽ mất ý nghĩa vì không thấy ai được làm gì.</div></div></div>
+  </section>
+  <section>
+    <div class="tag">07b. Generalization giữa các use case</div>
+    <h2 class="c-abs">Một hành động chung, nhiều cách cụ thể</h2>
+    <p class="desc">Use case cha là hành động tổng quát, các use case con là những phương án cụ thể, chọn một trong số đó. Ví dụ thanh toán bằng tiền mặt hoặc bằng ví trong app; nhánh ví có thể include thêm việc gửi hoá đơn qua hệ thống notification.</p>
+    <div class="fig"><div class="fig-card"><svg class="diagram" viewBox="0 0 600 185" role="img"><ellipse class="uc " cx="300" cy="50" rx="96" ry="32"/><text class="uctext" x="300" y="55" text-anchor="middle">Thanh toán</text>
+<ellipse class="uc gen" cx="150" cy="140" rx="86" ry="32"/><text class="uctext" x="150" y="145" text-anchor="middle">Trả tiền mặt</text>
+<ellipse class="uc gen" cx="450" cy="140" rx="86" ry="32"/><text class="uctext" x="450" y="145" text-anchor="middle">Trả bằng ví</text>
+<path class="rel" d="M195.3,112.8 L253.4,78.0" marker-end="url(#m-tri)"/>
+<path class="rel" d="M404.7,112.8 L346.6,78.0" marker-end="url(#m-tri)"/></svg></div><div class="fig-cap">Trả tiền mặt và Trả bằng ví là hai cách Thanh toán</div></div>
+  </section>
+  <section>
+    <div class="tag">08. Include hay Extend?</div>
+    <h2 class="c-bad">Cặp dễ nhầm nhất</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Tiêu chí</th><th>«include»</th><th>«extend»</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Bắt buộc?</td><td>Có: phải có B thì mới làm được A</td><td>Không: chỉ xảy ra khi có điều kiện</td></tr>
+        <tr><td class="k">Bỏ đi thì sao?</td><td>Use case kia không còn trọn vẹn</td><td>Use case gốc vẫn chạy bình thường</td></tr>
+        <tr><td class="k">Hướng mũi tên</td><td>A → việc cần có trước</td><td>phần mở rộng → use case gốc</td></tr>
+        <tr><td class="k">Ví dụ quán cà phê</td><td>Order đồ uống → Xem menu</td><td>Order bánh → Order đồ uống</td></tr>
+        <tr><td class="k">Ghi chú thêm</td><td>Không cần</td><td>Condition (khi chưa hiển nhiên)</td></tr>
+      </tbody>
+    </table></div>
+    <div class="danger-list">
+      <div class="row"><span class="ic key">?</span><div>Mẹo: hỏi “<b>thiếu use case này thì use case kia còn làm được không?</b>” Không làm được → include. Vẫn làm được → extend.</div></div>
+    </div>
+  </section>
+  <section>
+    <div class="tag">09. Vẽ cho đúng nghiệp vụ</div>
+    <h2 class="c-bad">Diagram đúng ký hiệu vẫn có thể vô dụng</h2>
+    <div class="danger-list">
+      <div class="row"><span class="ic bad">✗</span><div><b>Tư duy CRUD</b>: mỗi entity sinh 5 use case Create, Read, Update, Delete, Search. Bản vẽ nào cũng giống nhau và che mất nghiệp vụ chính.</div></div>
+      <div class="row"><span class="ic good">✓</span><div><b>Gom chức năng quản trị</b> thường thành “Manage &lt;Entity&gt;” kèm một note ghi rõ đã bao gồm CRUD. Chỉ tách chi tiết khi có nghiệp vụ đặc biệt như duyệt nhiều bước.</div></div>
+      <div class="row"><span class="ic bad">✗</span><div><b>Đưa việc hiển nhiên vào giữa</b>: Login, Register, 2FA, Forgot password chiếm trung tâm và kéo theo hàng loạt đường include. Bản overview nên bỏ qua; chỉ giữ bước xác thực khi nghiệp vụ thật sự yêu cầu (ví dụ OTP để xác nhận một giao dịch).</div></div>
+      <div class="row"><span class="ic bad">✗</span><div><b>Vẽ thành flowchart</b>: nối các use case theo thứ tự thời gian. Use case diagram không thể hiện trình tự.</div></div>
+      <div class="row"><span class="ic good">✓</span><div><b>Core domain ở giữa</b>: các use case quan trọng nhất (Order, Checkout, Rent Book…) nhận nhiều include/extend nhất nên đặt ở trung tâm; bố trí sao cho đường nối ít cắt nhau.</div></div>
+    </div>
+  </section>
+  <section>
+    <div class="tag">10. Mẹo thao tác khi vẽ</div>
+    <h2 class="c-enc">Vẽ theo cụm, nối actor sau cùng</h2>
+    <div class="chain">
+      <div class="chain-step"><div class="n">BƯỚC 01</div><h4>Kéo use case theo cụm</h4><p>Đọc requirement, gặp hành động nào kéo ra hành động đó; nối include/extend trong từng cụm.</p></div>
+      <div class="chain-step"><div class="n">BƯỚC 02</div><h4>Ghép các cụm</h4><p>Sắp core domain vào giữa, xếp cho đường nối ít giao nhau.</p></div>
+      <div class="chain-step"><div class="n">BƯỚC 03</div><h4>Nối actor</h4><p>Làm sau cùng để không phải kéo lại dây mỗi lần dời hình.</p></div>
+      <div class="chain-step"><div class="n">BƯỚC 04</div><h4>Đặt boundary</h4><p>Khung hệ thống dễ vướng khi kéo thả, nên đặt cuối cùng.</p></div>
+    </div>
+    <div class="danger-list" style="margin-top:12px">
+      <div class="row"><span class="ic key">⌒</span><div>Hai đường buộc phải cắt nhau: bật <b>Line jump = Arc</b> trong draw.io để đường này “nhảy” qua đường kia, tránh bị đọc nhầm là rẽ nhánh.</div></div>
+      <div class="row"><span class="ic key">⇉</span><div>Use case con có thể dùng chung lối vào: nếu “Lọc sách” và “Tìm sách” đều bắt đầu từ “Xem catalog”, không cần nối Customer riêng tới từng cái.</div></div>
+    </div>
+  </section>
+  <section>
+    <div class="tag">11. Diagram là mục lục, đặc tả là nội dung</div>
+    <h2 class="c-enc">Chi tiết xử lý nằm trong functional requirement</h2>
+    <p class="desc">Use case diagram không đủ chỗ cho luồng xử lý. Mỗi use case quan trọng nên có một bản đặc tả ngắn đi kèm.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Mục</th><th>Ví dụ: Order đồ uống</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Actor</td><td>Customer</td></tr>
+        <tr><td class="k">Tiền điều kiện</td><td>Đã xem menu («include» Xem menu)</td></tr>
+        <tr><td class="k">Luồng chính</td><td>1. Chọn đồ uống và số lượng · 2. Xác nhận đơn · 3. Đơn chuyển sang trạng thái “Chờ thanh toán”</td></tr>
+        <tr><td class="k">Luồng phụ</td><td>2a. Khách muốn thêm bánh: chọn bánh kèm theo («extend» Order bánh)</td></tr>
+        <tr><td class="k">Hậu điều kiện</td><td>Có đơn hàng để Thanh toán và Pha chế dựa vào</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section>
+    <div class="tag">12. Bảng tra cứu nhanh</div>
+    <h2 class="c-key">Ký hiệu và cách đọc</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Ký hiệu</th><th>Tên</th><th>Nối</th><th>Hướng</th><th>Đọc là</th></tr></thead>
+      <tbody>
+        <tr><td class="k">───</td><td>Association</td><td>actor ↔ use case</td><td>không mũi tên</td><td>được phép làm</td></tr>
+        <tr><td class="k">- - -&gt; «include»</td><td>Include</td><td>use case → use case</td><td>tới việc phải có trước</td><td>bắt buộc có</td></tr>
+        <tr><td class="k">- - -&gt; «extend»</td><td>Extend</td><td>use case → use case</td><td>phần mở rộng → gốc</td><td>tuỳ chọn, khi có điều kiện</td></tr>
+        <tr><td class="k">──▷</td><td>Generalization</td><td>actor → actor, use case → use case</td><td>con → cha</td><td>là một</td></tr>
+      </tbody>
+    </table></div>
+    <div class="list-lbl">Liên hệ với class diagram</div>
+    <div class="danger-list">
+      <div class="row"><span class="ic key">≈</span><div>Tam giác rỗng mang <b>cùng nghĩa</b> ở cả hai loại diagram: “là một”.</div></div>
+      <div class="row"><span class="ic key">→</span><div>Thứ tự vẽ thường gặp: use case diagram (Scenario) → class diagram mức tổng quan, dựng theo từng cụm use case (bài tiếp theo).</div></div>
+    </div>
+  </section>
+</div>
+<footer><b>«include»</b> trỏ tới việc bắt buộc phải có trước · <b>«extend»</b> là tuỳ chọn, trỏ về use case gốc<br>Tham khảo kiến thức từ khoá “Solution Architect: kiến trúc cho hệ thống tải cao” (200Lab), buổi UML và use case diagram; nội dung và ví dụ được viết lại.</footer>
+
+<!-- sdn:foot -->
+<nav class="sdn-nav" aria-label="Bài trước, bài sau" data-root="../../../" data-lesson-id="system-design/diagram/dg-01.html"></nav>
+<script>document.write('<script src="../../../lessons/lessons.js?t=' + Date.now() + '"><\/script>')</script>
+<script src="../../../assets/app.js"></script>
+<!-- /sdn:foot -->
+</body>
+</html>
