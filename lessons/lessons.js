@@ -28,6 +28,19 @@ window.LESSONS = [
     "readTime": "6 phút đọc"
   },
   {
+    "id": "oop-02",
+    "path": "backend/oop/oop-02.html",
+    "khoa": "Backend",
+    "khoaSlug": "backend",
+    "lop": "OOP",
+    "lopSlug": "oop",
+    "lopOrder": 1,
+    "order": 2,
+    "title": "Class diagram và 6 loại mũi tên",
+    "description": "Đọc class box UML, ngữ pháp đường nối (nét, đầu, hướng) và 6 quan hệ: inheritance, realization, composition, aggregation, association, dependency; bội số và cách phân biệt.",
+    "readTime": "9 phút đọc"
+  },
+  {
     "id": "md-01",
     "path": "frontend/modern-devtools/md-01.html",
     "khoa": "Frontend",

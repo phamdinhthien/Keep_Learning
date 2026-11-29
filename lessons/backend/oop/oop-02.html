@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class Diagram và 6 loại mũi tên</title>
+<meta name="description" content="Đọc class box UML, ngữ pháp của đường nối và 6 quan hệ: inheritance, realization, composition, aggregation, association, dependency, kèm bội số và code tương ứng.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#101418; --panel:#181d23; --line:#2b333c; --ink:#e6ebf0; --ink-dim:#94a1ae;
+    --abs:#60a5fa; --enc:#5eead4; --bad:#fb7185; --sdk:#f5a524; --key:#c084fc;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.6;padding:0 0 60px;overflow-x:hidden}
+  .wrap{max-width:860px;margin:0 auto;padding:0 16px}
+  header{padding:48px 16px 20px;text-align:center;max-width:900px;margin:0 auto}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:14px}
+  h1{font-size:clamp(26px,5.6vw,40px);font-weight:800;letter-spacing:-.01em;max-width:720px;margin:0 auto 14px;line-height:1.2}
+  h1 .a{color:var(--abs)} h1 .b{color:var(--enc)}
+  .lead-sub{color:var(--ink-dim);font-size:15px;max-width:620px;margin:0 auto}
+  .fig{margin:24px 0 22px}
+  .fig-card{background:#fff;border-radius:20px;padding:22px 24px;box-shadow:0 14px 36px rgba(0,0,0,.35);color:#1e293b}
+  @media (max-width:520px){.fig-card{padding:12px 8px;border-radius:14px}}
+  .fig-card svg.diagram{width:100%;height:auto;display:block;font-family:'Inter',sans-serif}
+  .fig-cap{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-dim);letter-spacing:.06em;text-align:center;margin-top:10px}
+  .cls{fill:#fff;stroke:#334155;stroke-width:2}
+  .sep{stroke:#334155;stroke-width:1.5}
+  .cname{font-size:16px;font-weight:700;fill:#1e293b}
+  .cname.it,.mem.it{font-style:italic}
+  .stereo{font-size:12px;font-weight:600;fill:#7c3aed;font-family:'JetBrains Mono',monospace}
+  .mem{font-size:13.5px;fill:#1e293b;font-family:'JetBrains Mono',monospace}
+  .mem.ul{text-decoration:underline}
+  .rel{fill:none;stroke:#334155;stroke-width:2}
+  .rel.dash{stroke-dasharray:8 6}
+  .mult{font-size:14px;font-weight:700;fill:#ea580c;font-family:'JetBrains Mono',monospace}
+  .rlabel{font-size:13px;font-weight:600;fill:#475569;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+  section{padding:40px 0;border-top:1px solid var(--line)}
+  .tag{font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:10px}
+  h2{font-size:22px;font-weight:700;margin-bottom:10px;line-height:1.3}
+  .c-abs{color:var(--abs)} .c-enc{color:var(--enc)} .c-bad{color:var(--bad)} .c-sdk{color:var(--sdk)} .c-key{color:var(--key)}
+  p.desc{color:var(--ink-dim);font-size:14.5px;margin-bottom:16px;max-width:680px}
+  p.desc b{color:var(--ink)}
+  code{font-family:'IBM Plex Mono',monospace;font-size:12.5px;background:rgba(255,255,255,.05);padding:1px 5px;border-radius:4px}
+  .list-lbl{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin:18px 0 10px}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+  @media (max-width:560px){.compare{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .card h3{font-family:'IBM Plex Mono',monospace;font-size:13px;margin-bottom:10px;letter-spacing:.04em}
+  .card.abs{border-top:2px solid var(--abs)} .card.abs h3{color:var(--abs)}
+  .card.enc{border-top:2px solid var(--enc)} .card.enc h3{color:var(--enc)}
+  .card.sdk{border-top:2px solid var(--sdk)} .card.sdk h3{color:var(--sdk)}
+  .card.bad h3{color:var(--bad)} .card.good h3{color:var(--enc)}
+  .card ul{padding-left:18px;font-size:13px;color:var(--ink-dim)}
+  .card ul li{margin-bottom:6px} .card ul li b{color:var(--ink);font-weight:600}
+  .formula{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink);background:#000;border:1px solid var(--line);padding:9px 11px;border-radius:6px;margin-bottom:12px;display:block;white-space:pre;overflow-x:auto;line-height:1.55}
+  .formula .c{color:#6b7785} .formula .k{color:var(--key)} .formula .e{color:var(--bad)} .formula .g{color:var(--enc)}
+  .chain{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-bottom:8px}
+  .chain-step{flex:1 1 160px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+  .chain-step .n{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--sdk);letter-spacing:.08em;margin-bottom:6px}
+  .chain-step h4{font-size:14px;margin-bottom:6px}
+  .chain-step p{font-size:12.5px;color:var(--ink-dim)}
+  .danger-list{display:flex;flex-direction:column;gap:8px}
+  .danger-list .row{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-size:13.5px}
+  .danger-list .ic{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:700;font-family:'IBM Plex Mono',monospace}
+  .ic.bad{background:rgba(251,113,133,.14);color:var(--bad)}
+  .ic.good{background:rgba(94,234,212,.12);color:var(--enc)}
+  .ic.key{background:rgba(192,132,252,.14);color:var(--key)}
+  .ic.sdk{background:rgba(245,165,36,.14);color:var(--sdk)}
+  .danger-list .row span.dim{color:var(--ink-dim)}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:18px;border:1px solid var(--line)}
+  th,td{text-align:left;padding:10px 12px;border:1px solid var(--line);vertical-align:top}
+  th{font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-dim);background:var(--panel)}
+  td.k{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink);white-space:nowrap}
+  .tbl{overflow-x:auto}
+  footer{text-align:center;padding:40px 20px 0;color:var(--ink-dim);font-size:12.5px;font-family:'IBM Plex Mono',monospace}
+  footer b{color:var(--ink)}
+</style>
+
+<!-- sdn:head -->
+  <meta name="lesson:id" content="oop-02">
+  <meta name="lesson:title" content="Class diagram và 6 loại mũi tên">
+  <meta name="lesson:description" content="Đọc class box UML, ngữ pháp đường nối (nét, đầu, hướng) và 6 quan hệ: inheritance, realization, composition, aggregation, association, dependency; bội số và cách phân biệt.">
+  <meta name="lesson:order" content="2">
+  <meta name="lesson:khoa" content="Backend">
+  <meta name="lesson:lop" content="OOP">
+  <meta name="lesson:lop-order" content="1">
+  <meta name="lesson:read-time" content="9 phút đọc">
+  <meta name="lesson:source" content="">
+  <link rel="stylesheet" href="../../../assets/shell.css">
+<!-- /sdn:head -->
+</head>
+<body>
+<!-- sdn:bar -->
+<nav class="sdn-bar" aria-label="Điều hướng"><a class="sdn-brand" href="../../../index.html">System Design Notes</a><span class="sdn-crumbs"><a href="../../../index.html">Category</a><span>›</span><a href="../../../index.html#/backend">Backend</a><span>›</span><a href="../../../index.html#/backend/oop">OOP</a></span></nav>
+<!-- /sdn:bar -->
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <marker id="m-open" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L13,7 L1,13" fill="none" stroke="#334155" stroke-width="2"/></marker>
+  <marker id="m-tri" viewBox="0 0 18 18" refX="17" refY="9" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L17,9 L1,17 z" fill="#fff" stroke="#334155" stroke-width="2"/></marker>
+  <marker id="m-dia-o" viewBox="0 0 26 14" refX="1" refY="7" markerWidth="26" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,7 L13,1 L25,7 L13,13 z" fill="#fff" stroke="#334155" stroke-width="2"/></marker>
+  <marker id="m-dia-f" viewBox="0 0 26 14" refX="1" refY="7" markerWidth="26" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,7 L13,1 L25,7 L13,13 z" fill="#334155" stroke="#334155" stroke-width="2"/></marker>
+</defs></svg>
+
+<header>
+  <div class="eyebrow">OOP · UML · Thiết kế phần mềm</div>
+  <h1><span class="a">Class diagram</span> và <span class="b">6 loại mũi tên</span></h1>
+  <div class="lead-sub">Class box cho biết mỗi class có gì; đường nối cho biết chúng liên quan ra sao. Đọc được nét, đầu và hướng của mũi tên là đọc được cả thiết kế.</div>
+  <div class="fig"><div class="fig-card"><svg class="diagram" viewBox="0 0 1010 730" role="img" aria-label="Class diagram hệ thống bán hàng dùng đủ 6 loại quan hệ"><g transform="translate(30,30)">
+<rect class="cls" width="230" height="120" rx="8"/>
+<path d="M0,36 V8 a8,8 0 0 1 8,-8 H222 a8,8 0 0 1 8,8 V36 Z" fill="#dbeafe" stroke="#334155" stroke-width="2"/>
+<text class="cname" x="115.0" y="24" text-anchor="middle">Customer</text>
+<line class="sep" x1="0" y1="36" x2="230" y2="36"/>
+<text class="mem" x="12" y="60">- id: string</text>
+<text class="mem" x="12" y="80">- name: string</text>
+<line class="sep" x1="0" y1="88" x2="230" y2="88"/>
+<text class="mem" x="12" y="112">+ placeOrder(): Order</text>
+</g>
+<g transform="translate(385,30)">
+<rect class="cls" width="240" height="160" rx="8"/>
+<path d="M0,36 V8 a8,8 0 0 1 8,-8 H232 a8,8 0 0 1 8,8 V36 Z" fill="#dbeafe" stroke="#334155" stroke-width="2"/>
+<text class="cname" x="120.0" y="24" text-anchor="middle">Order</text>
+<line class="sep" x1="0" y1="36" x2="240" y2="36"/>
+<text class="mem" x="12" y="60">- id: string</text>
+<text class="mem" x="12" y="80">- status: Status</text>
+<text class="mem" x="12" y="100">- items: OrderItem[]</text>
+<line class="sep" x1="0" y1="108" x2="240" y2="108"/>
+<text class="mem" x="12" y="132">+ total(): number</text>
+<text class="mem" x="12" y="152">+ pay(m: PaymentMethod)</text>
+</g>
+<g transform="translate(750,30)">
+<rect class="cls" width="230" height="98" rx="8"/>
+<path d="M0,52 V8 a8,8 0 0 1 8,-8 H222 a8,8 0 0 1 8,8 V52 Z" fill="#ede9fe" stroke="#334155" stroke-width="2"/>
+<text class="stereo" x="115.0" y="20" text-anchor="middle">«interface»</text>
+<text class="cname" x="115.0" y="40" text-anchor="middle">PaymentMethod</text>
+<line class="sep" x1="0" y1="52" x2="230" y2="52"/>
+<line class="sep" x1="0" y1="66" x2="230" y2="66"/>
+<text class="mem it" x="12" y="90">+ charge(amount)</text>
+</g>
+<g transform="translate(30,330)">
+<rect class="cls" width="230" height="100" rx="8"/>
+<path d="M0,36 V8 a8,8 0 0 1 8,-8 H222 a8,8 0 0 1 8,8 V36 Z" fill="#dbeafe" stroke="#334155" stroke-width="2"/>
+<text class="cname" x="115.0" y="24" text-anchor="middle">VipCustomer</text>
+<line class="sep" x1="0" y1="36" x2="230" y2="36"/>
+<text class="mem" x="12" y="60">- level: number</text>
+<line class="sep" x1="0" y1="68" x2="230" y2="68"/>
+<text class="mem" x="12" y="92">+ discount(): number</text>
+</g>
+<g transform="translate(385,330)">
+<rect class="cls" width="240" height="120" rx="8"/>
+<path d="M0,36 V8 a8,8 0 0 1 8,-8 H232 a8,8 0 0 1 8,8 V36 Z" fill="#dbeafe" stroke="#334155" stroke-width="2"/>
+<text class="cname" x="120.0" y="24" text-anchor="middle">OrderItem</text>
+<line class="sep" x1="0" y1="36" x2="240" y2="36"/>
+<text class="mem" x="12" y="60">- qty: number</text>
+<text class="mem" x="12" y="80">- price: number</text>
+<line class="sep" x1="0" y1="88" x2="240" y2="88"/>
+<text class="mem" x="12" y="112">+ subtotal(): number</text>
+</g>
+<g transform="translate(750,330)">
+<rect class="cls" width="230" height="100" rx="8"/>
+<path d="M0,36 V8 a8,8 0 0 1 8,-8 H222 a8,8 0 0 1 8,8 V36 Z" fill="#dbeafe" stroke="#334155" stroke-width="2"/>
+<text class="cname" x="115.0" y="24" text-anchor="middle">CardPayment</text>
+<line class="sep" x1="0" y1="36" x2="230" y2="36"/>
+<text class="mem" x="12" y="60">- cardToken: string</text>
+<line class="sep" x1="0" y1="68" x2="230" y2="68"/>
+<text class="mem" x="12" y="92">+ charge(amount)</text>
+</g>
+<g transform="translate(30,560)">
+<rect class="cls" width="230" height="82" rx="8"/>
+<path d="M0,36 V8 a8,8 0 0 1 8,-8 H222 a8,8 0 0 1 8,8 V36 Z" fill="#dbeafe" stroke="#334155" stroke-width="2"/>
+<text class="cname" x="115.0" y="24" text-anchor="middle">Category</text>
+<line class="sep" x1="0" y1="36" x2="230" y2="36"/>
+<text class="mem" x="12" y="60">- name: string</text>
+<line class="sep" x1="0" y1="68" x2="230" y2="68"/>
+</g>
+<g transform="translate(385,560)">
+<rect class="cls" width="240" height="102" rx="8"/>
+<path d="M0,36 V8 a8,8 0 0 1 8,-8 H232 a8,8 0 0 1 8,8 V36 Z" fill="#dbeafe" stroke="#334155" stroke-width="2"/>
+<text class="cname" x="120.0" y="24" text-anchor="middle">Product</text>
+<line class="sep" x1="0" y1="36" x2="240" y2="36"/>
+<text class="mem" x="12" y="60">- sku: string</text>
+<text class="mem" x="12" y="80">- name: string</text>
+<line class="sep" x1="0" y1="88" x2="240" y2="88"/>
+</g>
+<path class="rel" d="M385,76 H260" marker-end="url(#m-open)"/>
+<text class="mult" x="371" y="98" text-anchor="middle">*</text>
+<text class="mult" x="274" y="98" text-anchor="middle">1</text>
+<text class="rlabel" x="322.5" y="64" text-anchor="middle">đặt bởi</text>
+<path class="rel dash" d="M625,76 H750" marker-end="url(#m-open)"/>
+<text class="rlabel" x="687.5" y="64" text-anchor="middle">dùng tạm</text>
+<path class="rel" d="M145.0,330 V150" marker-end="url(#m-tri)"/>
+<path class="rel dash" d="M865.0,330 V128" marker-end="url(#m-tri)"/>
+<path class="rel" d="M505.0,190 V330" marker-start="url(#m-dia-f)"/>
+<text class="mult" x="521.0" y="224" text-anchor="start">1</text>
+<text class="mult" x="521.0" y="320" text-anchor="start">1..*</text>
+<path class="rel" d="M505.0,450 V560" marker-end="url(#m-open)"/>
+<text class="mult" x="521.0" y="472" text-anchor="start">*</text>
+<text class="mult" x="521.0" y="550" text-anchor="start">1</text>
+<path class="rel" d="M260,606 H385" marker-start="url(#m-dia-o)"/>
+<text class="mult" x="294" y="590" text-anchor="middle">0..1</text>
+<text class="mult" x="371" y="590" text-anchor="middle">*</text>
+<g transform="translate(750,560)">
+<rect x="0" y="0" width="230" height="150" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="6 5"/>
+<path class="rel" d="M14,22 H74" marker-end="url(#m-open)"/>
+<text class="mem" x="88" y="27">Association</text>
+<path class="rel dash" d="M14,44 H74" marker-end="url(#m-open)"/>
+<text class="mem" x="88" y="49">Dependency</text>
+<path class="rel" d="M14,66 H74" marker-end="url(#m-tri)"/>
+<text class="mem" x="88" y="71">Inheritance</text>
+<path class="rel dash" d="M14,88 H74" marker-end="url(#m-tri)"/>
+<text class="mem" x="88" y="93">Realization</text>
+<path class="rel" d="M14,110 H74" marker-start="url(#m-dia-o)"/>
+<text class="mem" x="88" y="115">Aggregation</text>
+<path class="rel" d="M14,132 H74" marker-start="url(#m-dia-f)"/>
+<text class="mem" x="88" y="137">Composition</text>
+</g></svg></div><div class="fig-cap">Hệ thống bán hàng nhỏ dùng đủ 6 quan hệ · số màu cam là bội số</div></div>
+</header>
+<div class="wrap">
+
+  <section>
+    <div class="tag">01. Đọc một class box</div>
+    <h2 class="c-abs">Ba ngăn: tên, thuộc tính, phương thức</h2>
+    <p class="desc">Mỗi class là một hình chữ nhật chia ba ngăn. Lấy lại class <code>Book</code> ở bài trước: dữ liệu và logic <code>validate()</code> nằm chung một unit, đúng tinh thần <b>Encapsulation</b>.</p>
+    <div class="fig"><div class="fig-card"><svg class="diagram" viewBox="0 0 640 220" role="img" aria-label="Cấu tạo một class box"><g transform="translate(160,20)">
+<rect class="cls" width="280" height="180" rx="8"/>
+<path d="M0,36 V8 a8,8 0 0 1 8,-8 H272 a8,8 0 0 1 8,8 V36 Z" fill="#dbeafe" stroke="#334155" stroke-width="2"/>
+<text class="cname" x="140.0" y="24" text-anchor="middle">Book</text>
+<line class="sep" x1="0" y1="36" x2="280" y2="36"/>
+<text class="mem" x="12" y="60">- id: string</text>
+<text class="mem" x="12" y="80">- name: string</text>
+<text class="mem ul" x="12" y="100">+ count: number</text>
+<line class="sep" x1="0" y1="108" x2="280" y2="108"/>
+<text class="mem" x="12" y="132">+ validate(): void</text>
+<text class="mem" x="12" y="152"># normalize(): string</text>
+<text class="mem it" x="12" y="172">+ describe(): string</text>
+</g><text class="rlabel" x="140" y="50" text-anchor="end">① tên class</text>
+<text class="rlabel" x="140" y="90" text-anchor="end">② thuộc tính</text>
+<text class="rlabel" x="140" y="162" text-anchor="end">③ phương thức</text>
+<text class="rlabel" x="460" y="120" text-anchor="start">gạch chân = static</text>
+<text class="rlabel" x="460" y="192" text-anchor="start">in nghiêng = abstract</text></svg></div><div class="fig-cap">Cấu tạo class box · ký hiệu đứng trước tên là mức truy cập</div></div>
+    <div class="list-lbl">Ký hiệu mức truy cập (visibility)</div>
+    <div class="tbl"><table>
+      <thead><tr><th>Ký hiệu</th><th>Ý nghĩa</th><th>Trong code</th></tr></thead>
+      <tbody>
+        <tr><td class="k">+</td><td>public: ai cũng gọi được</td><td><code>public</code></td></tr>
+        <tr><td class="k">-</td><td>private: chỉ chính class</td><td><code>private</code></td></tr>
+        <tr><td class="k">#</td><td>protected: class và class con</td><td><code>protected</code></td></tr>
+        <tr><td class="k">~</td><td>package / internal: cùng module</td><td><code>internal</code>, package-private</td></tr>
+      </tbody>
+    </table></div>
+    <div class="danger-list">
+      <div class="row"><span class="ic key">A</span><div>Tên class hoặc method <i>in nghiêng</i> là <b>abstract</b>; có thể ghi thêm <code>«abstract»</code> phía trên tên.</div></div>
+      <div class="row"><span class="ic key">I</span><div><code>«interface»</code> phía trên tên là interface: chỉ có chữ ký method, không có thân.</div></div>
+      <div class="row"><span class="ic sdk">S</span><div>Thuộc tính hoặc method <u>gạch chân</u> là <b>static</b>: thuộc về class, không thuộc về từng object.</div></div>
+      <div class="row"><span class="ic good">:</span><div>Kiểu viết sau dấu hai chấm: <code>- name: string</code>, <code>+ total(): number</code>.</div></div>
+    </div>
+  </section>
+  <section>
+    <div class="tag">02. Ngữ pháp của mũi tên</div>
+    <h2 class="c-key">Mỗi đường nối là tổ hợp của nét, đầu và hướng</h2>
+    <p class="desc">Đừng học thuộc 6 hình vẽ rời rạc. Mỗi đường nối chỉ có ba thứ để đọc, ghép lại là ra nghĩa:</p>
+    <div class="compare">
+      <div class="card abs"><h3>NÉT LIỀN vs NÉT ĐỨT</h3><ul><li><b>Liền</b>: quan hệ cấu trúc, tồn tại lâu dài (field, kế thừa).</li><li><b>Đứt</b>: quan hệ “yếu” hơn: chỉ thực thi hợp đồng (implements) hoặc chỉ dùng tạm.</li></ul></div>
+      <div class="card enc"><h3>HÌNH ĐẦU MŨI TÊN</h3><ul><li><b>Tam giác rỗng</b>: kế thừa / hiện thực (is-a).</li><li><b>Thoi</b>: chứa (has-a); <b>đặc</b> là sở hữu chặt, <b>rỗng</b> là chứa lỏng.</li><li><b>Mũi tên mở</b>: biết tới / dùng tới.</li></ul></div>
+    </div>
+    <div class="danger-list">
+      <div class="row"><span class="ic key">→</span><div><b>Hướng</b>: mũi tên và tam giác chỉ về phía class <b>được phụ thuộc</b> (class cha, interface, class được dùng). Riêng hình thoi đặt ở phía <b>tổng thể</b> (class chứa).</div></div>
+    </div>
+    <div class="fig"><div class="fig-card"><svg class="diagram" viewBox="0 0 640 398" role="img" aria-label="Bảng ký hiệu 6 loại quan hệ"><path class="rel" d="M24,34 H164" marker-end="url(#m-tri)"/>
+<text class="cname" x="196" y="30">Inheritance (Generalization)</text>
+<text class="mem" x="196" y="51">nét liền · tam giác rỗng → is-a · extends</text>
+<path class="rel dash" d="M24,98 H164" marker-end="url(#m-tri)"/>
+<text class="cname" x="196" y="94">Realization (Implementation)</text>
+<text class="mem" x="196" y="115">nét đứt · tam giác rỗng → implements interface</text>
+<path class="rel" d="M24,162 H164" marker-start="url(#m-dia-f)"/>
+<text class="cname" x="196" y="158">Composition</text>
+<text class="mem" x="196" y="179">nét liền · thoi đặc ở phía tổng thể → sở hữu, sống chết cùng nhau</text>
+<path class="rel" d="M24,226 H164" marker-start="url(#m-dia-o)"/>
+<text class="cname" x="196" y="222">Aggregation</text>
+<text class="mem" x="196" y="243">nét liền · thoi rỗng ở phía tổng thể → has-a, phần sống độc lập</text>
+<path class="rel" d="M24,290 H164" marker-end="url(#m-open)"/>
+<text class="cname" x="196" y="286">Association</text>
+<text class="mem" x="196" y="307">nét liền · mũi tên mở (có thể không có) → biết nhau lâu dài (field)</text>
+<path class="rel dash" d="M24,354 H164" marker-end="url(#m-open)"/>
+<text class="cname" x="196" y="350">Dependency</text>
+<text class="mem" x="196" y="371">nét đứt · mũi tên mở → dùng tạm (tham số, biến cục bộ)</text></svg></div><div class="fig-cap">6 quan hệ = (liền | đứt) × (tam giác | thoi đặc | thoi rỗng | mũi tên mở)</div></div>
+  </section>
+  <section>
+    <div class="tag">03. Inheritance · Generalization</div>
+    <h2 class="c-abs">Nét liền + tam giác rỗng: “là một” (is-a)</h2>
+    <p class="desc">Class con kế thừa thuộc tính và hành vi của class cha, có thể ghi đè. Tam giác rỗng đặt ở <b>class cha</b>. Ví dụ quen thuộc từ bài trước: <code>Animal</code> abstract với <code>eat()</code>.</p>
+    <div class="fig"><div class="fig-card"><svg class="diagram" viewBox="0 0 600 160" role="img"><g transform="translate(20,20)">
+<rect class="cls" width="200" height="120" rx="8"/>
+<path d="M0,36 V8 a8,8 0 0 1 8,-8 H192 a8,8 0 0 1 8,8 V36 Z" fill="#dbeafe" stroke="#334155" stroke-width="2"/>
+<text class="cname" x="100.0" y="24" text-anchor="middle">Dog</text>
+<line class="sep" x1="0" y1="36" x2="200" y2="36"/>
+<text class="mem" x="12" y="60">- breed: string</text>
+<line class="sep" x1="0" y1="68" x2="200" y2="68"/>
+<text class="mem" x="12" y="92">+ eat()</text>
+<text class="mem" x="12" y="112">+ bark()</text>
+</g>
+<g transform="translate(380,20)">
+<rect class="cls" width="200" height="116" rx="8"/>
+<path d="M0,52 V8 a8,8 0 0 1 8,-8 H192 a8,8 0 0 1 8,8 V52 Z" fill="#fef9c3" stroke="#334155" stroke-width="2"/>
+<text class="stereo" x="100.0" y="20" text-anchor="middle">«abstract»</text>
+<text class="cname it" x="100.0" y="40" text-anchor="middle">Animal</text>
+<line class="sep" x1="0" y1="52" x2="200" y2="52"/>
+<text class="mem" x="12" y="76"># name: string</text>
+<line class="sep" x1="0" y1="84" x2="200" y2="84"/>
+<text class="mem it" x="12" y="108">+ eat()</text>
+</g>
+<path class="rel" d="M220,66 H380" marker-end="url(#m-tri)"/>
+<text class="rlabel" x="300" y="54" text-anchor="middle">is-a</text></svg></div><div class="fig-cap">Dog là một Animal · tam giác chỉ về class cha</div></div>
+    <div class="list-lbl">Code tương ứng</div>
+<span class="formula"><span class="k">abstract class</span> Animal {
+  <span class="k">protected</span> name: string;
+  <span class="k">abstract</span> eat(): void;
+}
+<span class="k">class</span> Dog <span class="k">extends</span> Animal {
+  eat() { <span class="c">/* ăn xương */</span> }
+  bark() { <span class="c">/* gâu gâu */</span> }
+}</span>
+    <div class="list-lbl">Nhận biết</div>
+    <div class="danger-list"><div class="row"><span class="ic good">✓</span><div>Code có <code>extends</code>.</div></div><div class="row"><span class="ic good">✓</span><div>Câu “X <b>là một</b> Y” nghe tự nhiên: Dog là một Animal.</div></div><div class="row"><span class="ic bad">!</span><div>Chỉ để tái sử dụng code mà câu “là một” nghe gượng (Order extends ArrayList) thì nên dùng composition.</div></div></div>
+  </section>
+  <section>
+    <div class="tag">04. Realization · Implementation</div>
+    <h2 class="c-key">Nét đứt + tam giác rỗng: “thực hiện hợp đồng”</h2>
+    <p class="desc">Class hiện thực các method mà interface khai báo. Cùng hình tam giác như kế thừa vì cũng là quan hệ is-a, nhưng <b>nét đứt</b> vì không nhận code nào từ interface, chỉ nhận <b>hợp đồng</b>. Đây chính là <b>Abstraction</b>: interface mô tả “What”, class lo “How”.</p>
+    <div class="fig"><div class="fig-card"><svg class="diagram" viewBox="0 0 600 160" role="img"><g transform="translate(20,20)">
+<rect class="cls" width="200" height="120" rx="8"/>
+<path d="M0,36 V8 a8,8 0 0 1 8,-8 H192 a8,8 0 0 1 8,8 V36 Z" fill="#dbeafe" stroke="#334155" stroke-width="2"/>
+<text class="cname" x="100.0" y="24" text-anchor="middle">RedisCache</text>
+<line class="sep" x1="0" y1="36" x2="200" y2="36"/>
+<text class="mem" x="12" y="60">- client: RedisClient</text>
+<line class="sep" x1="0" y1="68" x2="200" y2="68"/>
+<text class="mem" x="12" y="92">+ get(key)</text>
+<text class="mem" x="12" y="112">+ set(key, v)</text>
+</g>
+<g transform="translate(380,20)">
+<rect class="cls" width="200" height="118" rx="8"/>
+<path d="M0,52 V8 a8,8 0 0 1 8,-8 H192 a8,8 0 0 1 8,8 V52 Z" fill="#ede9fe" stroke="#334155" stroke-width="2"/>
+<text class="stereo" x="100.0" y="20" text-anchor="middle">«interface»</text>
+<text class="cname" x="100.0" y="40" text-anchor="middle">Cache</text>
+<line class="sep" x1="0" y1="52" x2="200" y2="52"/>
+<line class="sep" x1="0" y1="66" x2="200" y2="66"/>
+<text class="mem it" x="12" y="90">+ get(key)</text>
+<text class="mem it" x="12" y="110">+ set(key, v)</text>
+</g>
+<path class="rel dash" d="M220,66 H380" marker-end="url(#m-tri)"/>
+<text class="rlabel" x="300" y="54" text-anchor="middle">implements</text></svg></div><div class="fig-cap">RedisCache hiện thực Cache · tam giác chỉ về interface</div></div>
+    <div class="list-lbl">Code tương ứng</div>
+<span class="formula"><span class="k">interface</span> Cache {
+  get(key: string): Promise&lt;string | null&gt;;
+  set(key: string, v: string): Promise&lt;void&gt;;
+}
+<span class="k">class</span> RedisCache <span class="k">implements</span> Cache {
+  <span class="k">private</span> client: RedisClient;
+  get(key) { <span class="k">return</span> <span class="k">this</span>.client.get(key); }
+  set(key, v) { <span class="k">return</span> <span class="k">this</span>.client.set(key, v); }
+}</span>
+    <div class="list-lbl">Nhận biết</div>
+    <div class="danger-list"><div class="row"><span class="ic good">✓</span><div>Code có <code>implements</code> (Java, TS, C#) hoặc class thoả interface (Go).</div></div><div class="row"><span class="ic good">✓</span><div>Bên gọi chỉ phụ thuộc <code>Cache</code>, đổi sang <code>MemoryCache</code> không phải sửa code gọi.</div></div><div class="row"><span class="ic key">≠</span><div>Khác Inheritance ở <b>nét đứt</b>: không kế thừa code, chỉ cam kết chữ ký method.</div></div></div>
+  </section>
+  <section>
+    <div class="tag">05. Composition</div>
+    <h2 class="c-enc">Nét liền + thoi đặc: “sở hữu”, sống chết cùng nhau</h2>
+    <p class="desc">Tổng thể <b>sở hữu</b> phần. Phần được tạo ra bên trong tổng thể, không chia sẻ cho ai khác, và <b>bị huỷ khi tổng thể bị huỷ</b>. Thoi đặc nằm ở phía tổng thể.</p>
+    <div class="fig"><div class="fig-card"><svg class="diagram" viewBox="0 0 600 160" role="img"><g transform="translate(20,20)">
+<rect class="cls" width="200" height="100" rx="8"/>
+<path d="M0,36 V8 a8,8 0 0 1 8,-8 H192 a8,8 0 0 1 8,8 V36 Z" fill="#dbeafe" stroke="#334155" stroke-width="2"/>
+<text class="cname" x="100.0" y="24" text-anchor="middle">Order</text>
+<line class="sep" x1="0" y1="36" x2="200" y2="36"/>
+<text class="mem" x="12" y="60">- items: OrderItem[]</text>
+<line class="sep" x1="0" y1="68" x2="200" y2="68"/>
+<text class="mem" x="12" y="92">+ addItem(p, qty)</text>
+</g>
+<g transform="translate(380,20)">
+<rect class="cls" width="200" height="120" rx="8"/>
+<path d="M0,36 V8 a8,8 0 0 1 8,-8 H192 a8,8 0 0 1 8,8 V36 Z" fill="#dbeafe" stroke="#334155" stroke-width="2"/>
+<text class="cname" x="100.0" y="24" text-anchor="middle">OrderItem</text>
+<line class="sep" x1="0" y1="36" x2="200" y2="36"/>
+<text class="mem" x="12" y="60">- qty: number</text>
+<text class="mem" x="12" y="80">- price: number</text>
+<line class="sep" x1="0" y1="88" x2="200" y2="88"/>
+<text class="mem" x="12" y="112">+ subtotal()</text>
+</g>
+<path class="rel" d="M220,66 H380" marker-start="url(#m-dia-f)"/>
+<text class="rlabel" x="300" y="54" text-anchor="middle">sở hữu</text>
+<text class="mult" x="236" y="88" text-anchor="middle">1</text>
+<text class="mult" x="364" y="88" text-anchor="middle">1..*</text></svg></div><div class="fig-cap">Xoá Order thì các OrderItem của nó cũng không còn ý nghĩa · thoi đặc ở Order</div></div>
+    <div class="list-lbl">Code tương ứng</div>
+<span class="formula"><span class="k">class</span> Order {
+  <span class="k">private</span> items: OrderItem[] = [];
+  addItem(p: Product, qty: number) {
+    <span class="c">// Order tự tạo OrderItem, không nhận từ bên ngoài</span>
+    <span class="k">this</span>.items.push(<span class="k">new</span> OrderItem(p, qty));
+  }
+}</span>
+    <div class="list-lbl">Nhận biết</div>
+    <div class="danger-list"><div class="row"><span class="ic good">✓</span><div>Phần được <code>new</code> <b>bên trong</b> tổng thể và không lộ ra để nơi khác giữ.</div></div><div class="row"><span class="ic good">✓</span><div>Phép thử: xoá tổng thể thì phần có còn ý nghĩa không? <b>Không</b> → composition.</div></div><div class="row"><span class="ic key">1</span><div>Một phần chỉ thuộc về <b>đúng một</b> tổng thể tại một thời điểm.</div></div></div>
+  </section>
+  <section>
+    <div class="tag">06. Aggregation</div>
+    <h2 class="c-sdk">Nét liền + thoi rỗng: “có”, nhưng phần sống độc lập</h2>
+    <p class="desc">Tổng thể chứa phần, nhưng phần <b>được tạo ở nơi khác</b>, có thể thuộc nhiều tổng thể và <b>vẫn tồn tại</b> khi tổng thể bị xoá. Thoi rỗng nằm ở phía tổng thể.</p>
+    <div class="fig"><div class="fig-card"><svg class="diagram" viewBox="0 0 600 140" role="img"><g transform="translate(20,20)">
+<rect class="cls" width="200" height="100" rx="8"/>
+<path d="M0,36 V8 a8,8 0 0 1 8,-8 H192 a8,8 0 0 1 8,8 V36 Z" fill="#dbeafe" stroke="#334155" stroke-width="2"/>
+<text class="cname" x="100.0" y="24" text-anchor="middle">Team</text>
+<line class="sep" x1="0" y1="36" x2="200" y2="36"/>
+<text class="mem" x="12" y="60">- members: Developer[]</text>
+<line class="sep" x1="0" y1="68" x2="200" y2="68"/>
+<text class="mem" x="12" y="92">+ add(dev)</text>
+</g>
+<g transform="translate(380,20)">
+<rect class="cls" width="200" height="100" rx="8"/>
+<path d="M0,36 V8 a8,8 0 0 1 8,-8 H192 a8,8 0 0 1 8,8 V36 Z" fill="#dbeafe" stroke="#334155" stroke-width="2"/>
+<text class="cname" x="100.0" y="24" text-anchor="middle">Developer</text>
+<line class="sep" x1="0" y1="36" x2="200" y2="36"/>
+<text class="mem" x="12" y="60">- name: string</text>
+<line class="sep" x1="0" y1="68" x2="200" y2="68"/>
+<text class="mem" x="12" y="92">+ code()</text>
+</g>
+<path class="rel" d="M220,66 H380" marker-start="url(#m-dia-o)"/>
+<text class="rlabel" x="300" y="54" text-anchor="middle">có</text>
+<text class="mult" x="236" y="88" text-anchor="middle">0..*</text>
+<text class="mult" x="364" y="88" text-anchor="middle">*</text></svg></div><div class="fig-cap">Giải tán Team, các Developer vẫn còn · thoi rỗng ở Team</div></div>
+    <div class="list-lbl">Code tương ứng</div>
+<span class="formula"><span class="k">class</span> Team {
+  <span class="k">private</span> members: Developer[] = [];
+  add(dev: Developer) {
+    <span class="c">// Developer được tạo ở nơi khác rồi truyền vào</span>
+    <span class="k">this</span>.members.push(dev);
+  }
+}</span>
+    <div class="list-lbl">Nhận biết</div>
+    <div class="danger-list"><div class="row"><span class="ic good">✓</span><div>Phần được <b>truyền vào</b> (qua constructor hoặc method) chứ không do tổng thể tạo ra.</div></div><div class="row"><span class="ic good">✓</span><div>Phép thử: xoá Team thì Developer vẫn còn → aggregation.</div></div><div class="row"><span class="ic bad">!</span><div>Nhiều team thực tế không phân biệt aggregation với association; khi không chắc, vẽ association là an toàn.</div></div></div>
+  </section>
+  <section>
+    <div class="tag">07. Association</div>
+    <h2 class="c-abs">Nét liền (+ mũi tên mở): “biết nhau” lâu dài</h2>
+    <p class="desc">Hai class có liên kết bền vững: một bên giữ tham chiếu tới bên kia dưới dạng <b>field</b>. Mũi tên mở cho biết <b>chiều điều hướng</b>: từ Order đi tới được Customer. Không có mũi tên nghĩa là hai chiều (hoặc chưa quan tâm chiều).</p>
+    <div class="fig"><div class="fig-card"><svg class="diagram" viewBox="0 0 600 140" role="img"><g transform="translate(20,20)">
+<rect class="cls" width="200" height="100" rx="8"/>
+<path d="M0,36 V8 a8,8 0 0 1 8,-8 H192 a8,8 0 0 1 8,8 V36 Z" fill="#dbeafe" stroke="#334155" stroke-width="2"/>
+<text class="cname" x="100.0" y="24" text-anchor="middle">Order</text>
+<line class="sep" x1="0" y1="36" x2="200" y2="36"/>
+<text class="mem" x="12" y="60">- customer: Customer</text>
+<line class="sep" x1="0" y1="68" x2="200" y2="68"/>
+<text class="mem" x="12" y="92">+ shipTo(): Address</text>
+</g>
+<g transform="translate(380,20)">
+<rect class="cls" width="200" height="100" rx="8"/>
+<path d="M0,36 V8 a8,8 0 0 1 8,-8 H192 a8,8 0 0 1 8,8 V36 Z" fill="#dbeafe" stroke="#334155" stroke-width="2"/>
+<text class="cname" x="100.0" y="24" text-anchor="middle">Customer</text>
+<line class="sep" x1="0" y1="36" x2="200" y2="36"/>
+<text class="mem" x="12" y="60">- name: string</text>
+<line class="sep" x1="0" y1="68" x2="200" y2="68"/>
+<text class="mem" x="12" y="92">+ address()</text>
+</g>
+<path class="rel" d="M220,66 H380" marker-end="url(#m-open)"/>
+<text class="rlabel" x="300" y="54" text-anchor="middle">đặt bởi</text>
+<text class="mult" x="236" y="88" text-anchor="middle">*</text>
+<text class="mult" x="364" y="88" text-anchor="middle">1</text></svg></div><div class="fig-cap">Mỗi Order thuộc 1 Customer, một Customer có nhiều Order · Order biết Customer</div></div>
+    <div class="list-lbl">Code tương ứng</div>
+<span class="formula"><span class="k">class</span> Order {
+  <span class="k">constructor</span>(<span class="k">private</span> customer: Customer) {}
+  shipTo() { <span class="k">return</span> <span class="k">this</span>.customer.address(); }
+}</span>
+    <div class="list-lbl">Nhận biết</div>
+    <div class="danger-list"><div class="row"><span class="ic good">✓</span><div>Có <b>field</b> kiểu class kia, giữ suốt vòng đời object.</div></div><div class="row"><span class="ic good">✓</span><div>Không mang nghĩa “toàn thể – bộ phận”: Customer không phải một phần của Order.</div></div><div class="row"><span class="ic key">→</span><div>Có mũi tên: một chiều. Không mũi tên: hai chiều hoặc chưa xác định.</div></div></div>
+  </section>
+  <section>
+    <div class="tag">08. Dependency</div>
+    <h2 class="c-bad">Nét đứt + mũi tên mở: “dùng tạm”</h2>
+    <p class="desc">Quan hệ yếu nhất: class chỉ dùng class kia <b>trong lúc chạy một method</b>, dưới dạng tham số, biến cục bộ, giá trị trả về hay gọi static. Không giữ lại thành field. Ví dụ <code>login(data: LoginData)</code> ở bài trước.</p>
+    <div class="fig"><div class="fig-card"><svg class="diagram" viewBox="0 0 600 160" role="img"><g transform="translate(20,20)">
+<rect class="cls" width="200" height="82" rx="8"/>
+<path d="M0,36 V8 a8,8 0 0 1 8,-8 H192 a8,8 0 0 1 8,8 V36 Z" fill="#dbeafe" stroke="#334155" stroke-width="2"/>
+<text class="cname" x="100.0" y="24" text-anchor="middle">AuthService</text>
+<line class="sep" x1="0" y1="36" x2="200" y2="36"/>
+<line class="sep" x1="0" y1="50" x2="200" y2="50"/>
+<text class="mem" x="12" y="74">+ login(data: LoginData)</text>
+</g>
+<g transform="translate(380,20)">
+<rect class="cls" width="200" height="120" rx="8"/>
+<path d="M0,36 V8 a8,8 0 0 1 8,-8 H192 a8,8 0 0 1 8,8 V36 Z" fill="#dbeafe" stroke="#334155" stroke-width="2"/>
+<text class="cname" x="100.0" y="24" text-anchor="middle">LoginData</text>
+<line class="sep" x1="0" y1="36" x2="200" y2="36"/>
+<text class="mem" x="12" y="60">- username: string</text>
+<text class="mem" x="12" y="80">- password: string</text>
+<line class="sep" x1="0" y1="88" x2="200" y2="88"/>
+<text class="mem" x="12" y="112">+ validate()</text>
+</g>
+<path class="rel dash" d="M220,66 H380" marker-end="url(#m-open)"/>
+<text class="rlabel" x="300" y="54" text-anchor="middle">«use»</text></svg></div><div class="fig-cap">AuthService chỉ dùng LoginData trong lúc login · nét đứt, mũi tên chỉ về class được dùng</div></div>
+    <div class="list-lbl">Code tương ứng</div>
+<span class="formula"><span class="k">class</span> AuthService {
+  login(data: LoginData) {      <span class="c">// chỉ là tham số</span>
+    data.validate();
+    <span class="c">// ... không lưu data vào this</span>
+  }
+}</span>
+    <div class="list-lbl">Nhận biết</div>
+    <div class="danger-list"><div class="row"><span class="ic good">✓</span><div>Class kia chỉ xuất hiện ở <b>tham số, biến cục bộ, kiểu trả về</b> hoặc lời gọi static.</div></div><div class="row"><span class="ic good">✓</span><div>Đổi class kia có thể làm hỏng method, nên vẫn cần vẽ để thấy mức độ phụ thuộc.</div></div><div class="row"><span class="ic key">≠</span><div>Nếu lưu vào <code>this.data</code> thì không còn là dependency mà là association.</div></div></div>
+  </section>
+  <section>
+    <div class="tag">09. Bội số (multiplicity)</div>
+    <h2 class="c-sdk">Con số ở hai đầu đường nối</h2>
+    <p class="desc">Số ghi ở đầu nào thì nói về <b>số lượng object của class ở đầu đó</b>, tính trên một object ở đầu bên kia. <code>Order "*" — "1" Customer</code> đọc là: một Customer có nhiều Order, mỗi Order có đúng một Customer.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Ký hiệu</th><th>Nghĩa</th><th>Ví dụ</th></tr></thead>
+      <tbody>
+        <tr><td class="k">1</td><td>đúng một</td><td>mỗi Order có đúng 1 Customer</td></tr>
+        <tr><td class="k">0..1</td><td>không hoặc một</td><td>Product có thể chưa thuộc Category nào</td></tr>
+        <tr><td class="k">* (0..*)</td><td>không hoặc nhiều</td><td>Customer có 0..* Order</td></tr>
+        <tr><td class="k">1..*</td><td>ít nhất một</td><td>Order có ít nhất 1 OrderItem</td></tr>
+        <tr><td class="k">2..5</td><td>khoảng cụ thể</td><td>Team có 2 đến 5 người</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section>
+    <div class="tag">10. Những cặp dễ nhầm</div>
+    <h2 class="c-bad">Phân biệt bằng câu hỏi, không bằng cảm giác</h2>
+    <div class="compare">
+      <div class="card enc"><h3>COMPOSITION vs AGGREGATION</h3><ul><li>Hỏi: <b>xoá tổng thể, phần có mất theo không?</b></li><li>Mất theo, do tổng thể tạo ra → <b>thoi đặc</b>.</li><li>Vẫn còn, được truyền vào từ ngoài → <b>thoi rỗng</b>.</li></ul></div>
+      <div class="card abs"><h3>ASSOCIATION vs DEPENDENCY</h3><ul><li>Hỏi: <b>có lưu thành field không?</b></li><li>Có field, giữ lâu dài → <b>nét liền</b> (association).</li><li>Chỉ tham số, biến cục bộ → <b>nét đứt</b> (dependency).</li></ul></div>
+      <div class="card sdk"><h3>INHERITANCE vs REALIZATION</h3><ul><li>Hỏi: <b>có nhận code từ bên kia không?</b></li><li><code>extends</code> class → <b>nét liền</b> + tam giác.</li><li><code>implements</code> interface → <b>nét đứt</b> + tam giác.</li></ul></div>
+      <div class="card bad"><h3>VẼ NGƯỢC HƯỚNG</h3><ul><li>Tam giác chỉ về <b>cha / interface</b>, không chỉ về con.</li><li>Thoi nằm ở <b>tổng thể</b>, không ở phần.</li><li>Mũi tên dependency chỉ về <b>class được dùng</b>.</li></ul></div>
+    </div>
+  </section>
+  <section>
+    <div class="tag">11. Chọn đường nối nào?</div>
+    <h2 class="c-key">Đi lần lượt qua 4 câu hỏi</h2>
+    <div class="chain">
+      <div class="chain-step"><div class="n">CÂU 01</div><h4>A “là một” B?</h4><p>B là class → <b>Inheritance</b>. B là interface → <b>Realization</b>.</p></div>
+      <div class="chain-step"><div class="n">CÂU 02</div><h4>A chứa B như bộ phận?</h4><p>B sống chết cùng A → <b>Composition</b>. B sống độc lập → <b>Aggregation</b>.</p></div>
+      <div class="chain-step"><div class="n">CÂU 03</div><h4>A giữ B làm field?</h4><p>Có → <b>Association</b> (thêm mũi tên nếu chỉ A biết B).</p></div>
+      <div class="chain-step"><div class="n">CÂU 04</div><h4>A chỉ dùng B tạm thời?</h4><p>Tham số, biến cục bộ → <b>Dependency</b>.</p></div>
+    </div>
+  </section>
+  <section>
+    <div class="tag">12. Bảng tra cứu nhanh</div>
+    <h2 class="c-key">6 quan hệ trên một bảng</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Quan hệ</th><th>Nét</th><th>Đầu</th><th>Đặt ở</th><th>Câu đọc</th><th>Dấu hiệu trong code</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Inheritance</td><td>liền</td><td>tam giác rỗng</td><td>class cha</td><td>là một</td><td><code>extends</code></td></tr>
+        <tr><td class="k">Realization</td><td>đứt</td><td>tam giác rỗng</td><td>interface</td><td>thực hiện</td><td><code>implements</code></td></tr>
+        <tr><td class="k">Composition</td><td>liền</td><td>thoi đặc</td><td>tổng thể</td><td>sở hữu</td><td>field + tự <code>new</code> bên trong</td></tr>
+        <tr><td class="k">Aggregation</td><td>liền</td><td>thoi rỗng</td><td>tổng thể</td><td>có</td><td>field, nhận từ bên ngoài</td></tr>
+        <tr><td class="k">Association</td><td>liền</td><td>mũi tên mở / không</td><td>class được biết</td><td>biết</td><td>field tham chiếu</td></tr>
+        <tr><td class="k">Dependency</td><td>đứt</td><td>mũi tên mở</td><td>class được dùng</td><td>dùng tạm</td><td>tham số, biến cục bộ</td></tr>
+      </tbody>
+    </table></div>
+    <div class="list-lbl">Độ “chặt” của liên kết</div>
+    <div class="danger-list">
+      <div class="row"><span class="ic key">↑</span><div>Dependency &lt; Association &lt; Aggregation &lt; Composition <span class="dim">(Inheritance là mức gắn chặt nhất: class con phụ thuộc cả code lẫn thiết kế của cha).</span></div></div>
+      <div class="row"><span class="ic good">✓</span><div>Thiết kế tốt thường ưu tiên liên kết <b>lỏng</b>: phụ thuộc vào interface (realization + dependency) thay vì class cụ thể.</div></div>
+    </div>
+  </section>
+</div>
+<footer><b>Tam giác</b> là “là một”, <b>thoi</b> là “chứa”, <b>mũi tên mở</b> là “biết / dùng”; <b>nét đứt</b> là quan hệ yếu hơn của cùng loại.</footer>
+
+<!-- sdn:foot -->
+<nav class="sdn-nav" aria-label="Bài trước, bài sau" data-root="../../../" data-lesson-id="backend/oop/oop-02.html"></nav>
+<script>document.write('<script src="../../../lessons/lessons.js?t=' + Date.now() + '"><\/script>')</script>
+<script src="../../../assets/app.js"></script>
+<!-- /sdn:foot -->
+</body>
+</html>
