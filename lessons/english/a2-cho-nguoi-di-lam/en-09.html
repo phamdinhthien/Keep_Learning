@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buổi 9: Giới thiệu đồng nghiệp và small talk ở công sở</title>
+<meta name="description" content="Nice to meet you và các biến thể, giới thiệu vị trí/phòng ban/quản lý, head office vs branch, travel for/to work, small talk (How&#x27;s your day going?, mức độ good → extremely good), Could you…/Do you mind + V-ing, từ chối lịch sự, I&#x27;m working on…, hỏi lại và xác nhận thông tin, thanks for…">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#101418; --panel:#181d23; --line:#2b333c; --ink:#e6ebf0; --ink-dim:#94a1ae;
+    --abs:#60a5fa; --enc:#5eead4; --bad:#fb7185; --sdk:#f5a524; --key:#c084fc;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.6;padding:0 0 60px;overflow-x:hidden}
+  .wrap{max-width:860px;margin:0 auto;padding:0 16px}
+  header{padding:48px 16px 20px;text-align:center;max-width:900px;margin:0 auto}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:14px}
+  h1{font-size:clamp(26px,5.6vw,40px);font-weight:800;letter-spacing:-.01em;max-width:720px;margin:0 auto 14px;line-height:1.2}
+  h1 .a{color:var(--abs)} h1 .b{color:var(--enc)}
+  .lead-sub{color:var(--ink-dim);font-size:15px;max-width:620px;margin:0 auto}
+  .fig{margin:24px 0 22px}
+  .fig-card{background:#fff;border-radius:20px;padding:22px 24px;box-shadow:0 14px 36px rgba(0,0,0,.35);color:#1e293b}
+  @media (max-width:520px){.fig-card{padding:12px 8px;border-radius:14px}}
+  .fig-card svg.diagram{width:100%;height:auto;display:block;font-family:'Inter',sans-serif}
+  .fig-cap{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-dim);letter-spacing:.06em;text-align:center;margin-top:10px}
+  .cls{fill:#fff;stroke:#334155;stroke-width:2}
+  .sep{stroke:#334155;stroke-width:1.5}
+  .cname{font-size:16px;font-weight:700;fill:#1e293b}
+  .cname.it,.mem.it{font-style:italic}
+  .stereo{font-size:12px;font-weight:600;fill:#7c3aed;font-family:'JetBrains Mono',monospace}
+  .mem{font-size:13.5px;fill:#1e293b;font-family:'JetBrains Mono',monospace}
+  .mem.ul{text-decoration:underline}
+  .rel{fill:none;stroke:#334155;stroke-width:2}
+  .rel.dash{stroke-dasharray:8 6}
+  .mult{font-size:14px;font-weight:700;fill:#ea580c;font-family:'JetBrains Mono',monospace}
+  .rlabel{font-size:13px;font-weight:600;fill:#475569;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+  section{padding:40px 0;border-top:1px solid var(--line)}
+  .tag{font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:10px}
+  h2{font-size:22px;font-weight:700;margin-bottom:10px;line-height:1.3}
+  .c-abs{color:var(--abs)} .c-enc{color:var(--enc)} .c-bad{color:var(--bad)} .c-sdk{color:var(--sdk)} .c-key{color:var(--key)}
+  p.desc{color:var(--ink-dim);font-size:14.5px;margin-bottom:16px;max-width:680px}
+  p.desc b{color:var(--ink)}
+  code{font-family:'IBM Plex Mono',monospace;font-size:12.5px;background:rgba(255,255,255,.05);padding:1px 5px;border-radius:4px}
+  .list-lbl{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin:18px 0 10px}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+  @media (max-width:560px){.compare{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .card h3{font-family:'IBM Plex Mono',monospace;font-size:13px;margin-bottom:10px;letter-spacing:.04em}
+  .card.abs{border-top:2px solid var(--abs)} .card.abs h3{color:var(--abs)}
+  .card.enc{border-top:2px solid var(--enc)} .card.enc h3{color:var(--enc)}
+  .card.sdk{border-top:2px solid var(--sdk)} .card.sdk h3{color:var(--sdk)}
+  .card.bad h3{color:var(--bad)} .card.good h3{color:var(--enc)}
+  .card ul{padding-left:18px;font-size:13px;color:var(--ink-dim)}
+  .card ul li{margin-bottom:6px} .card ul li b{color:var(--ink);font-weight:600}
+  .formula{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink);background:#000;border:1px solid var(--line);padding:9px 11px;border-radius:6px;margin-bottom:12px;display:block;white-space:pre;overflow-x:auto;line-height:1.55}
+  .formula .c{color:#6b7785} .formula .k{color:var(--key)} .formula .e{color:var(--bad)} .formula .g{color:var(--enc)}
+  .chain{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-bottom:8px}
+  .chain-step{flex:1 1 160px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+  .chain-step .n{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--sdk);letter-spacing:.08em;margin-bottom:6px}
+  .chain-step h4{font-size:14px;margin-bottom:6px}
+  .chain-step p{font-size:12.5px;color:var(--ink-dim)}
+  .danger-list{display:flex;flex-direction:column;gap:8px}
+  .danger-list .row{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-size:13.5px}
+  .danger-list .ic{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:700;font-family:'IBM Plex Mono',monospace}
+  .ic.bad{background:rgba(251,113,133,.14);color:var(--bad)}
+  .ic.good{background:rgba(94,234,212,.12);color:var(--enc)}
+  .ic.key{background:rgba(192,132,252,.14);color:var(--key)}
+  .ic.sdk{background:rgba(245,165,36,.14);color:var(--sdk)}
+  .danger-list .row span.dim{color:var(--ink-dim)}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:18px;border:1px solid var(--line)}
+  th,td{text-align:left;padding:10px 12px;border:1px solid var(--line);vertical-align:top}
+  th{font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-dim);background:var(--panel)}
+  td.k{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink);white-space:nowrap}
+  .tbl{overflow-x:auto}
+  footer{text-align:center;padding:40px 20px 0;color:var(--ink-dim);font-size:12.5px;font-family:'IBM Plex Mono',monospace}
+  footer b{color:var(--ink)}
+
+  .ipa{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700;color:var(--enc)}
+  .card .ipa{font-size:18px}
+  .ex{display:flex;flex-direction:column;gap:8px;margin:10px 0 16px}
+  .ex div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px}
+  .ex .en{color:var(--ink);font-weight:600} .ex .vi{color:var(--ink-dim);font-size:13px;display:block;margin-top:2px}
+  .ex .no{border-left:3px solid var(--bad)} .ex .ok{border-left:3px solid var(--enc)}
+  .ex .no .en{text-decoration:line-through;text-decoration-color:var(--bad)}
+  .hw{background:rgba(245,165,36,.08);border:1px solid rgba(245,165,36,.35);border-radius:12px;padding:14px 18px;font-size:14px}
+  .hw b{color:var(--sdk)}
+  details.q{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:14px}
+  details.q summary{cursor:pointer;color:var(--ink)} details.q p{color:var(--enc);margin-top:8px}
+</style>
+
+<!-- sdn:head -->
+  <meta name="lesson:id" content="en-09">
+  <meta name="lesson:title" content="Buổi 9: Giới thiệu đồng nghiệp và small talk ở công sở">
+  <meta name="lesson:description" content="Nice to meet you và các biến thể, giới thiệu vị trí/phòng ban/quản lý, head office vs branch, travel for/to work, small talk (How&#x27;s your day going?, mức độ good → extremely good), Could you…/Do you mind + V-ing, từ chối lịch sự, I&#x27;m working on…, hỏi lại và xác nhận thông tin, thanks for…">
+  <meta name="lesson:order" content="9">
+  <meta name="lesson:khoa" content="English">
+  <meta name="lesson:lop" content="A2 - Cho người đi làm">
+  <meta name="lesson:lop-order" content="1">
+  <meta name="lesson:read-time" content="12 phút đọc">
+  <meta name="lesson:source" content="">
+  <link rel="stylesheet" href="../../../assets/shell.css">
+<!-- /sdn:head -->
+</head>
+<body>
+<!-- sdn:bar -->
+<nav class="sdn-bar" aria-label="Điều hướng"><a class="sdn-brand" href="../../../index.html">System Design Notes</a><span class="sdn-crumbs"><a href="../../../index.html">Category</a><span>›</span><a href="../../../index.html#/english">English</a><span>›</span><a href="../../../index.html#/english/a2-cho-nguoi-di-lam">A2 - Cho người đi làm</a></span></nav>
+<!-- /sdn:bar -->
+
+<header>
+  <div class="eyebrow">English A2 · Cho người đi làm · Buổi 09 · 18/12/2026</div>
+  <h1>Giới thiệu đồng nghiệp và <span class="b">small talk</span> ở công sở</h1>
+  <div class="lead-sub">Chào hỏi khi gặp người mới, giới thiệu vai trò và phòng ban, câu hỏi xã giao đầu tuần, nhờ vả và từ chối lịch sự, cập nhật tiến độ, hỏi lại khi chưa hiểu và lời cảm ơn cuối buổi.</div>
+</header>
+<div class="wrap">
+<section>
+  <div class="tag">01. Khởi động</div>
+  <h2 class="c-abs">Làm việc nhóm nhỏ hay nhóm lớn?</h2>
+  <div class="ex">
+    <div class="ok"><span class="en">I prefer working in a small team because there are fewer problems.</span><span class="vi">problems có -s</span></div>
+    <div class="ok"><span class="en">I'm an introvert, so I like a small team.</span><span class="vi">introvert: người hướng nội · extrovert: người hướng ngoại</span></div>
+    <div class="ok"><span class="en">It depends on the topic. I really like talking about technical issues.</span></div>
+    <div class="ok"><span class="en">I only meet new people when my company has a recruitment campaign.</span><span class="vi">recruitment: tuyển dụng</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">02. Câu hỏi xã giao trong tuần</div>
+  <h2 class="c-enc">How's your week going?</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Câu hỏi</th><th>Dùng khi</th><th>Trả lời mẫu</th></tr></thead>
+    <tbody>
+      <tr><td class="k">How's your week going?</td><td>giữa hoặc cuối tuần</td><td>Not bad. I still have a lot of work and feel a little stressed.</td></tr>
+      <tr><td class="k">Are you busy at work?</td><td>ngày làm việc trong tuần</td><td>Luckily, I'm less busy today because I finished my tasks.</td></tr>
+      <tr><td class="k">What are you working on right now?</td><td>ở văn phòng</td><td>I'm working on a new project.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="danger-list">
+    <div class="row"><span class="ic sdk">!</span><div>Trả lời xong thì <b>đưa thêm thông tin</b> (vì sao bận, đang làm gì), đừng dừng ở “Yes, I'm busy.”</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">03. Phát âm hay sai</div>
+  <h2 class="c-key">Từ “nhìn bốn âm, đọc ba âm”</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Từ</th><th>Phiên âm</th><th>Lưu ý</th></tr></thead>
+    <tbody>
+      <tr><td class="k">comfortable</td><td class="ipa">/ˈkʌmftəbl/</td><td>nuốt âm “or”: COMF-tə-bl</td></tr>
+      <tr><td class="k">vegetable</td><td class="ipa">/ˈvedʒtəbl/</td><td>3 âm tiết: VEJ-tə-bl</td></tr>
+      <tr><td class="k">week</td><td class="ipa">/wiːk/</td><td>i dài</td></tr>
+      <tr><td class="k">applications</td><td class="ipa">/ˌæplɪˈkeɪʃnz/</td><td>số nhiều, bật /z/ cuối</td></tr>
+      <tr><td class="k">Mrs / Mr</td><td class="ipa">/ˈmɪsɪz/ /ˈmɪstər/</td><td>Mr có âm /s/ ở giữa</td></tr>
+      <tr><td class="k">transfer</td><td class="ipa">/trænsˈfɜːr/</td><td>có âm /n/ ở giữa</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <div class="tag">04. Gặp người mới</div>
+  <h2 class="c-sdk">Nice to meet you và các biến thể</h2>
+  <div class="ex">
+    <div class="ok"><span class="en">— Nice to meet you. — Nice to meet you too.</span></div>
+    <div class="ok"><span class="en">Great to meet you. / I'm glad to meet you.</span><span class="vi">với đồng nghiệp, khách đến thăm công ty</span></div>
+    <div class="ok"><span class="en">It's my honor to meet you.</span><span class="vi">với cấp trên lớn hoặc người rất có kinh nghiệm mà bạn kính trọng</span></div>
+  </div>
+  <div class="list-lbl">Giới thiệu một người</div>
+  <div class="ex">
+    <div class="ok"><span class="en">This is Anna. She works in the head office. She's the leader of the credit team.</span><span class="vi">tên + nơi làm việc + vị trí (role/position)</span></div>
+    <div class="ok"><span class="en">— Do you know John in the Hanoi office? — Yes, I do. / No, I don't.</span></div>
+    <div class="ok"><span class="en">— How is she? — She's fine. / She's not fine.</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">05. Vai trò và phòng ban</div>
+  <h2 class="c-enc">What do you do? Which department…?</h2>
+  <div class="ex">
+    <div class="ok"><span class="en">— What do you do? — I'm a software engineer at a tech company in Hanoi.</span><span class="vi">thêm thông tin: công ty gì, ở đâu</span></div>
+    <div class="ok"><span class="en">— Which department do you work in? — I work in the production department. / I work in the underwriting department.</span></div>
+    <div class="ok"><span class="en">— Who is your manager? — My manager is Mr. Nam.</span></div>
+    <div class="ok"><span class="en">How many people are there in your team? — About eight.</span></div>
+    <div class="ok"><span class="en">I work in the Ho Chi Minh City office / branch.</span><span class="vi">địa danh + office; văn phòng chính: <b>head office</b> (không phải “main office”)</span></div>
+    <div class="ok"><span class="en">I'm not good at IT. → My IT skills are not very good.</span><span class="vi">thêm “skills” khi nói về kỹ năng</span></div>
+    <div class="ok"><span class="en">I can't control my spending.</span><span class="vi">spending: việc chi tiêu</span></div>
+  </div>
+  <div class="compare">
+    <div class="card abs"><h3>TRAVEL FOR WORK</h3><ul><li>Đi công tác.</li><li><i>I have never travelled for work. Maybe I will if I get a promotion.</i></li></ul></div>
+    <div class="card enc"><h3>TRAVEL TO WORK</h3><ul><li>Cách đi đến chỗ làm.</li><li><i>I travel to work by motorbike.</i></li></ul></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">06. Small talk</div>
+  <h2 class="c-abs">Bắt chuyện và tăng mức độ khi trả lời</h2>
+  <div class="ex">
+    <div class="ok"><span class="en">How's your day going? / How was your first day of the week?</span></div>
+    <div class="ok"><span class="en">Did you have a good weekend?</span><span class="vi">hay hỏi vào thứ Hai</span></div>
+    <div class="ok"><span class="en">Pretty busy. How about you? / What about you?</span><span class="vi">trả lời xong thì hỏi lại để giữ cuộc trò chuyện</span></div>
+    <div class="ok"><span class="en">I usually sleep in on Saturdays.</span><span class="vi">sleep in: ngủ nướng</span></div>
+    <div class="ok"><span class="en">I have a hectic schedule this week. / I'm overloaded.</span><span class="vi">hectic schedule: lịch kín mít</span></div>
+  </div>
+  <div class="list-lbl">Đừng chỉ nói “good”: nói rõ mức độ</div>
+  <div class="tbl"><table>
+    <thead><tr><th>Mức</th><th>Câu</th></tr></thead>
+    <tbody>
+      <tr><td class="k">tạm ổn</td><td>It was quite good. / pretty good.</td></tr>
+      <tr><td class="k">tốt</td><td>It was very good.</td></tr>
+      <tr><td class="k">rất rất tốt</td><td>It was extremely good.</td></tr>
+      <tr><td class="k">tốt nhất từ trước tới nay</td><td>It was the best weekend I have ever had.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <div class="tag">07. Nhờ vả</div>
+  <h2 class="c-key">Could you + V · Do you mind + V-ing</h2>
+  <div class="compare">
+    <div class="card abs"><h3>COULD YOU + V NGUYÊN MẪU</h3><ul><li>Bạn có thể… không?</li><li><i>Could you help me with this issue, please?</i></li><li><i>Could you tell me the reference number of this policy?</i></li></ul></div>
+    <div class="card enc"><h3>DO YOU MIND + V-ING</h3><ul><li>Bạn có phiền không nếu… (ngại làm phiền)</li><li><i>Do you mind handing me that book?</i></li><li><i>Do you mind processing my application?</i></li></ul></div>
+  </div>
+  <div class="danger-list">
+    <div class="row"><span class="ic good">✓</span><div>Thêm <b>please</b> ở cuối cho lịch sự. Nói “help me <b>with</b> this issue”, gọn hơn “help me to fix this issue”.</div></div>
+  </div>
+  <div class="list-lbl">Hỏi xem người kia có rảnh không</div>
+  <div class="ex">
+    <div class="ok"><span class="en">Have you got a quick minute? / Do you have a minute?</span></div>
+    <div class="ok"><span class="en">Yes, of course. · Sure, no problem. · Sure, I got you. · No problem.</span><span class="vi">đồng ý: lên giọng ở cuối cho tự nhiên</span></div>
+  </div>
+  <div class="list-lbl">Từ chối lịch sự (đừng chỉ nói “No, I don't”)</div>
+  <div class="ex">
+    <div class="ok"><span class="en">I'm afraid I can't. I'm very busy right now.</span></div>
+    <div class="ok"><span class="en">I'm quite busy now. Can we talk later?</span></div>
+    <div class="ok"><span class="en">I'm busy at the moment. I'll get back to you when I can.</span></div>
+    <div class="ok"><span class="en">I'm busy now. Can I do it at 2 p.m.?</span><span class="vi">đề xuất một khung giờ khác</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">08. Cập nhật tiến độ</div>
+  <h2 class="c-sdk">Quick update</h2>
+  <div class="ex">
+    <div class="ok"><span class="en">— Where are we with the project? — We're working on the bugs right now.</span></div>
+    <div class="ok"><span class="en">I'm working on checking the documents.</span></div>
+    <div class="ok"><span class="en">It's almost done. I'll send it to you soon.</span></div>
+    <div class="ok"><span class="en">I'm running a bit late on processing the applications.</span><span class="vi">running late on…: đang chậm tiến độ việc…</span></div>
+    <div class="ok"><span class="en">Just to let you know, the client called.</span><span class="vi">báo nhanh một thông tin</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">09. Khi chưa hiểu</div>
+  <h2 class="c-enc">Hỏi lại và xác nhận thông tin</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Tình huống</th><th>Câu</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Trong nhóm, thân</td><td>Sorry, I don't get it. Could you say that again?</td></tr>
+      <tr><td class="k">Trang trọng hơn</td><td>I'm not sure I follow. Could you say it again?</td></tr>
+      <tr><td class="k">Muốn rõ hơn</td><td>Could you clarify that, please?</td></tr>
+      <tr><td class="k">Người kia nói nhanh</td><td>Could you speak a bit slower, please?</td></tr>
+      <tr><td class="k">Xác nhận lại</td><td>So you mean we will submit the data before 4 p.m.?</td></tr>
+      <tr><td class="k">Cần kiểm tra</td><td>Let me double-check that and get back to you.</td></tr>
+      <tr><td class="k">Thấy chưa hợp lý</td><td>I'm sorry, but I don't think it makes sense. Could you explain again?</td></tr>
+      <tr><td class="k">Thấy hợp lý</td><td>OK, that makes sense.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <div class="tag">10. Lời cảm ơn cuối buổi</div>
+  <h2 class="c-abs">Thanks for…</h2>
+  <div class="ex">
+    <div class="ok"><span class="en">Thanks a lot for your attention. / Thanks for listening.</span><span class="vi">kết thúc bài thuyết trình</span></div>
+    <div class="ok"><span class="en">Thanks for your understanding.</span><span class="vi">khi xin nghỉ, xin lùi hạn</span></div>
+    <div class="ok"><span class="en">Thank you for your participation. / Thanks for joining.</span></div>
+    <div class="ok"><span class="en">Thank you for helping me. Have a great day!</span></div>
+  </div>
+  <div class="danger-list">
+    <div class="row"><span class="ic good">✓</span><div>Khi thuyết trình: nói <b>chậm</b> để giữ được âm s cuối, và lên xuống giọng cho tự nhiên thay vì đọc đều đều.</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">11. Tự kiểm tra</div>
+  <h2 class="c-key">Biến câu thẳng thừng thành câu lịch sự</h2>
+  <details class="q"><summary>“Speak slower.”</summary><p>Could you speak a bit slower, please?</p></details>
+  <details class="q"><summary>“Give me that file.”</summary><p>Do you mind handing me that file? / Could you give me that file, please?</p></details>
+  <details class="q"><summary>“No, I don't have time.” (khi được hỏi có rảnh không)</summary><p>I'm afraid I'm quite busy right now. Can we talk at 3 p.m.?</p></details>
+  <details class="q"><summary>“I don't understand.” (trong cuộc họp với phòng khác)</summary><p>I'm not sure I follow. Could you clarify that, please?</p></details>
+</section>
+
+<section>
+  <div class="tag">12. Bài tập về nhà</div>
+  <div class="hw"><b>Practice 1 (bắt buộc):</b> viết lại các câu nói quá thẳng thành câu lịch sự, dùng mẫu câu đã học.<br><b>Practice 2:</b> bài luyện thêm trong file giáo viên gửi.<br><b>Tuỳ chọn:</b> nghe video và điền thông tin về hành động của các nhân vật.<br><b>Nói:</b> giới thiệu vai trò (role) của bạn và các việc bạn làm trong một đoạn ngắn.</div>
+</section>
+
+</div>
+<footer>Tổng hợp từ bản ghi buổi học ngày 18/12/2026 · khoá A2 cho người đi làm.<br>Tên và thông tin cá nhân của học viên trong buổi học đã được lược bỏ.</footer>
+
+<!-- sdn:foot -->
+<nav class="sdn-nav" aria-label="Bài trước, bài sau" data-root="../../../" data-lesson-id="english/a2-cho-nguoi-di-lam/en-09.html"></nav>
+<script>document.write('<script src="../../../lessons/lessons.js?t=' + Date.now() + '"><\/script>')</script>
+<script src="../../../assets/app.js"></script>
+<!-- /sdn:foot -->
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buổi 4: So sánh hơn và so sánh nhất</title>
+<meta name="description" content="So sánh hơn/nhất ở công sở: tính từ ngắn -er/-est, tính từ dài more/most, đuôi -y, gấp đôi phụ âm, trạng từ -ly dùng more (trừ early), good/bad/far, much/far/slightly, less, tính từ vs trạng từ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#101418; --panel:#181d23; --line:#2b333c; --ink:#e6ebf0; --ink-dim:#94a1ae;
+    --abs:#60a5fa; --enc:#5eead4; --bad:#fb7185; --sdk:#f5a524; --key:#c084fc;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.6;padding:0 0 60px;overflow-x:hidden}
+  .wrap{max-width:860px;margin:0 auto;padding:0 16px}
+  header{padding:48px 16px 20px;text-align:center;max-width:900px;margin:0 auto}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:14px}
+  h1{font-size:clamp(26px,5.6vw,40px);font-weight:800;letter-spacing:-.01em;max-width:720px;margin:0 auto 14px;line-height:1.2}
+  h1 .a{color:var(--abs)} h1 .b{color:var(--enc)}
+  .lead-sub{color:var(--ink-dim);font-size:15px;max-width:620px;margin:0 auto}
+  .fig{margin:24px 0 22px}
+  .fig-card{background:#fff;border-radius:20px;padding:22px 24px;box-shadow:0 14px 36px rgba(0,0,0,.35);color:#1e293b}
+  @media (max-width:520px){.fig-card{padding:12px 8px;border-radius:14px}}
+  .fig-card svg.diagram{width:100%;height:auto;display:block;font-family:'Inter',sans-serif}
+  .fig-cap{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-dim);letter-spacing:.06em;text-align:center;margin-top:10px}
+  .cls{fill:#fff;stroke:#334155;stroke-width:2}
+  .sep{stroke:#334155;stroke-width:1.5}
+  .cname{font-size:16px;font-weight:700;fill:#1e293b}
+  .cname.it,.mem.it{font-style:italic}
+  .stereo{font-size:12px;font-weight:600;fill:#7c3aed;font-family:'JetBrains Mono',monospace}
+  .mem{font-size:13.5px;fill:#1e293b;font-family:'JetBrains Mono',monospace}
+  .mem.ul{text-decoration:underline}
+  .rel{fill:none;stroke:#334155;stroke-width:2}
+  .rel.dash{stroke-dasharray:8 6}
+  .mult{font-size:14px;font-weight:700;fill:#ea580c;font-family:'JetBrains Mono',monospace}
+  .rlabel{font-size:13px;font-weight:600;fill:#475569;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+  section{padding:40px 0;border-top:1px solid var(--line)}
+  .tag{font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:10px}
+  h2{font-size:22px;font-weight:700;margin-bottom:10px;line-height:1.3}
+  .c-abs{color:var(--abs)} .c-enc{color:var(--enc)} .c-bad{color:var(--bad)} .c-sdk{color:var(--sdk)} .c-key{color:var(--key)}
+  p.desc{color:var(--ink-dim);font-size:14.5px;margin-bottom:16px;max-width:680px}
+  p.desc b{color:var(--ink)}
+  code{font-family:'IBM Plex Mono',monospace;font-size:12.5px;background:rgba(255,255,255,.05);padding:1px 5px;border-radius:4px}
+  .list-lbl{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin:18px 0 10px}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+  @media (max-width:560px){.compare{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .card h3{font-family:'IBM Plex Mono',monospace;font-size:13px;margin-bottom:10px;letter-spacing:.04em}
+  .card.abs{border-top:2px solid var(--abs)} .card.abs h3{color:var(--abs)}
+  .card.enc{border-top:2px solid var(--enc)} .card.enc h3{color:var(--enc)}
+  .card.sdk{border-top:2px solid var(--sdk)} .card.sdk h3{color:var(--sdk)}
+  .card.bad h3{color:var(--bad)} .card.good h3{color:var(--enc)}
+  .card ul{padding-left:18px;font-size:13px;color:var(--ink-dim)}
+  .card ul li{margin-bottom:6px} .card ul li b{color:var(--ink);font-weight:600}
+  .formula{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink);background:#000;border:1px solid var(--line);padding:9px 11px;border-radius:6px;margin-bottom:12px;display:block;white-space:pre;overflow-x:auto;line-height:1.55}
+  .formula .c{color:#6b7785} .formula .k{color:var(--key)} .formula .e{color:var(--bad)} .formula .g{color:var(--enc)}
+  .chain{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-bottom:8px}
+  .chain-step{flex:1 1 160px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+  .chain-step .n{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--sdk);letter-spacing:.08em;margin-bottom:6px}
+  .chain-step h4{font-size:14px;margin-bottom:6px}
+  .chain-step p{font-size:12.5px;color:var(--ink-dim)}
+  .danger-list{display:flex;flex-direction:column;gap:8px}
+  .danger-list .row{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-size:13.5px}
+  .danger-list .ic{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:700;font-family:'IBM Plex Mono',monospace}
+  .ic.bad{background:rgba(251,113,133,.14);color:var(--bad)}
+  .ic.good{background:rgba(94,234,212,.12);color:var(--enc)}
+  .ic.key{background:rgba(192,132,252,.14);color:var(--key)}
+  .ic.sdk{background:rgba(245,165,36,.14);color:var(--sdk)}
+  .danger-list .row span.dim{color:var(--ink-dim)}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:18px;border:1px solid var(--line)}
+  th,td{text-align:left;padding:10px 12px;border:1px solid var(--line);vertical-align:top}
+  th{font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-dim);background:var(--panel)}
+  td.k{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink);white-space:nowrap}
+  .tbl{overflow-x:auto}
+  footer{text-align:center;padding:40px 20px 0;color:var(--ink-dim);font-size:12.5px;font-family:'IBM Plex Mono',monospace}
+  footer b{color:var(--ink)}
+
+  .ipa{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700;color:var(--enc)}
+  .card .ipa{font-size:18px}
+  .ex{display:flex;flex-direction:column;gap:8px;margin:10px 0 16px}
+  .ex div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px}
+  .ex .en{color:var(--ink);font-weight:600} .ex .vi{color:var(--ink-dim);font-size:13px;display:block;margin-top:2px}
+  .ex .no{border-left:3px solid var(--bad)} .ex .ok{border-left:3px solid var(--enc)}
+  .ex .no .en{text-decoration:line-through;text-decoration-color:var(--bad)}
+  .hw{background:rgba(245,165,36,.08);border:1px solid rgba(245,165,36,.35);border-radius:12px;padding:14px 18px;font-size:14px}
+  .hw b{color:var(--sdk)}
+  details.q{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:14px}
+  details.q summary{cursor:pointer;color:var(--ink)} details.q p{color:var(--enc);margin-top:8px}
+</style>
+
+<!-- sdn:head -->
+  <meta name="lesson:id" content="en-04">
+  <meta name="lesson:title" content="Buổi 4: So sánh hơn và so sánh nhất">
+  <meta name="lesson:description" content="So sánh hơn/nhất ở công sở: tính từ ngắn -er/-est, tính từ dài more/most, đuôi -y, gấp đôi phụ âm, trạng từ -ly dùng more (trừ early), good/bad/far, much/far/slightly, less, tính từ vs trạng từ.">
+  <meta name="lesson:order" content="4">
+  <meta name="lesson:khoa" content="English">
+  <meta name="lesson:lop" content="A2 - Cho người đi làm">
+  <meta name="lesson:lop-order" content="1">
+  <meta name="lesson:read-time" content="12 phút đọc">
+  <meta name="lesson:source" content="">
+  <link rel="stylesheet" href="../../../assets/shell.css">
+<!-- /sdn:head -->
+</head>
+<body>
+<!-- sdn:bar -->
+<nav class="sdn-bar" aria-label="Điều hướng"><a class="sdn-brand" href="../../../index.html">System Design Notes</a><span class="sdn-crumbs"><a href="../../../index.html">Category</a><span>›</span><a href="../../../index.html#/english">English</a><span>›</span><a href="../../../index.html#/english/a2-cho-nguoi-di-lam">A2 - Cho người đi làm</a></span></nav>
+<!-- /sdn:bar -->
+
+<header>
+  <div class="eyebrow">English A2 · Cho người đi làm · Buổi 04 · 04/12/2026</div>
+  <h1><span class="a">So sánh hơn</span> và <span class="b">so sánh nhất</span></h1>
+  <div class="lead-sub">Dùng so sánh để báo cáo số liệu, chọn giải pháp, chọn nhà cung cấp: quy tắc tính từ ngắn/dài, trạng từ, bất quy tắc, mức độ chênh lệch.</div>
+</header>
+<div class="wrap">
+<section>
+  <div class="tag">01. Dùng so sánh ở đâu</div>
+  <h2 class="c-abs">Báo cáo, chọn giải pháp, chọn nhà cung cấp</h2>
+  <div class="danger-list">
+    <div class="row"><span class="ic key">1</span><div><b>Ra quyết định:</b> nhóm đưa ra hai giải pháp, trưởng nhóm so sánh rồi chọn cái tốt hơn, tốt nhất.</div></div>
+    <div class="row"><span class="ic key">2</span><div><b>Báo cáo số liệu, giải quyết vấn đề:</b> <i>Sales this quarter are higher than last quarter.</i></div></div>
+    <div class="row"><span class="ic key">3</span><div><b>Chọn nhà cung cấp:</b> <i>Supplier B offers the most competitive price among our vendors.</i></div></div>
+    <div class="row"><span class="ic key">4</span><div><b>Đề xuất cải tiến:</b> phần mềm mới <i>faster</i>, <i>more accurate</i>, <i>more user-friendly</i> hơn bản cũ; giải pháp <i>more cost-effective</i> (tiết kiệm chi phí hơn).</div></div>
+  </div>
+  <div class="ex">
+    <div class="ok"><span class="en">Today is busier than yesterday.</span></div>
+    <div class="ok"><span class="en">Our new server runs faster than the previous one.</span><span class="vi">the previous one / the old one: cái trước, cái cũ</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">02. Hai công thức</div>
+  <h2 class="c-key">Động từ thường hay to be?</h2>
+<span class="formula"><span class="c">// động từ thường: miêu tả hành động</span>
+S + V + adj/adv so sánh + than + B      Our new server <span class="k">runs</span> faster than the old one.
+<span class="c">// to be: miêu tả tính chất, trạng thái</span>
+S + be + adj so sánh + than + B         She <span class="k">is</span> smarter than I am.</span>
+  <div class="danger-list">
+    <div class="row"><span class="ic key">≥2</span><div>So sánh hơn cần <b>ít nhất hai đối tượng</b> (có thể so một cái với hai cái còn lại: <i>This pen is cheaper than the other two.</i>).</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">03. Tính từ ngắn và dài</div>
+  <h2 class="c-enc">Một âm tiết: -er/-est · Hai âm tiết trở lên: more/most</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Loại</th><th>So sánh hơn</th><th>So sánh nhất</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Ngắn (1 âm tiết)</td><td>tall → taller than</td><td>the tallest</td></tr>
+      <tr><td class="k">Dài (≥2 âm tiết)</td><td>beautiful → more beautiful than</td><td>the most beautiful</td></tr>
+      <tr><td class="k">Kết thúc -y</td><td>busy → busier, happy → happier, easy → easier</td><td>the busiest</td></tr>
+      <tr><td class="k">Kết thúc -e</td><td>safe → safer, nice → nicer (chỉ thêm -r)</td><td>the safest</td></tr>
+      <tr><td class="k">Nguyên âm + phụ âm cuối</td><td>big → bigger, hot → hotter (gấp đôi phụ âm)</td><td>the biggest</td></tr>
+      <tr><td class="k">Hai âm tiết đặc biệt</td><td>clever → cleverer, quiet → quieter</td><td>the cleverest</td></tr>
+    </tbody>
+  </table></div>
+  <div class="ex">
+    <div class="ok"><span class="en">She is taller than me. / She is more beautiful than I am.</span></div>
+    <div class="ok"><span class="en">She is happier than I am.</span><span class="vi">đuôi -y theo công thức tính từ ngắn</span></div>
+    <div class="no"><span class="en">She is more happier than I am.</span><span class="vi">không dùng more cùng với -er</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">04. Trạng từ</div>
+  <h2 class="c-sdk">Trạng từ -ly luôn dùng more/most (trừ early)</h2>
+  <p class="desc">Quy tắc bỏ -y thêm -ier chỉ áp dụng cho <b>tính từ</b>. Trạng từ đuôi <b>-ly</b> (quickly, smoothly, effectively, accurately, carefully) dù mấy âm tiết cũng dùng <b>more/most</b>.</p>
+  <div class="ex">
+    <div class="ok"><span class="en">The new printer operates more quietly.</span></div>
+    <div class="no"><span class="en">effectivelier</span><span class="vi">sai: phải là more effectively</span></div>
+    <div class="ok"><span class="en">Next time, please arrive earlier.</span><span class="vi"><b>early → earlier → the earliest</b>: ngoại lệ duy nhất</span></div>
+  </div>
+  <div class="compare">
+    <div class="card abs"><h3>TÍNH TỪ → BỔ NGHĨA DANH TỪ</h3><ul><li><i>She is a beautiful girl.</i></li><li>beautiful miêu tả “girl”.</li></ul></div>
+    <div class="card enc"><h3>TRẠNG TỪ → BỔ NGHĨA ĐỘNG TỪ</h3><ul><li><i>The printer operates quietly.</i></li><li>quietly miêu tả cách máy “operates”.</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">05. Bất quy tắc</div>
+  <h2 class="c-key">Phải học thuộc</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Gốc</th><th>Hơn</th><th>Nhất</th></tr></thead>
+    <tbody>
+      <tr><td>good / well</td><td>better</td><td>the best</td></tr>
+      <tr><td>bad / badly</td><td>worse</td><td>the worst</td></tr>
+      <tr><td>far</td><td>farther / further</td><td>the farthest / the furthest</td></tr>
+      <tr><td>many / much</td><td>more</td><td>the most</td></tr>
+      <tr><td>fun</td><td>more fun</td><td>the most fun</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <div class="tag">06. So sánh nhất</div>
+  <h2 class="c-enc">Luôn có “the” và một phạm vi</h2>
+  <div class="ex">
+    <div class="ok"><span class="en">Do you think this is the best solution?</span></div>
+    <div class="ok"><span class="en">Which department achieved the highest KPI in the company last year?</span></div>
+    <div class="ok"><span class="en">Friday afternoon is always the busiest time at our customer service desk.</span><span class="vi">không so với cái gì cụ thể → so sánh nhất</span></div>
+    <div class="no"><span class="en">Which department achieved highest KPI…</span><span class="vi">thiếu “the”</span></div>
+  </div>
+  <div class="danger-list">
+    <div class="row"><span class="ic key">⊂</span><div>So sánh nhất luôn trong một <b>phạm vi</b>: in my class, in the company, in the world. Cây bút rẻ nhất trong nhà chưa chắc rẻ nhất ở cửa hàng bên cạnh.</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">07. Mức độ chênh lệch</div>
+  <h2 class="c-sdk">much/far: hơn nhiều · a bit/slightly: hơn một chút</h2>
+  <div class="ex">
+    <div class="ok"><span class="en">This marketing campaign was much more successful than last quarter's.</span></div>
+    <div class="ok"><span class="en">It's far more expensive.</span></div>
+    <div class="ok"><span class="en">I'm slightly taller than my brother. / It's a bit cheaper.</span></div>
+    <div class="ok"><span class="en">Thanks to the internet, I can learn English much more efficiently.</span><span class="vi">thanks to: nhờ vào</span></div>
+    <div class="ok"><span class="en">Data analysis has become easier than ever before.</span><span class="vi">than ever before: hơn bao giờ hết</span></div>
+    <div class="no"><span class="en">very happier · more easier</span><span class="vi">không dùng very hay more trước dạng so sánh hơn: dùng much happier, much easier</span></div>
+  </div>
+  <div class="list-lbl">So sánh kém</div>
+  <div class="ex">
+    <div class="ok"><span class="en">My old watch is less modern than my new one.</span><span class="vi">less + tính từ: kém hơn</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">08. Từ vựng công sở</div>
+  <h2 class="c-abs">Tính từ hay dùng khi so sánh</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Từ</th><th>Nghĩa</th><th>Ví dụ</th></tr></thead>
+    <tbody>
+      <tr><td class="k">urgent</td><td>khẩn cấp</td><td>This project is more urgent than the other one.</td></tr>
+      <tr><td class="k">reliable</td><td>đáng tin cậy</td><td>Supplier A is more reliable than supplier B.</td></tr>
+      <tr><td class="k">flexible</td><td>linh hoạt</td><td>My working hours are more flexible than my colleague's.</td></tr>
+      <tr><td class="k">productive</td><td>năng suất</td><td>—</td></tr>
+      <tr><td class="k">efficient</td><td>hiệu quả (ít lãng phí)</td><td>much more efficient</td></tr>
+      <tr><td class="k">competitive (price)</td><td>(giá) cạnh tranh</td><td>the most competitive price</td></tr>
+      <tr><td class="k">durable</td><td>bền</td><td>the most durable phone</td></tr>
+      <tr><td class="k">quarter</td><td>quý; 1/4</td><td>this quarter's marketing campaign</td></tr>
+    </tbody>
+  </table></div>
+  <div class="danger-list">
+    <div class="row"><span class="ic good">✓</span><div>Thay <i>give</i> bằng từ chuyên nghiệp hơn: <b>provide</b> (cung cấp), <b>suggest</b> (đề xuất). <i>Can you provide a better solution?</i></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">09. Luyện nói</div>
+  <h2 class="c-enc">Chọn hai đồ vật cùng chức năng và so sánh</h2>
+  <div class="ex">
+    <div class="ok"><span class="en">Water is healthier than coffee, and I think it is the cheapest drink.</span></div>
+    <div class="ok"><span class="en">I prefer a fan to an air conditioner. A fan makes me feel more comfortable, and it is cheaper.</span><span class="vi">feel + more comfortable; prefer A to B</span></div>
+    <div class="ok"><span class="en">I prefer sneakers to high heels because they make me feel more comfortable.</span></div>
+    <div class="ok"><span class="en">I like this one more because it is cheaper and it writes much more smoothly.</span><span class="vi">dùng cả tính từ ngắn và dài trong một câu</span></div>
+    <div class="ok"><span class="en">The air conditioner gives me a runny nose.</span><span class="vi">runny nose: chảy nước mũi</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">10. Tự kiểm tra</div>
+  <h2 class="c-key">Chọn dạng đúng</h2>
+  <details class="q"><summary>The new printer operates ___ (quiet) than the old one.</summary><p>more quietly (trạng từ bổ nghĩa cho “operates”)</p></details>
+  <details class="q"><summary>Online payment is ___ (easy) than before. Muốn nhấn “dễ hơn nhiều”?</summary><p>much easier</p></details>
+  <details class="q"><summary>This year we had ___ (bad) technical issues ever.</summary><p>the worst</p></details>
+  <details class="q"><summary>To avoid traffic, arrive at the office 15 minutes ___ (early).</summary><p>earlier</p></details>
+  <details class="q"><summary>Supplier C sent ___ (big) orders than last year.</summary><p>bigger</p></details>
+</section>
+
+<section>
+  <div class="tag">11. Bài tập về nhà</div>
+  <div class="hw"><b>1.</b> Làm hết phần bài tập còn lại trong file.<br><b>2.</b> Quay video so sánh hai đồ vật trong nhà (hoặc cái mới và cái cũ), nói vì sao thích cái này hơn; dùng cả so sánh hơn và so sánh nhất.<br><b>3. (Tuỳ chọn)</b> Tìm hiểu và quay video giải thích <b>so sánh kép</b>: <i>The earlier we submit the proposal, the higher our chances of winning.</i> (càng… càng…).</div>
+</section>
+
+</div>
+<footer>Tổng hợp từ bản ghi buổi học ngày 04/12/2026 · khoá A2 cho người đi làm.<br>Tên và thông tin cá nhân của học viên trong buổi học đã được lược bỏ.</footer>
+
+<!-- sdn:foot -->
+<nav class="sdn-nav" aria-label="Bài trước, bài sau" data-root="../../../" data-lesson-id="english/a2-cho-nguoi-di-lam/en-04.html"></nav>
+<script>document.write('<script src="../../../lessons/lessons.js?t=' + Date.now() + '"><\/script>')</script>
+<script src="../../../assets/app.js"></script>
+<!-- /sdn:foot -->
+</body>
+</html>

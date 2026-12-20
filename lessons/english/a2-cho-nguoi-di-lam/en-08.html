@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buổi 8: Khảo sát nơi làm việc và đặt câu hỏi</title>
+<meta name="description" content="Survey, facilities, canteen, break room; workplace vs workspace; company has/doesn&#x27;t have; every vs very, something vs some things, sometime vs sometimes; Wh-questions và Yes/No questions, ngữ điệu xuống/lên; lỗi hay gặp khi trả lời.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#101418; --panel:#181d23; --line:#2b333c; --ink:#e6ebf0; --ink-dim:#94a1ae;
+    --abs:#60a5fa; --enc:#5eead4; --bad:#fb7185; --sdk:#f5a524; --key:#c084fc;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.6;padding:0 0 60px;overflow-x:hidden}
+  .wrap{max-width:860px;margin:0 auto;padding:0 16px}
+  header{padding:48px 16px 20px;text-align:center;max-width:900px;margin:0 auto}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:14px}
+  h1{font-size:clamp(26px,5.6vw,40px);font-weight:800;letter-spacing:-.01em;max-width:720px;margin:0 auto 14px;line-height:1.2}
+  h1 .a{color:var(--abs)} h1 .b{color:var(--enc)}
+  .lead-sub{color:var(--ink-dim);font-size:15px;max-width:620px;margin:0 auto}
+  .fig{margin:24px 0 22px}
+  .fig-card{background:#fff;border-radius:20px;padding:22px 24px;box-shadow:0 14px 36px rgba(0,0,0,.35);color:#1e293b}
+  @media (max-width:520px){.fig-card{padding:12px 8px;border-radius:14px}}
+  .fig-card svg.diagram{width:100%;height:auto;display:block;font-family:'Inter',sans-serif}
+  .fig-cap{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-dim);letter-spacing:.06em;text-align:center;margin-top:10px}
+  .cls{fill:#fff;stroke:#334155;stroke-width:2}
+  .sep{stroke:#334155;stroke-width:1.5}
+  .cname{font-size:16px;font-weight:700;fill:#1e293b}
+  .cname.it,.mem.it{font-style:italic}
+  .stereo{font-size:12px;font-weight:600;fill:#7c3aed;font-family:'JetBrains Mono',monospace}
+  .mem{font-size:13.5px;fill:#1e293b;font-family:'JetBrains Mono',monospace}
+  .mem.ul{text-decoration:underline}
+  .rel{fill:none;stroke:#334155;stroke-width:2}
+  .rel.dash{stroke-dasharray:8 6}
+  .mult{font-size:14px;font-weight:700;fill:#ea580c;font-family:'JetBrains Mono',monospace}
+  .rlabel{font-size:13px;font-weight:600;fill:#475569;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+  section{padding:40px 0;border-top:1px solid var(--line)}
+  .tag{font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:10px}
+  h2{font-size:22px;font-weight:700;margin-bottom:10px;line-height:1.3}
+  .c-abs{color:var(--abs)} .c-enc{color:var(--enc)} .c-bad{color:var(--bad)} .c-sdk{color:var(--sdk)} .c-key{color:var(--key)}
+  p.desc{color:var(--ink-dim);font-size:14.5px;margin-bottom:16px;max-width:680px}
+  p.desc b{color:var(--ink)}
+  code{font-family:'IBM Plex Mono',monospace;font-size:12.5px;background:rgba(255,255,255,.05);padding:1px 5px;border-radius:4px}
+  .list-lbl{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin:18px 0 10px}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+  @media (max-width:560px){.compare{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .card h3{font-family:'IBM Plex Mono',monospace;font-size:13px;margin-bottom:10px;letter-spacing:.04em}
+  .card.abs{border-top:2px solid var(--abs)} .card.abs h3{color:var(--abs)}
+  .card.enc{border-top:2px solid var(--enc)} .card.enc h3{color:var(--enc)}
+  .card.sdk{border-top:2px solid var(--sdk)} .card.sdk h3{color:var(--sdk)}
+  .card.bad h3{color:var(--bad)} .card.good h3{color:var(--enc)}
+  .card ul{padding-left:18px;font-size:13px;color:var(--ink-dim)}
+  .card ul li{margin-bottom:6px} .card ul li b{color:var(--ink);font-weight:600}
+  .formula{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink);background:#000;border:1px solid var(--line);padding:9px 11px;border-radius:6px;margin-bottom:12px;display:block;white-space:pre;overflow-x:auto;line-height:1.55}
+  .formula .c{color:#6b7785} .formula .k{color:var(--key)} .formula .e{color:var(--bad)} .formula .g{color:var(--enc)}
+  .chain{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-bottom:8px}
+  .chain-step{flex:1 1 160px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+  .chain-step .n{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--sdk);letter-spacing:.08em;margin-bottom:6px}
+  .chain-step h4{font-size:14px;margin-bottom:6px}
+  .chain-step p{font-size:12.5px;color:var(--ink-dim)}
+  .danger-list{display:flex;flex-direction:column;gap:8px}
+  .danger-list .row{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-size:13.5px}
+  .danger-list .ic{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:700;font-family:'IBM Plex Mono',monospace}
+  .ic.bad{background:rgba(251,113,133,.14);color:var(--bad)}
+  .ic.good{background:rgba(94,234,212,.12);color:var(--enc)}
+  .ic.key{background:rgba(192,132,252,.14);color:var(--key)}
+  .ic.sdk{background:rgba(245,165,36,.14);color:var(--sdk)}
+  .danger-list .row span.dim{color:var(--ink-dim)}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:18px;border:1px solid var(--line)}
+  th,td{text-align:left;padding:10px 12px;border:1px solid var(--line);vertical-align:top}
+  th{font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-dim);background:var(--panel)}
+  td.k{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink);white-space:nowrap}
+  .tbl{overflow-x:auto}
+  footer{text-align:center;padding:40px 20px 0;color:var(--ink-dim);font-size:12.5px;font-family:'IBM Plex Mono',monospace}
+  footer b{color:var(--ink)}
+
+  .ipa{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700;color:var(--enc)}
+  .card .ipa{font-size:18px}
+  .ex{display:flex;flex-direction:column;gap:8px;margin:10px 0 16px}
+  .ex div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px}
+  .ex .en{color:var(--ink);font-weight:600} .ex .vi{color:var(--ink-dim);font-size:13px;display:block;margin-top:2px}
+  .ex .no{border-left:3px solid var(--bad)} .ex .ok{border-left:3px solid var(--enc)}
+  .ex .no .en{text-decoration:line-through;text-decoration-color:var(--bad)}
+  .hw{background:rgba(245,165,36,.08);border:1px solid rgba(245,165,36,.35);border-radius:12px;padding:14px 18px;font-size:14px}
+  .hw b{color:var(--sdk)}
+  details.q{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:14px}
+  details.q summary{cursor:pointer;color:var(--ink)} details.q p{color:var(--enc);margin-top:8px}
+</style>
+
+<!-- sdn:head -->
+  <meta name="lesson:id" content="en-08">
+  <meta name="lesson:title" content="Buổi 8: Khảo sát nơi làm việc và đặt câu hỏi">
+  <meta name="lesson:description" content="Survey, facilities, canteen, break room; workplace vs workspace; company has/doesn&#x27;t have; every vs very, something vs some things, sometime vs sometimes; Wh-questions và Yes/No questions, ngữ điệu xuống/lên; lỗi hay gặp khi trả lời.">
+  <meta name="lesson:order" content="8">
+  <meta name="lesson:khoa" content="English">
+  <meta name="lesson:lop" content="A2 - Cho người đi làm">
+  <meta name="lesson:lop-order" content="1">
+  <meta name="lesson:read-time" content="11 phút đọc">
+  <meta name="lesson:source" content="">
+  <link rel="stylesheet" href="../../../assets/shell.css">
+<!-- /sdn:head -->
+</head>
+<body>
+<!-- sdn:bar -->
+<nav class="sdn-bar" aria-label="Điều hướng"><a class="sdn-brand" href="../../../index.html">System Design Notes</a><span class="sdn-crumbs"><a href="../../../index.html">Category</a><span>›</span><a href="../../../index.html#/english">English</a><span>›</span><a href="../../../index.html#/english/a2-cho-nguoi-di-lam">A2 - Cho người đi làm</a></span></nav>
+<!-- /sdn:bar -->
+
+<header>
+  <div class="eyebrow">English A2 · Cho người đi làm · Buổi 08 · 14/12/2026</div>
+  <h1>Khảo sát <span class="a">nơi làm việc</span> và <span class="b">đặt câu hỏi</span></h1>
+  <div class="lead-sub">Từ vựng về survey và cơ sở vật chất, workplace vs workspace, does/doesn't với chủ ngữ số ít, các cặp từ dễ nhầm, hai loại câu hỏi và ngữ điệu lên/xuống.</div>
+</header>
+<div class="wrap">
+<section>
+  <div class="tag">01. Survey</div>
+  <h2 class="c-abs">Khảo sát và những từ đi kèm</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Từ</th><th>Nghĩa</th></tr></thead>
+    <tbody>
+      <tr><td class="k">a survey</td><td>bản khảo sát</td></tr>
+      <tr><td class="k">a questionnaire</td><td>bảng câu hỏi</td></tr>
+      <tr><td class="k">opinion · feedback</td><td>ý kiến · phản hồi</td></tr>
+      <tr><td class="k">data · solution</td><td>dữ liệu · giải pháp</td></tr>
+      <tr><td class="k">send / receive a survey</td><td>gửi / nhận khảo sát</td></tr>
+      <tr><td class="k">in person</td><td>trực tiếp, mặt đối mặt</td></tr>
+      <tr><td class="k">quotation · technical specifications</td><td>báo giá · thông số kỹ thuật</td></tr>
+    </tbody>
+  </table></div>
+  <div class="ex">
+    <div class="ok"><span class="en">My company sends us a survey about the workplace at the end of the year.</span></div>
+    <div class="ok"><span class="en">I often receive surveys asking for feedback on department policies.</span></div>
+    <div class="ok"><span class="en">We survey suppliers in person.</span></div>
+    <div class="ok"><span class="en">I'm on a diet, so I don't eat dinner.</span><span class="vi">on a diet: đang ăn kiêng</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">02. Cơ sở vật chất</div>
+  <h2 class="c-enc">Facilities</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Từ</th><th>Nghĩa</th></tr></thead>
+    <tbody>
+      <tr><td class="k">facilities</td><td>cơ sở vật chất (đọc /fəˈsɪlətiz/)</td></tr>
+      <tr><td class="k">a meeting room</td><td>phòng họp</td></tr>
+      <tr><td class="k">a car park</td><td>bãi đỗ xe</td></tr>
+      <tr><td class="k">a canteen / a cafeteria</td><td>căng tin</td></tr>
+      <tr><td class="k">a kitchen area</td><td>khu bếp</td></tr>
+      <tr><td class="k">a break room / an area for relaxing</td><td>phòng nghỉ, khu thư giãn</td></tr>
+      <tr><td class="k">a gym · an exercise bike</td><td>phòng tập · xe đạp tập</td></tr>
+      <tr><td class="k">a desk lamp · a plant</td><td>đèn bàn · chậu cây</td></tr>
+      <tr><td class="k">noise · noise pollution</td><td>tiếng ồn · ô nhiễm tiếng ồn</td></tr>
+    </tbody>
+  </table></div>
+  <div class="compare">
+    <div class="card abs"><h3>WORKPLACE</h3><ul><li>Nơi làm việc nói chung: văn phòng, công ty.</li><li>Rộng, gồm nhiều workspace.</li></ul></div>
+    <div class="card enc"><h3>WORKSPACE</h3><ul><li>Chỗ làm việc của riêng bạn: bàn làm việc.</li><li>Mang tính cá nhân.</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">03. has / doesn't have</div>
+  <h2 class="c-sdk">“My company” là chủ ngữ số ít</h2>
+  <div class="ex">
+    <div class="ok"><span class="en">My company has a meeting room and a car park.</span></div>
+    <div class="ok"><span class="en">My company doesn't have an area for relaxing.</span><span class="vi">sau doesn't, động từ để nguyên mẫu: have</span></div>
+    <div class="no"><span class="en">My company don't have a gym. / My company doesn't has a gym.</span></div>
+    <div class="ok"><span class="en">Does your company have a canteen? — Yes, it does. / No, it doesn't.</span></div>
+    <div class="ok"><span class="en">There are two exercise bikes on every floor.</span></div>
+    <div class="ok"><span class="en">I cook my own breakfast and bring it to work.</span></div>
+    <div class="ok"><span class="en">We take a nap under the desk. / I take a break at my desk.</span></div>
+    <div class="ok"><span class="en">Our departments were rearranged, so we moved to a smaller floor.</span><span class="vi">rearrange: sắp xếp lại</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">04. Cặp từ dễ nhầm</div>
+  <h2 class="c-key">every / very · something / some things · sometime / sometimes</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Từ</th><th>Nghĩa</th><th>Ví dụ</th></tr></thead>
+    <tbody>
+      <tr><td class="k">every /ˈevri/</td><td>mỗi (chỉ 2 âm tiết)</td><td>There are two bikes on every floor.</td></tr>
+      <tr><td class="k">very</td><td>rất</td><td>I study very hard.</td></tr>
+      <tr><td class="k">something</td><td>một điều, một thứ gì đó (không xác định)</td><td>I want to eat something. · I need to do something before it's too late.</td></tr>
+      <tr><td class="k">some things</td><td>vài thứ, vài món</td><td>I need to buy some things for my office.</td></tr>
+      <tr><td class="k">sometime</td><td>một lúc nào đó (không xác định)</td><td>I will call you sometime. · Let's get coffee sometime.</td></tr>
+      <tr><td class="k">some time</td><td>một khoảng thời gian</td><td>He has been gone for some time.</td></tr>
+      <tr><td class="k">sometimes</td><td>thỉnh thoảng (tần suất)</td><td>I sometimes go to the park.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="danger-list">
+    <div class="row"><span class="ic key">≈</span><div><b>rarely</b> (hiếm khi) khác <b>really</b> (thật sự): đọc rõ để không bị nghe nhầm.</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">05. Hai loại câu hỏi</div>
+  <h2 class="c-abs">Wh-questions và Yes/No questions</h2>
+  <div class="compare">
+    <div class="card abs"><h3>WH-QUESTIONS · NGỮ ĐIỆU NGANG/XUỐNG ↘</h3><ul><li>Dùng 7 từ hỏi: what, where, when, who, why, which, how.</li><li>Câu trả lời dài, có thông tin.</li><li><i>What are your working hours? ↘</i></li><li><i>How do you get to work? ↘</i></li></ul></div>
+    <div class="card enc"><h3>YES/NO QUESTIONS · LÊN GIỌNG CUỐI ↗</h3><ul><li>Bắt đầu bằng do/does/is/are…</li><li>Chỉ cần trả lời ngắn: Yes, I do / No, it doesn't.</li><li><i>Do you eat in the canteen? ↗</i></li><li><i>Do you have problems booking meeting rooms? ↗</i></li></ul></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">06. Luyện hỏi đáp</div>
+  <h2 class="c-sdk">Câu hỏi và cách trả lời đúng</h2>
+  <div class="ex">
+    <div class="ok"><span class="en">What are your working hours? — My working hours are from 8 a.m. to 5 p.m.</span></div>
+    <div class="no"><span class="en">My working hours finish from 8 a.m. to 5 p.m. / My working hours start at 8 a.m. finish to 5 p.m.</span><span class="vi">dùng “from … to …”, hoặc “start at … and finish at …”</span></div>
+    <div class="ok"><span class="en">Where is your desk? — It's in the middle of the room. / It's near the window.</span><span class="vi">nhớ đọc âm /z/ của “is”</span></div>
+    <div class="ok"><span class="en">Do you have problems booking meeting rooms? — Sometimes. We don't have enough rooms, so we have online meetings.</span></div>
+    <div class="ok"><span class="en">How do you get to work? — I go to work by bike. / I travel to work by motorbike.</span></div>
+    <div class="no"><span class="en">I work to bicycle.</span><span class="vi">dịch từng chữ từ tiếng Việt</span></div>
+    <div class="ok"><span class="en">What time do you start working?</span></div>
+    <div class="ok"><span class="en">I rarely join meetings.</span><span class="vi"><b>join</b> + meeting, không thêm “to”</span></div>
+    <div class="no"><span class="en">I doesn't eat in the canteen.</span><span class="vi">I → don't</span></div>
+  </div>
+  <div class="danger-list">
+    <div class="row"><span class="ic bad">!</span><div>Lỗi phát âm chung của lớp: <b>âm s cuối</b> (meetings, is) và âm cuối như <i>eight</i>, <i>desk</i> /desk/.</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">07. Tự kiểm tra</div>
+  <h2 class="c-key">Điền và sửa</h2>
+  <details class="q"><summary>My company ___ (not have) a gym.</summary><p>doesn't have</p></details>
+  <details class="q"><summary>Câu “Where is the kitchen area?” lên giọng hay xuống giọng ở cuối?</summary><p>Xuống (Wh-question).</p></details>
+  <details class="q"><summary>“I ___ drink tea.” (thỉnh thoảng)</summary><p>sometimes</p></details>
+  <details class="q"><summary>Phân biệt workplace và workspace.</summary><p>workplace: cả văn phòng, công ty; workspace: chỗ làm việc riêng (bàn của bạn).</p></details>
+</section>
+
+<section>
+  <div class="tag">08. Bài tập về nhà</div>
+  <div class="hw"><b>Video: My working day and my workspace.</b><br>• Giờ làm việc, cách đi làm (by bike, by bus…), những việc bạn làm.<br>• Cơ sở vật chất công ty bạn có và không có.<br>• Mô tả bàn làm việc: có gì đặc biệt (một chậu cây, một con thú bông…).<br>• Bạn muốn thay đổi điều gì ở nơi làm việc, và vì sao.</div>
+</section>
+
+</div>
+<footer>Tổng hợp từ bản ghi buổi học ngày 14/12/2026 · khoá A2 cho người đi làm.<br>Tên và thông tin cá nhân của học viên trong buổi học đã được lược bỏ.</footer>
+
+<!-- sdn:foot -->
+<nav class="sdn-nav" aria-label="Bài trước, bài sau" data-root="../../../" data-lesson-id="english/a2-cho-nguoi-di-lam/en-08.html"></nav>
+<script>document.write('<script src="../../../lessons/lessons.js?t=' + Date.now() + '"><\/script>')</script>
+<script src="../../../assets/app.js"></script>
+<!-- /sdn:foot -->
+</body>
+</html>

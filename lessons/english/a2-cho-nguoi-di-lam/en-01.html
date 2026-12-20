@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buổi 1: Làm quen, bảng IPA và nguyên âm</title>
+<meta name="description" content="Giới thiệu bản thân, bảng IPA 44 âm, 12 nguyên âm đơn (dài/ngắn) và 8 nguyên âm đôi, a/an theo phiên âm, Anh–Anh vs Anh–Mỹ, prefer A to B, at the weekend.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#101418; --panel:#181d23; --line:#2b333c; --ink:#e6ebf0; --ink-dim:#94a1ae;
+    --abs:#60a5fa; --enc:#5eead4; --bad:#fb7185; --sdk:#f5a524; --key:#c084fc;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.6;padding:0 0 60px;overflow-x:hidden}
+  .wrap{max-width:860px;margin:0 auto;padding:0 16px}
+  header{padding:48px 16px 20px;text-align:center;max-width:900px;margin:0 auto}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:14px}
+  h1{font-size:clamp(26px,5.6vw,40px);font-weight:800;letter-spacing:-.01em;max-width:720px;margin:0 auto 14px;line-height:1.2}
+  h1 .a{color:var(--abs)} h1 .b{color:var(--enc)}
+  .lead-sub{color:var(--ink-dim);font-size:15px;max-width:620px;margin:0 auto}
+  .fig{margin:24px 0 22px}
+  .fig-card{background:#fff;border-radius:20px;padding:22px 24px;box-shadow:0 14px 36px rgba(0,0,0,.35);color:#1e293b}
+  @media (max-width:520px){.fig-card{padding:12px 8px;border-radius:14px}}
+  .fig-card svg.diagram{width:100%;height:auto;display:block;font-family:'Inter',sans-serif}
+  .fig-cap{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-dim);letter-spacing:.06em;text-align:center;margin-top:10px}
+  .cls{fill:#fff;stroke:#334155;stroke-width:2}
+  .sep{stroke:#334155;stroke-width:1.5}
+  .cname{font-size:16px;font-weight:700;fill:#1e293b}
+  .cname.it,.mem.it{font-style:italic}
+  .stereo{font-size:12px;font-weight:600;fill:#7c3aed;font-family:'JetBrains Mono',monospace}
+  .mem{font-size:13.5px;fill:#1e293b;font-family:'JetBrains Mono',monospace}
+  .mem.ul{text-decoration:underline}
+  .rel{fill:none;stroke:#334155;stroke-width:2}
+  .rel.dash{stroke-dasharray:8 6}
+  .mult{font-size:14px;font-weight:700;fill:#ea580c;font-family:'JetBrains Mono',monospace}
+  .rlabel{font-size:13px;font-weight:600;fill:#475569;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+  section{padding:40px 0;border-top:1px solid var(--line)}
+  .tag{font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:10px}
+  h2{font-size:22px;font-weight:700;margin-bottom:10px;line-height:1.3}
+  .c-abs{color:var(--abs)} .c-enc{color:var(--enc)} .c-bad{color:var(--bad)} .c-sdk{color:var(--sdk)} .c-key{color:var(--key)}
+  p.desc{color:var(--ink-dim);font-size:14.5px;margin-bottom:16px;max-width:680px}
+  p.desc b{color:var(--ink)}
+  code{font-family:'IBM Plex Mono',monospace;font-size:12.5px;background:rgba(255,255,255,.05);padding:1px 5px;border-radius:4px}
+  .list-lbl{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin:18px 0 10px}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+  @media (max-width:560px){.compare{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .card h3{font-family:'IBM Plex Mono',monospace;font-size:13px;margin-bottom:10px;letter-spacing:.04em}
+  .card.abs{border-top:2px solid var(--abs)} .card.abs h3{color:var(--abs)}
+  .card.enc{border-top:2px solid var(--enc)} .card.enc h3{color:var(--enc)}
+  .card.sdk{border-top:2px solid var(--sdk)} .card.sdk h3{color:var(--sdk)}
+  .card.bad h3{color:var(--bad)} .card.good h3{color:var(--enc)}
+  .card ul{padding-left:18px;font-size:13px;color:var(--ink-dim)}
+  .card ul li{margin-bottom:6px} .card ul li b{color:var(--ink);font-weight:600}
+  .formula{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink);background:#000;border:1px solid var(--line);padding:9px 11px;border-radius:6px;margin-bottom:12px;display:block;white-space:pre;overflow-x:auto;line-height:1.55}
+  .formula .c{color:#6b7785} .formula .k{color:var(--key)} .formula .e{color:var(--bad)} .formula .g{color:var(--enc)}
+  .chain{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-bottom:8px}
+  .chain-step{flex:1 1 160px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+  .chain-step .n{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--sdk);letter-spacing:.08em;margin-bottom:6px}
+  .chain-step h4{font-size:14px;margin-bottom:6px}
+  .chain-step p{font-size:12.5px;color:var(--ink-dim)}
+  .danger-list{display:flex;flex-direction:column;gap:8px}
+  .danger-list .row{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-size:13.5px}
+  .danger-list .ic{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:700;font-family:'IBM Plex Mono',monospace}
+  .ic.bad{background:rgba(251,113,133,.14);color:var(--bad)}
+  .ic.good{background:rgba(94,234,212,.12);color:var(--enc)}
+  .ic.key{background:rgba(192,132,252,.14);color:var(--key)}
+  .ic.sdk{background:rgba(245,165,36,.14);color:var(--sdk)}
+  .danger-list .row span.dim{color:var(--ink-dim)}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:18px;border:1px solid var(--line)}
+  th,td{text-align:left;padding:10px 12px;border:1px solid var(--line);vertical-align:top}
+  th{font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-dim);background:var(--panel)}
+  td.k{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink);white-space:nowrap}
+  .tbl{overflow-x:auto}
+  footer{text-align:center;padding:40px 20px 0;color:var(--ink-dim);font-size:12.5px;font-family:'IBM Plex Mono',monospace}
+  footer b{color:var(--ink)}
+
+  .ipa{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700;color:var(--enc)}
+  .card .ipa{font-size:18px}
+  .ex{display:flex;flex-direction:column;gap:8px;margin:10px 0 16px}
+  .ex div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px}
+  .ex .en{color:var(--ink);font-weight:600} .ex .vi{color:var(--ink-dim);font-size:13px;display:block;margin-top:2px}
+  .ex .no{border-left:3px solid var(--bad)} .ex .ok{border-left:3px solid var(--enc)}
+  .ex .no .en{text-decoration:line-through;text-decoration-color:var(--bad)}
+  .hw{background:rgba(245,165,36,.08);border:1px solid rgba(245,165,36,.35);border-radius:12px;padding:14px 18px;font-size:14px}
+  .hw b{color:var(--sdk)}
+  details.q{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:14px}
+  details.q summary{cursor:pointer;color:var(--ink)} details.q p{color:var(--enc);margin-top:8px}
+</style>
+
+<!-- sdn:head -->
+  <meta name="lesson:id" content="en-01">
+  <meta name="lesson:title" content="Buổi 1: Làm quen, bảng IPA và nguyên âm">
+  <meta name="lesson:description" content="Giới thiệu bản thân, bảng IPA 44 âm, 12 nguyên âm đơn (dài/ngắn) và 8 nguyên âm đôi, a/an theo phiên âm, Anh–Anh vs Anh–Mỹ, prefer A to B, at the weekend.">
+  <meta name="lesson:order" content="1">
+  <meta name="lesson:khoa" content="English">
+  <meta name="lesson:lop" content="A2 - Cho người đi làm">
+  <meta name="lesson:lop-order" content="1">
+  <meta name="lesson:read-time" content="12 phút đọc">
+  <meta name="lesson:source" content="">
+  <link rel="stylesheet" href="../../../assets/shell.css">
+<!-- /sdn:head -->
+</head>
+<body>
+<!-- sdn:bar -->
+<nav class="sdn-bar" aria-label="Điều hướng"><a class="sdn-brand" href="../../../index.html">System Design Notes</a><span class="sdn-crumbs"><a href="../../../index.html">Category</a><span>›</span><a href="../../../index.html#/english">English</a><span>›</span><a href="../../../index.html#/english/a2-cho-nguoi-di-lam">A2 - Cho người đi làm</a></span></nav>
+<!-- /sdn:bar -->
+
+<header>
+  <div class="eyebrow">English A2 · Cho người đi làm · Buổi 01 · 27/11/2026</div>
+  <h1>Làm quen, bảng <span class="a">IPA</span> và <span class="b">20 nguyên âm</span></h1>
+  <div class="lead-sub">Giới thiệu bản thân và công việc, cấu trúc bảng phiên âm quốc tế, nguyên âm đơn dài/ngắn, nguyên âm đôi, a/an theo phát âm và các mẫu câu nói về sở thích.</div>
+</header>
+<div class="wrap">
+<section>
+  <div class="tag">01. Làm quen</div>
+  <h2 class="c-abs">Giới thiệu bản thân và công việc</h2>
+  <p class="desc">Buổi đầu cả lớp đoán nghề của nhau rồi tự giới thiệu: tên, nghề, nơi làm việc, năm sinh, quê quán, nơi đang sống. Đây là khung câu dùng được ngay.</p>
+  <div class="ex">
+    <div class="ok"><span class="en">My name is … I work at an IT company. I'm a software engineer.</span><span class="vi">Tôi tên… Tôi làm ở một công ty công nghệ thông tin. Tôi là kỹ sư phần mềm.</span></div>
+    <div class="ok"><span class="en">I was born in 1999. I'm living and working in Hanoi.</span><span class="vi">Tôi sinh năm 1999. Hiện tôi sống và làm việc ở Hà Nội.</span></div>
+    <div class="ok"><span class="en">My hometown is Thai Binh. / I'm from Lam Dong.</span><span class="vi">Quê tôi ở Thái Bình. / Tôi đến từ Lâm Đồng.</span></div>
+    <div class="ok"><span class="en">I'm an officer. I'm working in the purchasing department.</span><span class="vi">Tôi là nhân viên văn phòng, làm ở phòng mua hàng.</span></div>
+  </div>
+  <div class="list-lbl">Từ vựng nghề nghiệp xuất hiện trong buổi</div>
+  <div class="tbl"><table>
+    <thead><tr><th>Từ</th><th>Nghĩa</th><th>Ghi chú</th></tr></thead>
+    <tbody>
+      <tr><td class="k">an engineer</td><td>kỹ sư</td><td>bắt đầu bằng nguyên âm → <b>an</b></td></tr>
+      <tr><td class="k">an officer</td><td>nhân viên (văn phòng)</td><td>→ <b>an</b></td></tr>
+      <tr><td class="k">an accountant</td><td>kế toán</td><td>→ <b>an</b></td></tr>
+      <tr><td class="k">a teacher</td><td>giáo viên</td><td>phụ âm → <b>a</b></td></tr>
+      <tr><td class="k">a purchasing officer / purchaser</td><td>nhân viên mua hàng</td><td>purchasing department: phòng mua hàng</td></tr>
+      <tr><td class="k">a colleague / a coworker</td><td>đồng nghiệp</td><td>số nhiều: colleagues, coworkers (phải bật âm /z/ cuối)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="danger-list">
+    <div class="row"><span class="ic bad">!</span><div><b>Đừng nuốt âm s cuối.</b> Nói nhanh dễ mất âm cuối, như “My name is …”. Hãy <b>slow down</b> (nói chậm lại) và bật rõ âm cuối.</div></div>
+    <div class="row"><span class="ic key">s</span><div>Số nhiều: từ kết thúc bằng âm thường chỉ thêm <b>-s</b> (colleague → colleagues). Từ tận cùng bằng s, x, ch, sh… thêm <b>-es</b> và đọc thêm một âm tiết /ɪz/: watch → <b>watches</b>.</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">02. Bảng IPA</div>
+  <h2 class="c-key">Bảng phiên âm quốc tế: 44 âm</h2>
+  <p class="desc"><b>IPA</b> (International Phonetic Alphabet) là bảng phiên âm quốc tế. Từ ngắn như <i>hi</i>, <i>hello</i> thì nghe và bắt chước là được; từ dài như <i>communication</i>, <i>television</i> thì nên xem phiên âm để phát âm đúng.</p>
+  <div class="compare">
+    <div class="card abs"><h3>VOWELS · NGUYÊN ÂM: 20</h3><ul><li><b>Monophthongs</b> (nguyên âm đơn): 12 âm, gồm <b>5 âm dài</b> (có dấu <code>ː</code>) và <b>7 âm ngắn</b>.</li><li><b>Diphthongs</b> (nguyên âm đôi): 8 âm.</li></ul></div>
+    <div class="card enc"><h3>CONSONANTS · PHỤ ÂM: 24</h3><ul><li><b>Voiceless</b> (vô thanh): không rung cổ họng.</li><li><b>Voiced</b> (hữu thanh): rung cổ họng.</li><li>Học chi tiết ở buổi 2.</li></ul></div>
+  </div>
+  <div class="danger-list">
+    <div class="row"><span class="ic key">ː</span><div>Dấu hai chấm <code>ː</code> sau âm nghĩa là <b>âm dài</b>: đọc kéo dài hơn.</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">03. Nguyên âm đơn · hàng 1</div>
+  <h2 class="c-enc">Miệng khép dần: /iː/ /ɪ/ /ʊ/ /uː/</h2>
+  <p class="desc">Đi từ trái sang phải, khẩu hình khép dần lại. Hai âm ngắn ở giữa phải đọc <b>dứt khoát</b>.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Âm</th><th>Ví dụ</th><th>Cách đọc</th></tr></thead>
+    <tbody>
+      <tr><td class="ipa">/iː/</td><td>sh<b>ee</b>p (con cừu)</td><td>“i” kéo dài</td></tr>
+      <tr><td class="ipa">/ɪ/</td><td>sh<b>i</b>p (con tàu)</td><td>“i” ngắn, dứt khoát</td></tr>
+      <tr><td class="ipa">/ʊ/</td><td>g<b>oo</b>d</td><td>giống “u” ngắn (không phải “ư”), dứt khoát</td></tr>
+      <tr><td class="ipa">/uː/</td><td>sh<b>oo</b>t</td><td>“u” kéo dài, môi tròn</td></tr>
+    </tbody>
+  </table></div>
+  <div class="ex">
+    <div class="no"><span class="en">I saw a ship (khi muốn nói thấy con cừu)</span><span class="vi">Đọc /ɪ/ thay vì /iː/ thì người nghe hiểu là “tôi thấy một con tàu”.</span></div>
+    <div class="ok"><span class="en">I saw a sheep.</span><span class="vi">Kéo dài /iː/ mới ra “con cừu”.</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">04. Nguyên âm đơn · hàng 2 và 3</div>
+  <h2 class="c-enc">Miệng mở theo chiều dọc</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Âm</th><th>Ví dụ</th><th>Cách đọc</th></tr></thead>
+    <tbody>
+      <tr><td class="ipa">/e/</td><td>b<b>e</b>d</td><td>“e” bình thường</td></tr>
+      <tr><td class="ipa">/æ/</td><td>c<b>a</b>t</td><td><b>Mở miệng như chữ “a” nhưng đọc “e”</b>, lưỡi đẩy ra trước một chút: âm nằm giữa a và e</td></tr>
+      <tr><td class="ipa">/ə/</td><td>teach<b>er</b></td><td>“ơ” ngắn, nhẹ</td></tr>
+      <tr><td class="ipa">/ɜː/</td><td>b<b>ir</b>d</td><td>“ơ” dài, <b>cong lưỡi</b></td></tr>
+      <tr><td class="ipa">/ʌ/</td><td><b>u</b>p</td><td>giống “ă/â” ngắn, gọn</td></tr>
+      <tr><td class="ipa">/ɑː/</td><td>f<b>ar</b></td><td>“a” dài</td></tr>
+      <tr><td class="ipa">/ɒ/</td><td><b>o</b>n</td><td>“o” ngắn</td></tr>
+      <tr><td class="ipa">/ɔː/</td><td>d<b>oor</b></td><td>“o” dài</td></tr>
+    </tbody>
+  </table></div>
+  <div class="danger-list">
+    <div class="row"><span class="ic sdk">!</span><div>Âm hay gặp khó: <span class="ipa" style="font-size:15px">/ʌ/</span> (đọc gọn như “up”), <span class="ipa" style="font-size:15px">/æ/</span> (khẩu hình “a”, đọc “e”), <span class="ipa" style="font-size:15px">/ɜː/</span> (nhớ cong lưỡi).</div></div>
+    <div class="row"><span class="ic good">✓</span><div>Luyện phát âm thì đừng ngại “xấu”: mở miệng to, đúng khẩu hình mới ra âm.</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">05. Nguyên âm đôi</div>
+  <h2 class="c-abs">8 diphthongs: trượt từ âm này sang âm kia</h2>
+  <p class="desc">Nguyên âm đôi ghép hai âm, ví dụ /eə/ = /e/ trượt sang /ə/, /ɔɪ/ = /ɔ/ trượt sang /ɪ/.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Âm</th><th>Ví dụ</th><th>Âm</th><th>Ví dụ</th></tr></thead>
+    <tbody>
+      <tr><td class="ipa">/ɪə/</td><td>h<b>ere</b></td><td class="ipa">/eɪ/</td><td>w<b>ai</b>t</td></tr>
+      <tr><td class="ipa">/ʊə/</td><td><b>tou</b>rist</td><td class="ipa">/ɔɪ/</td><td>b<b>oy</b></td></tr>
+      <tr><td class="ipa">/əʊ/</td><td>sh<b>ow</b></td><td class="ipa">/eə/</td><td>h<b>air</b></td></tr>
+      <tr><td class="ipa">/aɪ/</td><td>m<b>y</b></td><td class="ipa">/aʊ/</td><td>c<b>ow</b></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <div class="tag">06. A hay An?</div>
+  <h2 class="c-sdk">Chọn mạo từ theo <b>phát âm</b>, không theo mặt chữ</h2>
+  <p class="desc"><b>a / an</b> là mạo từ (article). Dùng <b>an</b> trước <b>âm</b> nguyên âm, <b>a</b> trước <b>âm</b> phụ âm. Có những từ viết bằng nguyên âm nhưng phát âm bắt đầu bằng /j/ (“iu”), nên dùng <b>a</b>.</p>
+  <div class="ex">
+    <div class="ok"><span class="en">an engineer · an officer · an accountant</span><span class="vi">âm đầu là nguyên âm</span></div>
+    <div class="ok"><span class="en">a university /ˌjuːnɪˈvɜːsəti/</span><span class="vi">viết bằng “u” nhưng đọc /juː/ → a</span></div>
+    <div class="ok"><span class="en">a European country /ˌjʊərəˈpiːən/</span><span class="vi">viết bằng “E” nhưng đọc /jʊə/ → a</span></div>
+    <div class="no"><span class="en">an university · an European country</span><span class="vi">sai vì chọn theo mặt chữ</span></div>
+  </div>
+  <div class="danger-list">
+    <div class="row"><span class="ic key">📖</span><div>Tra phiên âm trên <b>Cambridge Dictionary</b> trước khi quyết định a/an hay khi gặp từ dài.</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">07. Anh–Anh và Anh–Mỹ</div>
+  <h2 class="c-key">Chọn một giọng và giữ nhất quán</h2>
+  <p class="desc">Từ điển ghi hai phiên âm UK và US, nhiều từ đọc khác nhau, ví dụ <i>communication</i>. Giọng Mỹ thường dễ và nhanh hơn với các từ có “t” ở giữa: <i>better</i>, <i>water</i>, <i>a bottle of water</i> (âm t đọc lướt gần như “đ”).</p>
+  <div class="danger-list">
+    <div class="row"><span class="ic bad">✗</span><div>Đừng trộn lẫn: từ này giọng Anh, từ kia giọng Mỹ khiến người nghe khó theo.</div></div>
+    <div class="row"><span class="ic good">✓</span><div>Chọn một giọng (cả lớp chọn <b>US</b>) và luôn nghe, bắt chước theo giọng đó khi tra từ điển.</div></div>
+    <div class="row"><span class="ic key">TV</span><div><i>television</i>: âm “s” đọc thành /ʒ/: /ˈtelɪvɪʒn/. <i>mobile phone</i>: nhớ âm /l/ cuối ở <i>mobile</i>.</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">08. Phụ âm: xem trước</div>
+  <h2 class="c-enc">Vô thanh và hữu thanh</h2>
+  <div class="compare">
+    <div class="card abs"><h3>VOICELESS · VÔ THANH</h3><ul><li>Không rung cổ họng, chỉ <b>bật hơi</b>.</li><li>Ví dụ <span class="ipa">/p/</span>: để tay trước miệng sẽ thấy luồng hơi đập vào tay.</li></ul></div>
+    <div class="card enc"><h3>VOICED · HỮU THANH</h3><ul><li><b>Rung</b> cổ họng khi phát âm.</li><li>Ví dụ <span class="ipa">/b/</span>: cùng khẩu hình với /p/ nhưng có rung.</li></ul></div>
+  </div>
+  <div class="danger-list">
+    <div class="row"><span class="ic good">✓</span><div>Mẹo kiểm tra: đặt tay lên cổ khi phát âm. Rung là hữu thanh; không rung là vô thanh.</div></div>
+    <div class="row"><span class="ic key">?</span><div>Nguyên âm hay phụ âm quan trọng hơn? <b>They are equal.</b> Sai phụ âm cuối cũng đổi nghĩa từ, ví dụ <i>think</i> (nghĩ) đọc thiếu âm cuối sẽ thành từ khác.</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">09. Nói chuyện: lý do học tiếng Anh</div>
+  <h2 class="c-abs">Mẫu câu và lỗi hay gặp</h2>
+  <div class="ex">
+    <div class="ok"><span class="en">I want to improve my English because I write emails to suppliers.</span><span class="vi">want <b>to</b> + động từ: muốn làm gì</span></div>
+    <div class="no"><span class="en">I want improve my English.</span><span class="vi">thiếu “to”</span></div>
+    <div class="ok"><span class="en">I need English to communicate with suppliers.</span><span class="vi"><b>communicate</b> là động từ; <b>communication</b> là danh từ</span></div>
+    <div class="ok"><span class="en">I want to have better job opportunities and work for an international company.</span><span class="vi">cơ hội việc làm tốt hơn</span></div>
+    <div class="ok"><span class="en">I want to talk with my relatives who live abroad.</span><span class="vi">relatives: họ hàng · abroad: ở nước ngoài</span></div>
+    <div class="ok"><span class="en">I feel more confident when speaking Chinese than English.</span><span class="vi">confident: tự tin</span></div>
+    <div class="ok"><span class="en">I don't have any intention to change my job. / In the future I'm going to get a new job.</span><span class="vi">intention/intend: ý định</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">10. Nói chuyện: cuối tuần và sở thích</div>
+  <h2 class="c-sdk">at the weekend, each, both, prefer</h2>
+  <div class="ex">
+    <div class="ok"><span class="en">I often clean my house at the weekend.</span><span class="vi">dùng <b>at the weekend</b>, không dùng “in the weekend”</span></div>
+    <div class="ok"><span class="en">I go swimming each Saturday.</span><span class="vi"><b>each</b>: mỗi (lặp lại đều đặn)</span></div>
+    <div class="ok"><span class="en">I'm going to go to the mall and watch a Vietnamese movie.</span><span class="vi">kế hoạch cuối tuần</span></div>
+    <div class="ok"><span class="en">I like both. / I like both of them.</span><span class="vi">thích cả hai</span></div>
+    <div class="ok"><span class="en">I like coffee more than tea.</span><span class="vi">thích cái này hơn cái kia</span></div>
+    <div class="ok"><span class="en">I prefer coffee to tea.</span><span class="vi"><b>prefer A to B</b>: thích (ưu tiên) A hơn B; có <b>to</b> thì câu chắc ngữ pháp hơn</span></div>
+    <div class="ok"><span class="en">I think they are equal.</span><span class="vi">hai thứ ngang nhau</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">11. Tự kiểm tra</div>
+  <h2 class="c-key">Câu hỏi ôn tập</h2>
+  <details class="q"><summary>Bảng IPA có bao nhiêu âm? Bao nhiêu nguyên âm, bao nhiêu phụ âm?</summary><p>44 âm: 20 nguyên âm và 24 phụ âm.</p></details>
+  <details class="q"><summary>Trong 12 nguyên âm đơn, có mấy âm dài? Nhận biết bằng gì?</summary><p>5 âm dài, có dấu ː; còn lại 7 âm ngắn.</p></details>
+  <details class="q"><summary>Có bao nhiêu nguyên âm đôi?</summary><p>8.</p></details>
+  <details class="q"><summary>“a university” hay “an university”? Vì sao?</summary><p>a university, vì từ này phát âm bắt đầu bằng /j/ (phụ âm).</p></details>
+  <details class="q"><summary>Đặt câu với prefer cho cà phê và trà.</summary><p>I prefer coffee to tea.</p></details>
+  <details class="q"><summary>Phân biệt /p/ và /b/ bằng cách nào?</summary><p>Đặt tay lên cổ: /b/ rung (hữu thanh), /p/ không rung, chỉ bật hơi (vô thanh).</p></details>
+</section>
+
+<section>
+  <div class="tag">12. Bài tập về nhà</div>
+  <div class="hw"><b>Ghi âm 20 nguyên âm:</b> đọc lần lượt từng âm kèm từ ví dụ, ví dụ /iː/ sheep, /ɪ/ ship, /ʊ/ good, /uː/ shoot… rồi gửi giáo viên. Chuẩn bị trước phần phụ âm (consonants) cho buổi sau.</div>
+</section>
+
+</div>
+<footer>Tổng hợp từ bản ghi buổi học ngày 27/11/2026 · khoá A2 cho người đi làm.<br>Tên và thông tin cá nhân của học viên trong buổi học đã được lược bỏ.</footer>
+
+<!-- sdn:foot -->
+<nav class="sdn-nav" aria-label="Bài trước, bài sau" data-root="../../../" data-lesson-id="english/a2-cho-nguoi-di-lam/en-01.html"></nav>
+<script>document.write('<script src="../../../lessons/lessons.js?t=' + Date.now() + '"><\/script>')</script>
+<script src="../../../assets/app.js"></script>
+<!-- /sdn:foot -->
+</body>
+</html>

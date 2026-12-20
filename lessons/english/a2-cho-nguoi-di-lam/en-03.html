@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buổi 3: Câu bị động và xin nghỉ phép</title>
+<meta name="description" content="Passive voice: mục đích, công thức be + V3 theo thì, khi nào bỏ by, lỗi thiếu to be; đọc -ed /ɪd/ /t/ /d/; các loại leave và mẫu câu xin nghỉ; quá khứ tiếp diễn; very vs too.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#101418; --panel:#181d23; --line:#2b333c; --ink:#e6ebf0; --ink-dim:#94a1ae;
+    --abs:#60a5fa; --enc:#5eead4; --bad:#fb7185; --sdk:#f5a524; --key:#c084fc;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.6;padding:0 0 60px;overflow-x:hidden}
+  .wrap{max-width:860px;margin:0 auto;padding:0 16px}
+  header{padding:48px 16px 20px;text-align:center;max-width:900px;margin:0 auto}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:14px}
+  h1{font-size:clamp(26px,5.6vw,40px);font-weight:800;letter-spacing:-.01em;max-width:720px;margin:0 auto 14px;line-height:1.2}
+  h1 .a{color:var(--abs)} h1 .b{color:var(--enc)}
+  .lead-sub{color:var(--ink-dim);font-size:15px;max-width:620px;margin:0 auto}
+  .fig{margin:24px 0 22px}
+  .fig-card{background:#fff;border-radius:20px;padding:22px 24px;box-shadow:0 14px 36px rgba(0,0,0,.35);color:#1e293b}
+  @media (max-width:520px){.fig-card{padding:12px 8px;border-radius:14px}}
+  .fig-card svg.diagram{width:100%;height:auto;display:block;font-family:'Inter',sans-serif}
+  .fig-cap{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-dim);letter-spacing:.06em;text-align:center;margin-top:10px}
+  .cls{fill:#fff;stroke:#334155;stroke-width:2}
+  .sep{stroke:#334155;stroke-width:1.5}
+  .cname{font-size:16px;font-weight:700;fill:#1e293b}
+  .cname.it,.mem.it{font-style:italic}
+  .stereo{font-size:12px;font-weight:600;fill:#7c3aed;font-family:'JetBrains Mono',monospace}
+  .mem{font-size:13.5px;fill:#1e293b;font-family:'JetBrains Mono',monospace}
+  .mem.ul{text-decoration:underline}
+  .rel{fill:none;stroke:#334155;stroke-width:2}
+  .rel.dash{stroke-dasharray:8 6}
+  .mult{font-size:14px;font-weight:700;fill:#ea580c;font-family:'JetBrains Mono',monospace}
+  .rlabel{font-size:13px;font-weight:600;fill:#475569;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+  section{padding:40px 0;border-top:1px solid var(--line)}
+  .tag{font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:10px}
+  h2{font-size:22px;font-weight:700;margin-bottom:10px;line-height:1.3}
+  .c-abs{color:var(--abs)} .c-enc{color:var(--enc)} .c-bad{color:var(--bad)} .c-sdk{color:var(--sdk)} .c-key{color:var(--key)}
+  p.desc{color:var(--ink-dim);font-size:14.5px;margin-bottom:16px;max-width:680px}
+  p.desc b{color:var(--ink)}
+  code{font-family:'IBM Plex Mono',monospace;font-size:12.5px;background:rgba(255,255,255,.05);padding:1px 5px;border-radius:4px}
+  .list-lbl{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin:18px 0 10px}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+  @media (max-width:560px){.compare{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .card h3{font-family:'IBM Plex Mono',monospace;font-size:13px;margin-bottom:10px;letter-spacing:.04em}
+  .card.abs{border-top:2px solid var(--abs)} .card.abs h3{color:var(--abs)}
+  .card.enc{border-top:2px solid var(--enc)} .card.enc h3{color:var(--enc)}
+  .card.sdk{border-top:2px solid var(--sdk)} .card.sdk h3{color:var(--sdk)}
+  .card.bad h3{color:var(--bad)} .card.good h3{color:var(--enc)}
+  .card ul{padding-left:18px;font-size:13px;color:var(--ink-dim)}
+  .card ul li{margin-bottom:6px} .card ul li b{color:var(--ink);font-weight:600}
+  .formula{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink);background:#000;border:1px solid var(--line);padding:9px 11px;border-radius:6px;margin-bottom:12px;display:block;white-space:pre;overflow-x:auto;line-height:1.55}
+  .formula .c{color:#6b7785} .formula .k{color:var(--key)} .formula .e{color:var(--bad)} .formula .g{color:var(--enc)}
+  .chain{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-bottom:8px}
+  .chain-step{flex:1 1 160px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+  .chain-step .n{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--sdk);letter-spacing:.08em;margin-bottom:6px}
+  .chain-step h4{font-size:14px;margin-bottom:6px}
+  .chain-step p{font-size:12.5px;color:var(--ink-dim)}
+  .danger-list{display:flex;flex-direction:column;gap:8px}
+  .danger-list .row{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-size:13.5px}
+  .danger-list .ic{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:700;font-family:'IBM Plex Mono',monospace}
+  .ic.bad{background:rgba(251,113,133,.14);color:var(--bad)}
+  .ic.good{background:rgba(94,234,212,.12);color:var(--enc)}
+  .ic.key{background:rgba(192,132,252,.14);color:var(--key)}
+  .ic.sdk{background:rgba(245,165,36,.14);color:var(--sdk)}
+  .danger-list .row span.dim{color:var(--ink-dim)}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:18px;border:1px solid var(--line)}
+  th,td{text-align:left;padding:10px 12px;border:1px solid var(--line);vertical-align:top}
+  th{font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-dim);background:var(--panel)}
+  td.k{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink);white-space:nowrap}
+  .tbl{overflow-x:auto}
+  footer{text-align:center;padding:40px 20px 0;color:var(--ink-dim);font-size:12.5px;font-family:'IBM Plex Mono',monospace}
+  footer b{color:var(--ink)}
+
+  .ipa{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700;color:var(--enc)}
+  .card .ipa{font-size:18px}
+  .ex{display:flex;flex-direction:column;gap:8px;margin:10px 0 16px}
+  .ex div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px}
+  .ex .en{color:var(--ink);font-weight:600} .ex .vi{color:var(--ink-dim);font-size:13px;display:block;margin-top:2px}
+  .ex .no{border-left:3px solid var(--bad)} .ex .ok{border-left:3px solid var(--enc)}
+  .ex .no .en{text-decoration:line-through;text-decoration-color:var(--bad)}
+  .hw{background:rgba(245,165,36,.08);border:1px solid rgba(245,165,36,.35);border-radius:12px;padding:14px 18px;font-size:14px}
+  .hw b{color:var(--sdk)}
+  details.q{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:14px}
+  details.q summary{cursor:pointer;color:var(--ink)} details.q p{color:var(--enc);margin-top:8px}
+</style>
+
+<!-- sdn:head -->
+  <meta name="lesson:id" content="en-03">
+  <meta name="lesson:title" content="Buổi 3: Câu bị động và xin nghỉ phép">
+  <meta name="lesson:description" content="Passive voice: mục đích, công thức be + V3 theo thì, khi nào bỏ by, lỗi thiếu to be; đọc -ed /ɪd/ /t/ /d/; các loại leave và mẫu câu xin nghỉ; quá khứ tiếp diễn; very vs too.">
+  <meta name="lesson:order" content="3">
+  <meta name="lesson:khoa" content="English">
+  <meta name="lesson:lop" content="A2 - Cho người đi làm">
+  <meta name="lesson:lop-order" content="1">
+  <meta name="lesson:read-time" content="12 phút đọc">
+  <meta name="lesson:source" content="">
+  <link rel="stylesheet" href="../../../assets/shell.css">
+<!-- /sdn:head -->
+</head>
+<body>
+<!-- sdn:bar -->
+<nav class="sdn-bar" aria-label="Điều hướng"><a class="sdn-brand" href="../../../index.html">System Design Notes</a><span class="sdn-crumbs"><a href="../../../index.html">Category</a><span>›</span><a href="../../../index.html#/english">English</a><span>›</span><a href="../../../index.html#/english/a2-cho-nguoi-di-lam">A2 - Cho người đi làm</a></span></nav>
+<!-- /sdn:bar -->
+
+<header>
+  <div class="eyebrow">English A2 · Cho người đi làm · Buổi 03 · 02/12/2026</div>
+  <h1><span class="a">Câu bị động</span> và <span class="b">xin nghỉ phép</span></h1>
+  <div class="lead-sub">Khi nào dùng passive voice, công thức theo từng thì, cách đọc đuôi -ed, các loại nghỉ phép và mẫu câu xin nghỉ, very hay too.</div>
+</header>
+<div class="wrap">
+<section>
+  <div class="tag">01. Khởi động</div>
+  <h2 class="c-abs">very hay too?</h2>
+  <div class="compare">
+    <div class="card enc"><h3>VERY · RẤT</h3><ul><li>Trung tính hoặc tích cực.</li><li><i>I feel very happy.</i></li></ul></div>
+    <div class="card bad"><h3>TOO · QUÁ (MỨC)</h3><ul><li>Mang nghĩa tiêu cực, vượt quá mức chịu được.</li><li><i>It's too much work for me.</i></li></ul></div>
+  </div>
+  <div class="ex">
+    <div class="ok"><span class="en">I'm a little bit exhausted. I had a lot of work today.</span><span class="vi">exhausted: kiệt sức</span></div>
+    <div class="ok"><span class="en">I got home late because of the traffic jam.</span><span class="vi">traffic jam: kẹt xe</span></div>
+    <div class="ok"><span class="en">I feel overloaded. / My work is very busy these days.</span><span class="vi">overload: quá tải</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">02. Bị động dùng để làm gì</div>
+  <h2 class="c-key">Nhấn vào <b>vật chịu tác động</b>, không phải người làm</h2>
+  <p class="desc">Câu bị động (<b>passive voice</b>) đặt sự vật lên đầu câu khi điều ta quan tâm là chuyện gì đã xảy ra với nó; người làm không quan trọng hoặc không biết là ai. Câu chủ động gọi là <b>active voice</b>.</p>
+  <div class="ex">
+    <div class="ok"><span class="en">Made in China. = It is made in China.</span><span class="vi">chỉ nguồn gốc; không biết cụ thể ai làm ra</span></div>
+    <div class="ok"><span class="en">Yesterday, when I was on the bus, my phone was stolen.</span><span class="vi">quan tâm: cái điện thoại đã mất</span></div>
+    <div class="ok"><span class="en">Someone stole my phone.</span><span class="vi">câu chủ động: nhấn vào người đã lấy trộm</span></div>
+  </div>
+  <div class="compare">
+    <div class="card abs"><h3>ACTIVE</h3><ul><li><i>They clean the room every day.</i></li><li>Nhấn vào <b>they</b>: những người dọn phòng.</li></ul></div>
+    <div class="card enc"><h3>PASSIVE</h3><ul><li><i>The room is cleaned every day.</i></li><li>Nhấn vào <b>the room</b>: căn phòng được dọn mỗi ngày, ai dọn không quan trọng.</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">03. Công thức</div>
+  <h2 class="c-enc">Tân ngữ lên làm chủ ngữ + <b>be</b> + V3/V-ed (+ by …)</h2>
+<span class="formula"><span class="c">// chủ động</span>
+I     built      this house.
+<span class="c">// bị động: tân ngữ lên đầu, be chia theo thì, động từ ở V3</span>
+This house  <span class="k">was</span>  <span class="g">built</span>  (by me).</span>
+  <div class="tbl"><table>
+    <thead><tr><th>Thì</th><th>Dạng be</th><th>Ví dụ</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Hiện tại đơn</td><td>am / is / are + V3</td><td>The room <b>is cleaned</b> every day.</td></tr>
+      <tr><td class="k">Hiện tại tiếp diễn</td><td>am / is / are <b>being</b> + V3</td><td>The wall <b>is being painted</b>.</td></tr>
+      <tr><td class="k">Quá khứ đơn</td><td>was / were + V3</td><td>The bridge <b>was built</b> in 2020.</td></tr>
+      <tr><td class="k">Quá khứ tiếp diễn</td><td>was / were <b>being</b> + V3</td><td>The window <b>was being repaired</b>.</td></tr>
+      <tr><td class="k">Hiện tại hoàn thành</td><td>have / has <b>been</b> + V3</td><td>The letters <b>have been sent</b>.</td></tr>
+      <tr><td class="k">Tương lai đơn</td><td>will <b>be</b> + V3</td><td>A new school <b>will be built</b>.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="danger-list">
+    <div class="row"><span class="ic bad">✗</span><div><b>Không bao giờ bỏ “be”.</b> “My phone stolen” nghe như “điện thoại của tôi đi ăn trộm”. Phải là <i>My phone <b>was</b> stolen</i>.</div></div>
+    <div class="row"><span class="ic bad">✗</span><div>Lỗi dễ mắc nhất ở <b>quá khứ đơn</b>: theo quán tính viết <i>was + V2</i> hoặc V nguyên mẫu. Bị động thì động từ luôn ở <b>V3 / V-ed</b>.</div></div>
+    <div class="row"><span class="ic sdk">!</span><div><i>be + V3</i> cũng xuất hiện trong thì hoàn thành (<i>have been built</i>): xem kỹ cả cụm trước khi kết luận là thì nào.</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">04. Giữ hay bỏ “by …”</div>
+  <h2 class="c-sdk">Chỉ giữ khi người làm mang thêm thông tin</h2>
+  <div class="compare">
+    <div class="card bad"><h3>BỎ BY</h3><ul><li>by people, by them, by someone: không thêm nghĩa.</li><li><i>Coffee is grown in Dak Lak.</i> (đương nhiên là người trồng)</li><li><i>Chinese is spoken around the world.</i></li><li><i>My bike was stolen.</i> (không biết ai lấy)</li></ul></div>
+    <div class="card good"><h3>GIỮ BY</h3><ul><li>Người làm là tên riêng, hoặc một nhóm cụ thể (team, group).</li><li><i>This notebook was written by me.</i></li><li><i>The report was prepared by the finance team.</i></li></ul></div>
+  </div>
+  <div class="danger-list">
+    <div class="row"><span class="ic key">by/for</span><div><b>by me</b> = bởi tôi (người làm); <b>for me</b> = cho tôi (người nhận). Đừng lẫn hai từ này.</div></div>
+    <div class="row"><span class="ic good">✓</span><div>Văn bản học thuật, thông báo, quy trình nên dùng bị động cho trang trọng: <i>The results will be checked carefully.</i> thay cho <i>We will check the results carefully.</i></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">05. Đọc đuôi -ed</div>
+  <h2 class="c-abs">Ba cách đọc, dựa vào âm cuối của động từ</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Đọc</th><th>Khi âm cuối là</th><th>Ví dụ</th></tr></thead>
+    <tbody>
+      <tr><td class="ipa">/ɪd/</td><td>/t/ hoặc /d/</td><td>wanted, created</td></tr>
+      <tr><td class="ipa">/t/</td><td>âm <b>vô thanh</b> (/p k f s ʃ tʃ θ/)</td><td>watched, washed, stopped</td></tr>
+      <tr><td class="ipa">/d/</td><td>âm <b>hữu thanh</b> và nguyên âm</td><td>cleaned, cancelled, played</td></tr>
+    </tbody>
+  </table></div>
+  <p class="desc">Quy tắc này dùng chung cho quá khứ đơn, hiện tại hoàn thành và bị động.</p>
+</section>
+
+<section>
+  <div class="tag">06. Động từ bất quy tắc</div>
+  <h2 class="c-key">Không có quy tắc, chỉ có học thuộc</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>V1</th><th>V2</th><th>V3</th><th>V1</th><th>V2</th><th>V3</th></tr></thead>
+    <tbody>
+      <tr><td>speak</td><td>spoke</td><td>spoken</td><td>see</td><td>saw</td><td>seen</td></tr>
+      <tr><td>eat</td><td>ate</td><td>eaten</td><td>have</td><td>had</td><td>had</td></tr>
+      <tr><td>do</td><td>did</td><td>done</td><td>give</td><td>gave</td><td>given</td></tr>
+      <tr><td>write</td><td>wrote</td><td>written</td><td>buy</td><td>bought</td><td>bought</td></tr>
+      <tr><td>build</td><td>built</td><td>built</td><td>steal</td><td>stole</td><td>stolen</td></tr>
+      <tr><td>send</td><td>sent</td><td>sent</td><td>grow</td><td>grew</td><td>grown</td></tr>
+    </tbody>
+  </table></div>
+  <p class="desc">Giáo viên gửi danh sách 50 động từ bất quy tắc phổ biến để học dần.</p>
+</section>
+
+<section>
+  <div class="tag">07. Luyện tập: đoán đồ vật</div>
+  <h2 class="c-enc">Ba câu bị động, cả lớp đoán</h2>
+  <p class="desc">Mỗi người chọn một đồ vật quen thuộc và mô tả bằng 3 câu bị động: làm từ gì, dùng để làm gì, ai dùng hoặc dùng khi nào. Dùng <b>it</b> làm chủ ngữ để giữ bí mật.</p>
+  <div class="ex">
+    <div class="ok"><span class="en">It is made from metal and plastic. It is used to write. It is used every day by me.</span><span class="vi">→ a pen</span></div>
+    <div class="ok"><span class="en">It is made from glass. It is used to contain water.</span><span class="vi">→ a cup</span></div>
+    <div class="ok"><span class="en">It was bought last year. It is used to study every day.</span><span class="vi">→ a laptop</span></div>
+    <div class="no"><span class="en">It is was bought last year. / It is used in study.</span><span class="vi">thừa “is” khi đã dùng “was”; “used <b>to</b> study”</span></div>
+  </div>
+  <div class="danger-list">
+    <div class="row"><span class="ic key">≈</span><div>Thay <i>every day</i> cho đỡ lặp: <b>daily</b> (hằng ngày), <b>monthly</b> (hằng tháng), <b>yearly / annually</b> (hằng năm).</div></div>
+    <div class="row"><span class="ic key">≈</span><div><b>shirt</b>: áo sơ mi; <b>T-shirt</b>: áo thun. <b>cup</b> đọc /kʌp/.</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">08. Ở công sở: nghỉ phép</div>
+  <h2 class="c-sdk">Các loại leave</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Tiếng Anh</th><th>Nghĩa</th></tr></thead>
+    <tbody>
+      <tr><td class="k">annual leave</td><td>phép năm</td></tr>
+      <tr><td class="k">sick leave</td><td>nghỉ ốm</td></tr>
+      <tr><td class="k">unpaid leave</td><td>nghỉ không lương (khi đã hết phép)</td></tr>
+      <tr><td class="k">personal leave</td><td>nghỉ việc riêng (hiếu, hỷ…)</td></tr>
+      <tr><td class="k">emergency leave</td><td>nghỉ khẩn cấp</td></tr>
+      <tr><td class="k">maternity leave</td><td>nghỉ thai sản (nam: paternity leave)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="list-lbl">Mẫu câu xin nghỉ trực tiếp</div>
+  <div class="ex">
+    <div class="ok"><span class="en">I would like to put in a request for annual leave next month.</span><span class="vi">Tôi muốn gửi đề nghị nghỉ phép năm vào tháng sau.</span></div>
+    <div class="ok"><span class="en">I would like to put in a request for unpaid leave next month.</span><span class="vi">đổi loại leave theo nhu cầu</span></div>
+    <div class="ok"><span class="en">I will wrap up my work before I go.</span><span class="vi">wrap up: hoàn tất, chốt lại công việc</span></div>
+    <div class="ok"><span class="en">My colleague has agreed to cover my tasks while I'm away.</span><span class="vi">cover: làm thay, hỗ trợ phần việc khi mình vắng</span></div>
+    <div class="ok"><span class="en">I have three days of annual leave left. I'm going to take them at the end of the year.</span><span class="vi">left: còn lại</span></div>
+  </div>
+  <p class="desc">Buổi sau: xin nghỉ qua tin nhắn và qua điện thoại.</p>
+</section>
+
+<section>
+  <div class="tag">09. Thì và dấu hiệu</div>
+  <h2 class="c-abs">Đừng chọn thì chỉ dựa vào dấu hiệu</h2>
+  <p class="desc">“Today” đi được với nhiều thì, tuỳ thời điểm trong ngày mà ta nói tới:</p>
+  <div class="ex">
+    <div class="ok"><span class="en">Today I was very tired in the morning.</span><span class="vi">buổi sáng đã qua → quá khứ</span></div>
+    <div class="ok"><span class="en">Today I am teaching you about the passive voice.</span><span class="vi">đang diễn ra → tiếp diễn</span></div>
+    <div class="ok"><span class="en">Today I will sleep early.</span><span class="vi">tối nay → tương lai</span></div>
+  </div>
+  <div class="list-lbl">Quá khứ tiếp diễn</div>
+  <div class="compare">
+    <div class="card abs"><h3>HÀNH ĐỘNG DÀI BỊ XEN NGANG</h3><ul><li>Hành động dài: quá khứ tiếp diễn; hành động xen vào: quá khứ đơn.</li><li><i>When I was teaching, my cat jumped on the table.</i></li></ul></div>
+    <div class="card enc"><h3>HAI HÀNH ĐỘNG SONG SONG</h3><ul><li>Cả hai đều quá khứ tiếp diễn.</li><li><i>When I was working, my brother was watching TV.</i></li></ul></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">10. Tự kiểm tra</div>
+  <h2 class="c-key">Điền dạng bị động</h2>
+  <details class="q"><summary>English ___ (speak) in many countries.</summary><p>is spoken. Không cần “by people”.</p></details>
+  <details class="q"><summary>The room ___ (clean) yesterday.</summary><p>was cleaned</p></details>
+  <details class="q"><summary>The homework ___ (do) now.</summary><p>is being done</p></details>
+  <details class="q"><summary>A new hospital ___ (build) next year.</summary><p>will be built</p></details>
+  <details class="q"><summary>The letters ___ already ___ (send).</summary><p>have … been sent</p></details>
+  <details class="q"><summary>“cancelled” đọc đuôi -ed là gì?</summary><p>/d/, vì âm cuối /l/ là âm hữu thanh.</p></details>
+</section>
+
+<section>
+  <div class="tag">11. Bài tập về nhà</div>
+  <div class="hw"><b>Video nói 30 giây – 2 phút về một đồ vật quen thuộc</b>, dùng càng nhiều câu bị động càng tốt: chất liệu (bị động), công dụng, đã dùng bao lâu (hiện tại hoàn thành), vì sao thích nó. Cố gắng dùng đa dạng các thì. Hoàn thành bài phụ âm của buổi trước.</div>
+</section>
+
+</div>
+<footer>Tổng hợp từ bản ghi buổi học ngày 02/12/2026 · khoá A2 cho người đi làm.<br>Tên và thông tin cá nhân của học viên trong buổi học đã được lược bỏ.</footer>
+
+<!-- sdn:foot -->
+<nav class="sdn-nav" aria-label="Bài trước, bài sau" data-root="../../../" data-lesson-id="english/a2-cho-nguoi-di-lam/en-03.html"></nav>
+<script>document.write('<script src="../../../lessons/lessons.js?t=' + Date.now() + '"><\/script>')</script>
+<script src="../../../assets/app.js"></script>
+<!-- /sdn:foot -->
+</body>
+</html>

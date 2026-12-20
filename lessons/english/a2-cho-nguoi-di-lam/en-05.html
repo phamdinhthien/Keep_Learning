@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buổi 5: Câu điều kiện và động từ khuyết thiếu</title>
+<meta name="description" content="Câu điều kiện loại 0–3 theo mức khả thi, công thức từng loại, If I were you; danh từ đếm được và không đếm được; modal verbs: ability, permission, advice, obligation (must vs have to), possibility.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#101418; --panel:#181d23; --line:#2b333c; --ink:#e6ebf0; --ink-dim:#94a1ae;
+    --abs:#60a5fa; --enc:#5eead4; --bad:#fb7185; --sdk:#f5a524; --key:#c084fc;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.6;padding:0 0 60px;overflow-x:hidden}
+  .wrap{max-width:860px;margin:0 auto;padding:0 16px}
+  header{padding:48px 16px 20px;text-align:center;max-width:900px;margin:0 auto}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:14px}
+  h1{font-size:clamp(26px,5.6vw,40px);font-weight:800;letter-spacing:-.01em;max-width:720px;margin:0 auto 14px;line-height:1.2}
+  h1 .a{color:var(--abs)} h1 .b{color:var(--enc)}
+  .lead-sub{color:var(--ink-dim);font-size:15px;max-width:620px;margin:0 auto}
+  .fig{margin:24px 0 22px}
+  .fig-card{background:#fff;border-radius:20px;padding:22px 24px;box-shadow:0 14px 36px rgba(0,0,0,.35);color:#1e293b}
+  @media (max-width:520px){.fig-card{padding:12px 8px;border-radius:14px}}
+  .fig-card svg.diagram{width:100%;height:auto;display:block;font-family:'Inter',sans-serif}
+  .fig-cap{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-dim);letter-spacing:.06em;text-align:center;margin-top:10px}
+  .cls{fill:#fff;stroke:#334155;stroke-width:2}
+  .sep{stroke:#334155;stroke-width:1.5}
+  .cname{font-size:16px;font-weight:700;fill:#1e293b}
+  .cname.it,.mem.it{font-style:italic}
+  .stereo{font-size:12px;font-weight:600;fill:#7c3aed;font-family:'JetBrains Mono',monospace}
+  .mem{font-size:13.5px;fill:#1e293b;font-family:'JetBrains Mono',monospace}
+  .mem.ul{text-decoration:underline}
+  .rel{fill:none;stroke:#334155;stroke-width:2}
+  .rel.dash{stroke-dasharray:8 6}
+  .mult{font-size:14px;font-weight:700;fill:#ea580c;font-family:'JetBrains Mono',monospace}
+  .rlabel{font-size:13px;font-weight:600;fill:#475569;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+  section{padding:40px 0;border-top:1px solid var(--line)}
+  .tag{font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:10px}
+  h2{font-size:22px;font-weight:700;margin-bottom:10px;line-height:1.3}
+  .c-abs{color:var(--abs)} .c-enc{color:var(--enc)} .c-bad{color:var(--bad)} .c-sdk{color:var(--sdk)} .c-key{color:var(--key)}
+  p.desc{color:var(--ink-dim);font-size:14.5px;margin-bottom:16px;max-width:680px}
+  p.desc b{color:var(--ink)}
+  code{font-family:'IBM Plex Mono',monospace;font-size:12.5px;background:rgba(255,255,255,.05);padding:1px 5px;border-radius:4px}
+  .list-lbl{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin:18px 0 10px}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+  @media (max-width:560px){.compare{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .card h3{font-family:'IBM Plex Mono',monospace;font-size:13px;margin-bottom:10px;letter-spacing:.04em}
+  .card.abs{border-top:2px solid var(--abs)} .card.abs h3{color:var(--abs)}
+  .card.enc{border-top:2px solid var(--enc)} .card.enc h3{color:var(--enc)}
+  .card.sdk{border-top:2px solid var(--sdk)} .card.sdk h3{color:var(--sdk)}
+  .card.bad h3{color:var(--bad)} .card.good h3{color:var(--enc)}
+  .card ul{padding-left:18px;font-size:13px;color:var(--ink-dim)}
+  .card ul li{margin-bottom:6px} .card ul li b{color:var(--ink);font-weight:600}
+  .formula{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink);background:#000;border:1px solid var(--line);padding:9px 11px;border-radius:6px;margin-bottom:12px;display:block;white-space:pre;overflow-x:auto;line-height:1.55}
+  .formula .c{color:#6b7785} .formula .k{color:var(--key)} .formula .e{color:var(--bad)} .formula .g{color:var(--enc)}
+  .chain{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-bottom:8px}
+  .chain-step{flex:1 1 160px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+  .chain-step .n{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--sdk);letter-spacing:.08em;margin-bottom:6px}
+  .chain-step h4{font-size:14px;margin-bottom:6px}
+  .chain-step p{font-size:12.5px;color:var(--ink-dim)}
+  .danger-list{display:flex;flex-direction:column;gap:8px}
+  .danger-list .row{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-size:13.5px}
+  .danger-list .ic{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:700;font-family:'IBM Plex Mono',monospace}
+  .ic.bad{background:rgba(251,113,133,.14);color:var(--bad)}
+  .ic.good{background:rgba(94,234,212,.12);color:var(--enc)}
+  .ic.key{background:rgba(192,132,252,.14);color:var(--key)}
+  .ic.sdk{background:rgba(245,165,36,.14);color:var(--sdk)}
+  .danger-list .row span.dim{color:var(--ink-dim)}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:18px;border:1px solid var(--line)}
+  th,td{text-align:left;padding:10px 12px;border:1px solid var(--line);vertical-align:top}
+  th{font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-dim);background:var(--panel)}
+  td.k{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink);white-space:nowrap}
+  .tbl{overflow-x:auto}
+  footer{text-align:center;padding:40px 20px 0;color:var(--ink-dim);font-size:12.5px;font-family:'IBM Plex Mono',monospace}
+  footer b{color:var(--ink)}
+
+  .ipa{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700;color:var(--enc)}
+  .card .ipa{font-size:18px}
+  .ex{display:flex;flex-direction:column;gap:8px;margin:10px 0 16px}
+  .ex div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px}
+  .ex .en{color:var(--ink);font-weight:600} .ex .vi{color:var(--ink-dim);font-size:13px;display:block;margin-top:2px}
+  .ex .no{border-left:3px solid var(--bad)} .ex .ok{border-left:3px solid var(--enc)}
+  .ex .no .en{text-decoration:line-through;text-decoration-color:var(--bad)}
+  .hw{background:rgba(245,165,36,.08);border:1px solid rgba(245,165,36,.35);border-radius:12px;padding:14px 18px;font-size:14px}
+  .hw b{color:var(--sdk)}
+  details.q{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:14px}
+  details.q summary{cursor:pointer;color:var(--ink)} details.q p{color:var(--enc);margin-top:8px}
+</style>
+
+<!-- sdn:head -->
+  <meta name="lesson:id" content="en-05">
+  <meta name="lesson:title" content="Buổi 5: Câu điều kiện và động từ khuyết thiếu">
+  <meta name="lesson:description" content="Câu điều kiện loại 0–3 theo mức khả thi, công thức từng loại, If I were you; danh từ đếm được và không đếm được; modal verbs: ability, permission, advice, obligation (must vs have to), possibility.">
+  <meta name="lesson:order" content="5">
+  <meta name="lesson:khoa" content="English">
+  <meta name="lesson:lop" content="A2 - Cho người đi làm">
+  <meta name="lesson:lop-order" content="1">
+  <meta name="lesson:read-time" content="13 phút đọc">
+  <meta name="lesson:source" content="">
+  <link rel="stylesheet" href="../../../assets/shell.css">
+<!-- /sdn:head -->
+</head>
+<body>
+<!-- sdn:bar -->
+<nav class="sdn-bar" aria-label="Điều hướng"><a class="sdn-brand" href="../../../index.html">System Design Notes</a><span class="sdn-crumbs"><a href="../../../index.html">Category</a><span>›</span><a href="../../../index.html#/english">English</a><span>›</span><a href="../../../index.html#/english/a2-cho-nguoi-di-lam">A2 - Cho người đi làm</a></span></nav>
+<!-- /sdn:bar -->
+
+<header>
+  <div class="eyebrow">English A2 · Cho người đi làm · Buổi 05 · 07/12/2026</div>
+  <h1><span class="a">Câu điều kiện</span> và <span class="b">động từ khuyết thiếu</span></h1>
+  <div class="lead-sub">Bốn loại câu If xếp theo khả năng xảy ra, If I were you, danh từ đếm được/không đếm được, và năm cách dùng của can, could, may, might, should, must, have to.</div>
+</header>
+<div class="wrap">
+<section>
+  <div class="tag">01. Câu điều kiện là gì</div>
+  <h2 class="c-abs">If = nếu: xếp theo khả năng xảy ra</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Loại</th><th>Dùng cho</th><th>Khả năng</th><th>Câu hỏi mẫu</th></tr></thead>
+    <tbody>
+      <tr><td class="k">If 0</td><td>Sự thật hiển nhiên</td><td>100%</td><td>What happens if you heat ice?</td></tr>
+      <tr><td class="k">If 1</td><td>Việc có thể xảy ra ở tương lai</td><td>khả thi</td><td>What will you do if it rains tomorrow?</td></tr>
+      <tr><td class="k">If 2</td><td>Giả định ở hiện tại/tương lai, rất khó xảy ra; nói mong muốn, ước mơ</td><td>rất thấp</td><td>What would you do if you won 10 billion dong?</td></tr>
+      <tr><td class="k">If 3</td><td>Giả định trong quá khứ, không thể xảy ra; nói tiếc nuối, trách móc</td><td>0%</td><td>What would you have done if you could go back in time?</td></tr>
+    </tbody>
+  </table></div>
+  <div class="danger-list">
+    <div class="row"><span class="ic key">?</span><div>Chọn loại nào: <b>sự thật</b> → 0 · <b>có thể xảy ra</b> → 1 · <b>mong muốn, ước mơ</b> → 2 · <b>tiếc nuối về quá khứ</b> → 3.</div></div>
+    <div class="row"><span class="ic good">✓</span><div><b>decisive</b>: quyết đoán. Người quyết đoán thường không thích nghe “nếu”, nhưng vẫn phải học.</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">02. Công thức</div>
+  <h2 class="c-key">Bốn công thức</h2>
+<span class="formula"><span class="c">// If 0: hiện tại đơn + hiện tại đơn</span>
+If you <span class="g">heat</span> ice, it <span class="g">melts</span>.
+<span class="c">// If 1: hiện tại đơn + will + V</span>
+If it <span class="g">rains</span> tomorrow, I <span class="k">will</span> wear a raincoat to work.
+<span class="c">// If 2: quá khứ đơn (V2/-ed) + would/could/might + V</span>
+If I <span class="g">won</span> 10 billion dong, I <span class="k">would</span> travel around the world.
+<span class="c">// If 3: quá khứ hoàn thành (had + V3) + would have + V3</span>
+If I <span class="g">had studied</span> harder, I <span class="k">would have passed</span> the exam.</span>
+  <div class="danger-list">
+    <div class="row"><span class="ic key">0</span><div>If 0: hai vế đều hiện tại đơn, động từ chia theo chủ ngữ (it <b>melts</b>).</div></div>
+    <div class="row"><span class="ic key">1</span><div>If 1: sau <b>will</b> động từ để nguyên mẫu, không chia.</div></div>
+    <div class="row"><span class="ic key">2</span><div>If 2: <b>would</b> = chắc chắn sẽ làm; <b>could</b> = có thể làm (tuỳ hoàn cảnh); <b>might</b> = có lẽ, chưa chắc.</div></div>
+    <div class="row"><span class="ic bad">✗</span><div>Sau <i>would</i> dùng động từ nguyên mẫu: <i>I would <b>buy</b> a big house</i>, không phải “would bought”.</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">03. If I were you</div>
+  <h2 class="c-enc">Đặt mình vào vị trí người khác để khuyên</h2>
+  <p class="desc">Đây là If 2: không thể trở thành người khác, nên là giả định không có thật ở hiện tại. Trong câu này dùng <b>were</b> cho <b>mọi ngôi</b>: I, he, she, it, we, they.</p>
+  <div class="ex">
+    <div class="ok"><span class="en">If I were you, I wouldn't do that.</span><span class="vi">Nếu tôi là bạn, tôi sẽ không làm vậy.</span></div>
+    <div class="ok"><span class="en">If I were you, I would accept that job.</span><span class="vi">Khuyên bạn nhận một công việc tốt mà bạn đang đắn đo.</span></div>
+    <div class="ok"><span class="en">If she were you, she wouldn't do that.</span><span class="vi">vẫn là <b>were</b></span></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">04. Ví dụ của lớp</div>
+  <h2 class="c-sdk">Mỗi loại một câu, kèm lỗi đã sửa</h2>
+  <div class="ex">
+    <div class="ok"><span class="en">If I don't sleep enough, I feel tired.</span><span class="vi">If 0</span></div>
+    <div class="ok"><span class="en">If the sun sets, it gets dark.</span><span class="vi">If 0</span></div>
+    <div class="ok"><span class="en">If I have free time, I will go back to my hometown.</span><span class="vi">If 1 · go back to (không “come back my hometown”)</span></div>
+    <div class="ok"><span class="en">If I speak English fluently, I will look for a new job.</span><span class="vi">If 1 · <b>look for</b>: tìm kiếm · fluently: trôi chảy</span></div>
+    <div class="ok"><span class="en">If I were rich, I would buy a bigger house.</span><span class="vi">If 2</span></div>
+    <div class="ok"><span class="en">If I had a lot of money, I would travel around the world.</span><span class="vi">If 2 · have → <b>had</b></span></div>
+    <div class="no"><span class="en">If I had many money…</span><span class="vi">money không đếm được → a lot of money / much money</span></div>
+    <div class="ok"><span class="en">If I had woken up early, I wouldn't have been late.</span><span class="vi">If 3</span></div>
+    <div class="ok"><span class="en">If I could have gone back in time, I would have tried my best to study abroad.</span><span class="vi">If 3 · go → went → <b>gone</b></span></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">05. Đếm được và không đếm được</div>
+  <h2 class="c-abs">Countable · Uncountable</h2>
+  <div class="compare">
+    <div class="card bad"><h3>KHÔNG ĐẾM ĐƯỢC</h3><ul><li>Chất lỏng, khí: water, milk, air, oxygen.</li><li>Khái niệm: time (nói chung), happiness.</li><li>Danh từ chung: money, food, fruit, rice, bread, paper, hair.</li><li>Dạng hạt: salt, sugar, sand.</li></ul></div>
+    <div class="card good"><h3>ĐẾM ĐƯỢC</h3><ul><li>bananas, apples, books…</li><li>time khi đếm số lần, số giờ: three times, two hours.</li></ul></div>
+  </div>
+  <div class="list-lbl">Muốn đếm thì dùng đơn vị</div>
+  <div class="ex">
+    <div class="ok"><span class="en">some bread · a loaf of bread · a slice of bread</span><span class="vi">một ổ bánh mì · một lát bánh mì</span></div>
+    <div class="ok"><span class="en">a sheet of paper</span><span class="vi">một tờ giấy</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">06. Động từ khuyết thiếu</div>
+  <h2 class="c-key">Modal verbs: không bao giờ đứng một mình (trừ câu trả lời ngắn)</h2>
+  <p class="desc">Gồm can, could, may, might, will, would, should, must… Sau modal là động từ nguyên mẫu: <i>I can <b>speak</b> English</i>. Chỉ trong câu trả lời ngắn mới đứng một mình: <i>Yes, I can. / No, we shouldn't.</i></p>
+  <div class="tbl"><table>
+    <thead><tr><th>Chức năng</th><th>Từ</th><th>Ví dụ</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Ability · khả năng</td><td>can (hiện tại), could (quá khứ)</td><td>I can speak three languages. / I could speak English well when I was five.</td></tr>
+      <tr><td class="k">Permission · xin phép, nhờ</td><td>can → could → may (lịch sự tăng dần)</td><td>Can you help me? (bạn bè, người thân) · Could you open the door? (sếp, đồng nghiệp mới) · May I sit here? (người lạ)</td></tr>
+      <tr><td class="k">Advice · lời khuyên</td><td>should</td><td>You should eat less sugar.</td></tr>
+      <tr><td class="k">Obligation · nghĩa vụ</td><td>must, have to</td><td>xem phần 07</td></tr>
+      <tr><td class="k">Possibility · khả năng xảy ra</td><td>can → could → may → might (giảm dần)</td><td>It may rain tonight. / It might rain (chỉ là linh cảm).</td></tr>
+    </tbody>
+  </table></div>
+  <div class="danger-list">
+    <div class="row"><span class="ic bad">✗</span><div><b>may</b> dùng để <b>xin phép cho mình</b> (May I…?), không dùng để nhờ người khác: không nói “May you help me?”, mà nói <i>Can/Could you help me?</i></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">07. must hay have to</div>
+  <h2 class="c-enc">Trách nhiệm tự đặt và trách nhiệm bị yêu cầu</h2>
+  <div class="compare">
+    <div class="card abs"><h3>MUST · TỪ BÊN TRONG</h3><ul><li>Mình tự thấy phải làm.</li><li><i>I must finish this homework before midnight.</i> (hạn nộp còn xa nhưng muốn làm sớm)</li><li>Công ty yêu cầu 8:00, mình tự đến 7:50.</li></ul></div>
+    <div class="card sdk"><h3>HAVE TO · TỪ BÊN NGOÀI</h3><ul><li>Quy định, luật, deadline người khác đặt ra.</li><li><i>I have to submit it tonight.</i> (giáo viên quy định)</li><li><i>I have to go now.</i> (đến giờ vào làm, dù không muốn đi)</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">08. Tự kiểm tra</div>
+  <h2 class="c-key">Chọn loại câu điều kiện và modal</h2>
+  <details class="q"><summary>Nói một sự thật: nước 100°C thì sôi.</summary><p>If 0: If water reaches 100°C, it boils.</p></details>
+  <details class="q"><summary>Tiếc vì hôm qua không mang ô.</summary><p>If 3: If I had brought an umbrella, I wouldn't have got wet.</p></details>
+  <details class="q"><summary>Khuyên bạn đi khám bác sĩ bằng cách đặt mình vào vị trí bạn.</summary><p>If I were you, I would see a doctor.</p></details>
+  <details class="q"><summary>Xin phép người lạ ngồi ghế trống trên xe buýt.</summary><p>May I sit here?</p></details>
+  <details class="q"><summary>“many money” sai ở đâu?</summary><p>money không đếm được: dùng much money hoặc a lot of money.</p></details>
+</section>
+
+<section>
+  <div class="tag">09. Bài tập về nhà</div>
+  <div class="hw"><b>1. Nói:</b> “What would you do if you could go back five years?” Bạn sẽ làm gì, vì sao, và có làm được điều đó trong tương lai gần không.<br><b>2. Giải thích (được dùng tiếng Việt, khuyến khích tiếng Anh):</b> cách dùng modal verbs theo 5 chức năng: ability (can, could), permission (can, could, may), advice (should), obligation (must vs have to), possibility (can, could, may, might).<br><b>3.</b> Hoàn thành bài ghi âm IPA nguyên âm và phụ âm nếu chưa nộp: đây là nền cơ bản cho cả khoá.</div>
+</section>
+
+</div>
+<footer>Tổng hợp từ bản ghi buổi học ngày 07/12/2026 · khoá A2 cho người đi làm.<br>Tên và thông tin cá nhân của học viên trong buổi học đã được lược bỏ.</footer>
+
+<!-- sdn:foot -->
+<nav class="sdn-nav" aria-label="Bài trước, bài sau" data-root="../../../" data-lesson-id="english/a2-cho-nguoi-di-lam/en-05.html"></nav>
+<script>document.write('<script src="../../../lessons/lessons.js?t=' + Date.now() + '"><\/script>')</script>
+<script src="../../../assets/app.js"></script>
+<!-- /sdn:foot -->
+</body>
+</html>

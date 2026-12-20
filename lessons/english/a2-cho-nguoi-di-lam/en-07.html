@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buổi 7: Kế hoạch làm việc, cuộc họp và viết email</title>
+<meta name="description" content="Cách tra từ vựng theo chuyên ngành và loại từ; budget/client/management/planning/project meeting; customer vs guest vs client; book &amp; reservation; brief, agenda, calculate, presentation, update; talk to/with, discuss; nối âm; bố cục email: chào, mở đầu, nội dung, kết thư.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#101418; --panel:#181d23; --line:#2b333c; --ink:#e6ebf0; --ink-dim:#94a1ae;
+    --abs:#60a5fa; --enc:#5eead4; --bad:#fb7185; --sdk:#f5a524; --key:#c084fc;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.6;padding:0 0 60px;overflow-x:hidden}
+  .wrap{max-width:860px;margin:0 auto;padding:0 16px}
+  header{padding:48px 16px 20px;text-align:center;max-width:900px;margin:0 auto}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:14px}
+  h1{font-size:clamp(26px,5.6vw,40px);font-weight:800;letter-spacing:-.01em;max-width:720px;margin:0 auto 14px;line-height:1.2}
+  h1 .a{color:var(--abs)} h1 .b{color:var(--enc)}
+  .lead-sub{color:var(--ink-dim);font-size:15px;max-width:620px;margin:0 auto}
+  .fig{margin:24px 0 22px}
+  .fig-card{background:#fff;border-radius:20px;padding:22px 24px;box-shadow:0 14px 36px rgba(0,0,0,.35);color:#1e293b}
+  @media (max-width:520px){.fig-card{padding:12px 8px;border-radius:14px}}
+  .fig-card svg.diagram{width:100%;height:auto;display:block;font-family:'Inter',sans-serif}
+  .fig-cap{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-dim);letter-spacing:.06em;text-align:center;margin-top:10px}
+  .cls{fill:#fff;stroke:#334155;stroke-width:2}
+  .sep{stroke:#334155;stroke-width:1.5}
+  .cname{font-size:16px;font-weight:700;fill:#1e293b}
+  .cname.it,.mem.it{font-style:italic}
+  .stereo{font-size:12px;font-weight:600;fill:#7c3aed;font-family:'JetBrains Mono',monospace}
+  .mem{font-size:13.5px;fill:#1e293b;font-family:'JetBrains Mono',monospace}
+  .mem.ul{text-decoration:underline}
+  .rel{fill:none;stroke:#334155;stroke-width:2}
+  .rel.dash{stroke-dasharray:8 6}
+  .mult{font-size:14px;font-weight:700;fill:#ea580c;font-family:'JetBrains Mono',monospace}
+  .rlabel{font-size:13px;font-weight:600;fill:#475569;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+  section{padding:40px 0;border-top:1px solid var(--line)}
+  .tag{font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:10px}
+  h2{font-size:22px;font-weight:700;margin-bottom:10px;line-height:1.3}
+  .c-abs{color:var(--abs)} .c-enc{color:var(--enc)} .c-bad{color:var(--bad)} .c-sdk{color:var(--sdk)} .c-key{color:var(--key)}
+  p.desc{color:var(--ink-dim);font-size:14.5px;margin-bottom:16px;max-width:680px}
+  p.desc b{color:var(--ink)}
+  code{font-family:'IBM Plex Mono',monospace;font-size:12.5px;background:rgba(255,255,255,.05);padding:1px 5px;border-radius:4px}
+  .list-lbl{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin:18px 0 10px}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+  @media (max-width:560px){.compare{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .card h3{font-family:'IBM Plex Mono',monospace;font-size:13px;margin-bottom:10px;letter-spacing:.04em}
+  .card.abs{border-top:2px solid var(--abs)} .card.abs h3{color:var(--abs)}
+  .card.enc{border-top:2px solid var(--enc)} .card.enc h3{color:var(--enc)}
+  .card.sdk{border-top:2px solid var(--sdk)} .card.sdk h3{color:var(--sdk)}
+  .card.bad h3{color:var(--bad)} .card.good h3{color:var(--enc)}
+  .card ul{padding-left:18px;font-size:13px;color:var(--ink-dim)}
+  .card ul li{margin-bottom:6px} .card ul li b{color:var(--ink);font-weight:600}
+  .formula{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink);background:#000;border:1px solid var(--line);padding:9px 11px;border-radius:6px;margin-bottom:12px;display:block;white-space:pre;overflow-x:auto;line-height:1.55}
+  .formula .c{color:#6b7785} .formula .k{color:var(--key)} .formula .e{color:var(--bad)} .formula .g{color:var(--enc)}
+  .chain{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-bottom:8px}
+  .chain-step{flex:1 1 160px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+  .chain-step .n{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--sdk);letter-spacing:.08em;margin-bottom:6px}
+  .chain-step h4{font-size:14px;margin-bottom:6px}
+  .chain-step p{font-size:12.5px;color:var(--ink-dim)}
+  .danger-list{display:flex;flex-direction:column;gap:8px}
+  .danger-list .row{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-size:13.5px}
+  .danger-list .ic{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:700;font-family:'IBM Plex Mono',monospace}
+  .ic.bad{background:rgba(251,113,133,.14);color:var(--bad)}
+  .ic.good{background:rgba(94,234,212,.12);color:var(--enc)}
+  .ic.key{background:rgba(192,132,252,.14);color:var(--key)}
+  .ic.sdk{background:rgba(245,165,36,.14);color:var(--sdk)}
+  .danger-list .row span.dim{color:var(--ink-dim)}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:18px;border:1px solid var(--line)}
+  th,td{text-align:left;padding:10px 12px;border:1px solid var(--line);vertical-align:top}
+  th{font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-dim);background:var(--panel)}
+  td.k{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink);white-space:nowrap}
+  .tbl{overflow-x:auto}
+  footer{text-align:center;padding:40px 20px 0;color:var(--ink-dim);font-size:12.5px;font-family:'IBM Plex Mono',monospace}
+  footer b{color:var(--ink)}
+
+  .ipa{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700;color:var(--enc)}
+  .card .ipa{font-size:18px}
+  .ex{display:flex;flex-direction:column;gap:8px;margin:10px 0 16px}
+  .ex div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px}
+  .ex .en{color:var(--ink);font-weight:600} .ex .vi{color:var(--ink-dim);font-size:13px;display:block;margin-top:2px}
+  .ex .no{border-left:3px solid var(--bad)} .ex .ok{border-left:3px solid var(--enc)}
+  .ex .no .en{text-decoration:line-through;text-decoration-color:var(--bad)}
+  .hw{background:rgba(245,165,36,.08);border:1px solid rgba(245,165,36,.35);border-radius:12px;padding:14px 18px;font-size:14px}
+  .hw b{color:var(--sdk)}
+  details.q{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:14px}
+  details.q summary{cursor:pointer;color:var(--ink)} details.q p{color:var(--enc);margin-top:8px}
+</style>
+
+<!-- sdn:head -->
+  <meta name="lesson:id" content="en-07">
+  <meta name="lesson:title" content="Buổi 7: Kế hoạch làm việc, cuộc họp và viết email">
+  <meta name="lesson:description" content="Cách tra từ vựng theo chuyên ngành và loại từ; budget/client/management/planning/project meeting; customer vs guest vs client; book &amp; reservation; brief, agenda, calculate, presentation, update; talk to/with, discuss; nối âm; bố cục email: chào, mở đầu, nội dung, kết thư.">
+  <meta name="lesson:order" content="7">
+  <meta name="lesson:khoa" content="English">
+  <meta name="lesson:lop" content="A2 - Cho người đi làm">
+  <meta name="lesson:lop-order" content="1">
+  <meta name="lesson:read-time" content="12 phút đọc">
+  <meta name="lesson:source" content="">
+  <link rel="stylesheet" href="../../../assets/shell.css">
+<!-- /sdn:head -->
+</head>
+<body>
+<!-- sdn:bar -->
+<nav class="sdn-bar" aria-label="Điều hướng"><a class="sdn-brand" href="../../../index.html">System Design Notes</a><span class="sdn-crumbs"><a href="../../../index.html">Category</a><span>›</span><a href="../../../index.html#/english">English</a><span>›</span><a href="../../../index.html#/english/a2-cho-nguoi-di-lam">A2 - Cho người đi làm</a></span></nav>
+<!-- /sdn:bar -->
+
+<header>
+  <div class="eyebrow">English A2 · Cho người đi làm · Buổi 07 · 11/12/2026</div>
+  <h1><span class="a">Work plan</span>, cuộc họp và <span class="b">viết email</span></h1>
+  <div class="lead-sub">Tra từ vựng đúng chuyên ngành, các loại cuộc họp, customer/guest/client, đặt chỗ, từ vựng họp hành, nối âm, nhấn trọng âm từ dài và bố cục một email tiếng Anh.</div>
+</header>
+<div class="wrap">
+<section>
+  <div class="tag">01. Work plan</div>
+  <h2 class="c-abs">Kế hoạch làm việc và cách tra từ</h2>
+  <div class="ex">
+    <div class="ok"><span class="en">I make a work plan every day. I classify my tasks: some in the morning, some in the afternoon.</span><span class="vi">classify: phân loại</span></div>
+  </div>
+  <div class="list-lbl">Tra từ vựng cho đúng chuyên ngành</div>
+  <div class="danger-list">
+    <div class="row"><span class="ic key">1</span><div>Đừng chỉ dán từ tiếng Việt vào máy dịch. Hỏi kèm ngữ cảnh: “<i>phân loại</i> tiếng Anh là gì, các từ đồng nghĩa (synonyms), trong ngành mua hàng”. Công cụ AI cho kết quả sát chuyên ngành hơn.</div></div>
+    <div class="row"><span class="ic key">2</span><div>Chọn từ <b>ngắn, dễ nhớ</b>: <i>classify</i> dễ nói hơn <i>categorize</i>.</div></div>
+    <div class="row"><span class="ic sdk">!</span><div>Kiểm tra <b>loại từ</b>: <i>category</i> là danh từ, <i>categorize</i> là động từ. Nói “I categorize the items”, không nói “I category the items”.</div></div>
+    <div class="row"><span class="ic key">3</span><div>Tra luôn phiên âm và nghe cách đọc (UK hoặc US) trước khi dùng.</div></div>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Ví dụ từ chuyên ngành</th><th>Nghĩa</th></tr></thead>
+    <tbody>
+      <tr><td class="k">supplier segmentation</td><td>phân khúc nhà cung cấp (theo giá trị, rủi ro…)</td></tr>
+      <tr><td class="k">risk classification</td><td>phân loại rủi ro</td></tr>
+      <tr><td class="k">credit scoring</td><td>chấm điểm tín dụng</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <div class="tag">02. Các loại cuộc họp</div>
+  <h2 class="c-enc">Meetings</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Loại</th><th>Nội dung</th></tr></thead>
+    <tbody>
+      <tr><td class="k">budget meeting</td><td>họp ngân sách (budget: ngân sách)</td></tr>
+      <tr><td class="k">client meeting</td><td>họp với khách hàng</td></tr>
+      <tr><td class="k">management meeting</td><td>họp quản lý</td></tr>
+      <tr><td class="k">planning meeting</td><td>họp lên kế hoạch</td></tr>
+      <tr><td class="k">project meeting</td><td>họp dự án</td></tr>
+    </tbody>
+  </table></div>
+  <div class="ex">
+    <div class="ok"><span class="en">I usually attend project and planning meetings.</span><span class="vi">go to / have / attend a meeting</span></div>
+    <div class="ok"><span class="en">Could we arrange a meeting with the supplier?</span><span class="vi"><b>arrange</b> a meeting: sắp xếp cuộc họp; <b>book</b> a meeting room: đặt phòng họp</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">03. Customer, guest hay client</div>
+  <h2 class="c-sdk">Ba kiểu “khách hàng”</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Từ</th><th>Dùng khi</th><th>Ví dụ</th></tr></thead>
+    <tbody>
+      <tr><td class="k">customer</td><td>Khách mua hàng, giao dịch ngắn (khách vãng lai). Cũng là từ chung nhất, bao cả hai từ dưới.</td><td>khách ở siêu thị, cửa hàng</td></tr>
+      <tr><td class="k">guest</td><td>Khách mua dịch vụ lưu trú, ăn uống</td><td>khách khách sạn, homestay, nhà hàng</td></tr>
+      <tr><td class="k">client</td><td>Khách làm việc lâu dài, có hợp đồng, hoặc mua <b>dịch vụ</b> (không phải sản phẩm)</td><td>khách của ngân hàng, luật sư, môi giới bất động sản</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <div class="tag">04. Đặt chỗ</div>
+  <h2 class="c-abs">book · make a reservation</h2>
+  <div class="ex">
+    <div class="ok"><span class="en">book a table · book a room · book a flight ticket / bus ticket / train ticket / concert ticket</span></div>
+    <div class="ok"><span class="en">I would like to book a table for two, please.</span><span class="vi"><b>would like</b> lịch sự hơn <i>want</i>; thêm <b>please</b>; người bản xứ thường nói “for two” thay vì “for two people”</span></div>
+    <div class="ok"><span class="en">— Do you have a reservation? — Yes, I do. I have a reservation under the name Pham.</span><span class="vi">under + tên hoặc họ: đặt dưới tên</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">05. Từ vựng họp hành</div>
+  <h2 class="c-key">brief, agenda, calculate, presentation, update</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Từ</th><th>Nghĩa</th><th>Ví dụ (tự đặt)</th></tr></thead>
+    <tbody>
+      <tr><td class="k">a brief</td><td>bản tóm tắt / hướng dẫn công việc (instructions)</td><td>The brief explains what we need to deliver this week.</td></tr>
+      <tr><td class="k">an agenda</td><td>nội dung, chương trình cuộc họp</td><td>The agenda has three points to discuss.</td></tr>
+      <tr><td class="k">budget</td><td>ngân sách: kế hoạch về tiền</td><td>We have a budget of 5,000 dollars for this event.</td></tr>
+      <tr><td class="k">calculate</td><td>tính toán</td><td>I usually calculate the costs before the meeting.</td></tr>
+      <tr><td class="k">a presentation</td><td>bài thuyết trình</td><td>She gave a presentation about the new product.</td></tr>
+      <tr><td class="k">an update</td><td>thông tin cập nhật</td><td>Can you give me an update on it?</td></tr>
+      <tr><td class="k">a document</td><td>tài liệu</td><td>I prepare the documents before the meeting.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="danger-list">
+    <div class="row"><span class="ic key">talk</span><div><b>talk to</b>: một người nói, người kia chủ yếu nghe. <b>talk with</b>: trò chuyện qua lại.</div></div>
+    <div class="row"><span class="ic bad">✗</span><div><b>discuss</b> đã bao hàm nghĩa “nói về”: <i>I would like to discuss the project with my team.</i>, không dùng “discuss about”.</div></div>
+    <div class="row"><span class="ic key">≈</span><div><i>I have a headache.</i> (đọc /ˈhedeɪk/) · <i>You're giving me a headache!</i>: khi bị dồn quá nhiều thông tin.</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">06. Phát âm</div>
+  <h2 class="c-enc">Trọng âm từ dài và nối âm</h2>
+  <div class="danger-list">
+    <div class="row"><span class="ic key">ˌˈ</span><div>Từ 4–5 âm tiết thường có <b>hai trọng âm</b>: dấu trên <code>ˈ</code> là nhấn mạnh, dấu dưới <code>ˌ</code> là nhấn nhẹ. <i>classification</i> /ˌklæsɪfɪˈkeɪʃn/, <i>presentation</i> /ˌpreznˈteɪʃn/. Gặp từ dài thì luôn tra phiên âm.</div></div>
+    <div class="row"><span class="ic key">s</span><div><i>discuss</i> có hai chữ s, đọc rõ âm /s/ cuối: /dɪˈskʌs/. <i>agenda</i> /əˈdʒendə/.</div></div>
+    <div class="row"><span class="ic good">⌒</span><div><b>Nối âm</b>: phụ âm cuối nối sang nguyên âm đầu của từ sau. <i>update on it</i> → “upda-<b>to</b>-<b>nit</b>”. Nói mượt hơn và đỡ phải bật từng âm cuối. Luyện khi đã quen phát âm từng từ.</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">07. Viết email</div>
+  <h2 class="c-sdk">Bố cục bốn phần</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Phần</th><th>Mẫu</th><th>Ghi chú</th></tr></thead>
+    <tbody>
+      <tr><td class="k">1. Chào</td><td>Dear … · Hi … · Hello …</td><td><b>Dear</b>: trang trọng, lịch sự. <b>Hi/Hello</b>: đồng nghiệp thân thiết.</td></tr>
+      <tr><td class="k">2. Mở đầu</td><td>I hope you are well. · I hope this email finds you well.</td><td>Lời hỏi thăm; tiếng Việt thường không có nhưng email tiếng Anh nên có.</td></tr>
+      <tr><td class="k">3. Nội dung</td><td>I am writing this email to + mục đích.</td><td>Nêu ngay mục đích: xin nghỉ, phản ánh lỗi, hẹn họp…</td></tr>
+      <tr><td class="k">4. Kết</td><td>Best regards · Kind regards · Thank you · Sincerely</td><td><b>Best regards</b> phổ biến nhất. <b>Sincerely</b>: chân thành, khi cần thể hiện thành ý (xin lỗi, xin nghỉ lúc bận). Sau đó ký tên.</td></tr>
+    </tbody>
+  </table></div>
+<span class="formula">Dear Ms. Linh,
+
+I hope this email finds you well.
+
+I am writing this email to ask for one day of sick leave tomorrow, Friday.
+I will wrap up my urgent tasks today, and Nam has agreed to cover my work.
+Are you available for a short call this afternoon if you need anything?
+
+Best regards,
+Minh</span>
+  <div class="danger-list">
+    <div class="row"><span class="ic key">≈</span><div><b>available</b>: rảnh, dùng với đối tác và cuộc họp (<i>Are you available on Friday?</i>). <b>free</b>: rảnh, dùng với bạn bè, đồng nghiệp thân.</div></div>
+    <div class="row"><span class="ic good">✓</span><div>Muốn phàn nàn: <i>I am writing this email to complain about the defects we found.</i></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">08. Tự kiểm tra</div>
+  <h2 class="c-key">Chọn từ</h2>
+  <details class="q"><summary>Khách đặt phòng ở homestay gọi là customer, guest hay client?</summary><p>guest</p></details>
+  <details class="q"><summary>Khách ký hợp đồng 5 năm với ngân hàng?</summary><p>client</p></details>
+  <details class="q"><summary>“The ___ shows the topics we will cover in the meeting.”</summary><p>agenda</p></details>
+  <details class="q"><summary>Sửa: “We will discuss about the budget.”</summary><p>We will discuss the budget.</p></details>
+  <details class="q"><summary>Câu mở đầu email lịch sự sau lời chào?</summary><p>I hope this email finds you well.</p></details>
+</section>
+
+<section>
+  <div class="tag">09. Bài tập về nhà</div>
+  <div class="hw"><b>Viết một email bằng tiếng Anh</b> (chỉ viết, không cần ghi âm): email xin nghỉ gửi quản lý, hoặc một email công việc thật bạn từng viết. Nhớ thay tên công ty, sản phẩm và thông tin cá nhân trước khi gửi. Ưu tiên nộp các bài speaking còn nợ trước; bài lý thuyết có đáp án nên làm sau cũng được.</div>
+</section>
+
+</div>
+<footer>Tổng hợp từ bản ghi buổi học ngày 11/12/2026 · khoá A2 cho người đi làm.<br>Tên và thông tin cá nhân của học viên trong buổi học đã được lược bỏ.</footer>
+
+<!-- sdn:foot -->
+<nav class="sdn-nav" aria-label="Bài trước, bài sau" data-root="../../../" data-lesson-id="english/a2-cho-nguoi-di-lam/en-07.html"></nav>
+<script>document.write('<script src="../../../lessons/lessons.js?t=' + Date.now() + '"><\/script>')</script>
+<script src="../../../assets/app.js"></script>
+<!-- /sdn:foot -->
+</body>
+</html>
