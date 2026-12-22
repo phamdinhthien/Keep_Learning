@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buổi 10: Đơn hàng, giao hàng và some/any/much/many</title>
+<meta name="description" content="Ôn small talk và nhờ vả lịch sự, nối âm I&#x27;ll; từ vựng order/deliver/supplier/warehouse; câu luôn cần động từ (S + V + O); từ đa nghĩa order, present; danh từ đếm được và không đếm được; some/any/much/many/a lot of; how much/how many.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#101418; --panel:#181d23; --line:#2b333c; --ink:#e6ebf0; --ink-dim:#94a1ae;
+    --abs:#60a5fa; --enc:#5eead4; --bad:#fb7185; --sdk:#f5a524; --key:#c084fc;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.6;padding:0 0 60px;overflow-x:hidden}
+  .wrap{max-width:860px;margin:0 auto;padding:0 16px}
+  header{padding:48px 16px 20px;text-align:center;max-width:900px;margin:0 auto}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:14px}
+  h1{font-size:clamp(26px,5.6vw,40px);font-weight:800;letter-spacing:-.01em;max-width:720px;margin:0 auto 14px;line-height:1.2}
+  h1 .a{color:var(--abs)} h1 .b{color:var(--enc)}
+  .lead-sub{color:var(--ink-dim);font-size:15px;max-width:620px;margin:0 auto}
+  .fig{margin:24px 0 22px}
+  .fig-card{background:#fff;border-radius:20px;padding:22px 24px;box-shadow:0 14px 36px rgba(0,0,0,.35);color:#1e293b}
+  @media (max-width:520px){.fig-card{padding:12px 8px;border-radius:14px}}
+  .fig-card svg.diagram{width:100%;height:auto;display:block;font-family:'Inter',sans-serif}
+  .fig-cap{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-dim);letter-spacing:.06em;text-align:center;margin-top:10px}
+  .cls{fill:#fff;stroke:#334155;stroke-width:2}
+  .sep{stroke:#334155;stroke-width:1.5}
+  .cname{font-size:16px;font-weight:700;fill:#1e293b}
+  .cname.it,.mem.it{font-style:italic}
+  .stereo{font-size:12px;font-weight:600;fill:#7c3aed;font-family:'JetBrains Mono',monospace}
+  .mem{font-size:13.5px;fill:#1e293b;font-family:'JetBrains Mono',monospace}
+  .mem.ul{text-decoration:underline}
+  .rel{fill:none;stroke:#334155;stroke-width:2}
+  .rel.dash{stroke-dasharray:8 6}
+  .mult{font-size:14px;font-weight:700;fill:#ea580c;font-family:'JetBrains Mono',monospace}
+  .rlabel{font-size:13px;font-weight:600;fill:#475569;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+  section{padding:40px 0;border-top:1px solid var(--line)}
+  .tag{font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:10px}
+  h2{font-size:22px;font-weight:700;margin-bottom:10px;line-height:1.3}
+  .c-abs{color:var(--abs)} .c-enc{color:var(--enc)} .c-bad{color:var(--bad)} .c-sdk{color:var(--sdk)} .c-key{color:var(--key)}
+  p.desc{color:var(--ink-dim);font-size:14.5px;margin-bottom:16px;max-width:680px}
+  p.desc b{color:var(--ink)}
+  code{font-family:'IBM Plex Mono',monospace;font-size:12.5px;background:rgba(255,255,255,.05);padding:1px 5px;border-radius:4px}
+  .list-lbl{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin:18px 0 10px}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+  @media (max-width:560px){.compare{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .card h3{font-family:'IBM Plex Mono',monospace;font-size:13px;margin-bottom:10px;letter-spacing:.04em}
+  .card.abs{border-top:2px solid var(--abs)} .card.abs h3{color:var(--abs)}
+  .card.enc{border-top:2px solid var(--enc)} .card.enc h3{color:var(--enc)}
+  .card.sdk{border-top:2px solid var(--sdk)} .card.sdk h3{color:var(--sdk)}
+  .card.bad h3{color:var(--bad)} .card.good h3{color:var(--enc)}
+  .card ul{padding-left:18px;font-size:13px;color:var(--ink-dim)}
+  .card ul li{margin-bottom:6px} .card ul li b{color:var(--ink);font-weight:600}
+  .formula{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink);background:#000;border:1px solid var(--line);padding:9px 11px;border-radius:6px;margin-bottom:12px;display:block;white-space:pre;overflow-x:auto;line-height:1.55}
+  .formula .c{color:#6b7785} .formula .k{color:var(--key)} .formula .e{color:var(--bad)} .formula .g{color:var(--enc)}
+  .chain{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-bottom:8px}
+  .chain-step{flex:1 1 160px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+  .chain-step .n{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--sdk);letter-spacing:.08em;margin-bottom:6px}
+  .chain-step h4{font-size:14px;margin-bottom:6px}
+  .chain-step p{font-size:12.5px;color:var(--ink-dim)}
+  .danger-list{display:flex;flex-direction:column;gap:8px}
+  .danger-list .row{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-size:13.5px}
+  .danger-list .ic{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:700;font-family:'IBM Plex Mono',monospace}
+  .ic.bad{background:rgba(251,113,133,.14);color:var(--bad)}
+  .ic.good{background:rgba(94,234,212,.12);color:var(--enc)}
+  .ic.key{background:rgba(192,132,252,.14);color:var(--key)}
+  .ic.sdk{background:rgba(245,165,36,.14);color:var(--sdk)}
+  .danger-list .row span.dim{color:var(--ink-dim)}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:18px;border:1px solid var(--line)}
+  th,td{text-align:left;padding:10px 12px;border:1px solid var(--line);vertical-align:top}
+  th{font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-dim);background:var(--panel)}
+  td.k{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink);white-space:nowrap}
+  .tbl{overflow-x:auto}
+  footer{text-align:center;padding:40px 20px 0;color:var(--ink-dim);font-size:12.5px;font-family:'IBM Plex Mono',monospace}
+  footer b{color:var(--ink)}
+
+  .ipa{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700;color:var(--enc)}
+  .card .ipa{font-size:18px}
+  .ex{display:flex;flex-direction:column;gap:8px;margin:10px 0 16px}
+  .ex div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px}
+  .ex .en{color:var(--ink);font-weight:600} .ex .vi{color:var(--ink-dim);font-size:13px;display:block;margin-top:2px}
+  .ex .no{border-left:3px solid var(--bad)} .ex .ok{border-left:3px solid var(--enc)}
+  .ex .no .en{text-decoration:line-through;text-decoration-color:var(--bad)}
+  .hw{background:rgba(245,165,36,.08);border:1px solid rgba(245,165,36,.35);border-radius:12px;padding:14px 18px;font-size:14px}
+  .hw b{color:var(--sdk)}
+  details.q{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:14px}
+  details.q summary{cursor:pointer;color:var(--ink)} details.q p{color:var(--enc);margin-top:8px}
+  section.extra-sec{border-top:1px dashed rgba(192,132,252,.55);background:linear-gradient(180deg,rgba(192,132,252,.06),transparent 70%);margin:0 -16px;padding:32px 16px}
+  .extra-badge{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.04em;color:var(--key);background:rgba(192,132,252,.12);border:1px solid rgba(192,132,252,.45);border-radius:999px;padding:4px 12px;margin-bottom:12px}
+</style>
+
+<!-- sdn:head -->
+  <meta name="lesson:id" content="en-10">
+  <meta name="lesson:title" content="Buổi 10: Đơn hàng, giao hàng và some/any/much/many">
+  <meta name="lesson:description" content="Ôn small talk và nhờ vả lịch sự, nối âm I&#x27;ll; từ vựng order/deliver/supplier/warehouse; câu luôn cần động từ (S + V + O); từ đa nghĩa order, present; danh từ đếm được và không đếm được; some/any/much/many/a lot of; how much/how many.">
+  <meta name="lesson:order" content="10">
+  <meta name="lesson:khoa" content="English">
+  <meta name="lesson:lop" content="A2 - Cho người đi làm">
+  <meta name="lesson:lop-order" content="1">
+  <meta name="lesson:read-time" content="11 phút đọc">
+  <meta name="lesson:source" content="">
+  <link rel="stylesheet" href="../../../assets/shell.css">
+<!-- /sdn:head -->
+</head>
+<body>
+<!-- sdn:bar -->
+<nav class="sdn-bar" aria-label="Điều hướng"><a class="sdn-brand" href="../../../index.html">System Design Notes</a><span class="sdn-crumbs"><a href="../../../index.html">Category</a><span>›</span><a href="../../../index.html#/english">English</a><span>›</span><a href="../../../index.html#/english/a2-cho-nguoi-di-lam">A2 - Cho người đi làm</a></span></nav>
+<!-- /sdn:bar -->
+
+<header>
+  <div class="eyebrow">English A2 · Cho người đi làm · Buổi 10 · 21/12/2026</div>
+  <h1>Đơn hàng, giao hàng và <span class="b">some · any · much · many</span></h1>
+  <div class="lead-sub">Ôn nhờ vả lịch sự, cấu trúc câu S + V + O, từ một chữ nhiều nghĩa (order, present), và cách dùng a/an, some, any, much, many, a lot of, how much / how many.</div>
+</header>
+<div class="wrap">
+<section>
+  <div class="tag">01. Ôn tập</div>
+  <h2 class="c-abs">Hỏi người khác có rảnh không, nói mình bận đến mức nào</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Câu</th><th>Ghi chú</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Have you got a quick minute? · Do you have a minute?</td><td>lịch sự, hay dùng ở công sở</td></tr>
+      <tr><td class="k">Are you free now?</td><td>dùng được nhưng hơi suồng sã</td></tr>
+      <tr><td class="k">Do you have any free time?</td><td>thêm <b>any</b> trong câu hỏi</td></tr>
+      <tr><td class="k">a bit busy · pretty busy · quite busy</td><td>hơi bận · khá bận</td></tr>
+      <tr><td class="k">super busy · a hectic schedule</td><td>rất bận · lịch kín mít</td></tr>
+    </tbody>
+  </table></div>
+  <div class="ex">
+    <div class="ok"><span class="en">I have to work overtime this Sunday.</span></div>
+    <div class="ok"><span class="en">It's only 10 degrees in Hanoi today. It's freezing!</span><span class="vi">nói chuyện thời tiết: một chủ đề small talk dễ bắt đầu</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">02. Viết lại cho lịch sự</div>
+  <h2 class="c-enc">Từ câu ra lệnh thành câu nhờ vả</h2>
+  <div class="ex">
+    <div class="no"><span class="en">Give me the sales report.</span><span class="vi">nghe như ra lệnh</span></div>
+    <div class="ok"><span class="en">Could you please send me the sales report?</span></div>
+    <div class="no"><span class="en">Speak slower.</span></div>
+    <div class="ok"><span class="en">Could you please speak a bit slower?</span></div>
+    <div class="ok"><span class="en">Thanks a lot for your help. · Thanks for your support. · I really appreciate it.</span><span class="vi">appreciate: trân trọng, rất cảm kích</span></div>
+  </div>
+  <div class="list-lbl">Hội thoại mẫu</div>
+  <div class="ex">
+    <div class="ok"><span class="en">A: Hi Linh, how's your day going? Have you got a quick minute?</span><span class="vi">câu hỏi Yes/No → lên giọng ở cuối</span></div>
+    <div class="ok"><span class="en">B: Not bad, thanks. I'm a bit busy right now. What do you need?</span></div>
+    <div class="ok"><span class="en">A: The budget file is almost ready. Could you please double-check the totals in column D?</span></div>
+    <div class="ok"><span class="en">B: Sure, no problem. Email it to me and I'll check it after my 2 o'clock meeting.</span><span class="vi">I will → <b>I'll</b> /aɪl/: nói gọn, nối liền</span></div>
+    <div class="ok"><span class="en">A: Thanks so much. I really appreciate it.</span></div>
+  </div>
+  <div class="danger-list">
+    <div class="row"><span class="ic bad">!</span><div>Phát âm hay sai trong buổi: <i>how<b>'s</b></i> có /z/, <i>minu<b>te</b></i> có /t/ cuối, <i>pretty</i> /ˈprɪti/, <i>a bi<b>t</b> busy</i>, <i>presentation</i>. Câu cảm thán như <i>Sure, no problem!</i> nên lên giọng cho tự nhiên.</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">03. Từ vựng: đặt hàng và giao hàng</div>
+  <h2 class="c-sdk">Orders and deliveries</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Từ</th><th>Loại</th><th>Nghĩa</th></tr></thead>
+    <tbody>
+      <tr><td class="k">order</td><td>động từ / danh từ</td><td>đặt hàng / đơn hàng</td></tr>
+      <tr><td class="k">deliver · delivery</td><td>động từ · danh từ</td><td>giao hàng · việc giao hàng</td></tr>
+      <tr><td class="k">a delivery service · a food delivery app</td><td>danh từ</td><td>dịch vụ giao hàng · ứng dụng giao đồ ăn</td></tr>
+      <tr><td class="k">a supplier</td><td>danh từ</td><td>nhà cung cấp</td></tr>
+      <tr><td class="k">a warehouse</td><td>danh từ</td><td>nhà kho</td></tr>
+      <tr><td class="k">a distribution center</td><td>danh từ</td><td>trung tâm phân phối</td></tr>
+      <tr><td class="k">a factory · a workshop</td><td>danh từ</td><td>nhà máy · xưởng (trong nhà máy)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="ex">
+    <div class="ok"><span class="en">I order breakfast and coffee every morning.</span></div>
+    <div class="ok"><span class="en">I sometimes order drinks, but I order food less often.</span></div>
+    <div class="ok"><span class="en">Our canteen delivers lunch to every floor.</span></div>
+    <div class="ok"><span class="en">Our warehouse ships hundreds of orders every week.</span><span class="vi">nhớ âm s: hundred<b>s</b>, order<b>s</b></span></div>
+    <div class="ok"><span class="en">We don't cook the food ourselves. We use a delivery service.</span></div>
+  </div>
+</section>
+
+<section class="extra-sec">
+  <div class="extra-badge">＋ NGOÀI LỀ · kiến thức bổ sung, không có trong buổi học</div>
+  <h2 class="c-key">Câu hay dùng: hỏi và báo tình trạng giao hàng</h2>
+  <div class="ex">
+    <div class="ok"><span class="en">Has my order been shipped yet?</span><span class="vi">đơn hàng đã được gửi đi chưa</span></div>
+    <div class="ok"><span class="en">Could you send me the tracking number?</span><span class="vi">tracking number: mã vận đơn</span></div>
+    <div class="ok"><span class="en">It should arrive by Friday.</span><span class="vi">should: dự kiến, chắc là</span></div>
+    <div class="ok"><span class="en">The delivery has been delayed because of the weather.</span><span class="vi">bị giao chậm</span></div>
+    <div class="ok"><span class="en">The package was sent to the wrong address.</span><span class="vi">giao nhầm địa chỉ</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">04. Câu luôn cần động từ</div>
+  <h2 class="c-key">S + V + O: ba phần không được thiếu</h2>
+  <p class="desc">Trạng từ như <i>usually</i> bỏ đi câu vẫn đủ nghĩa; nhưng bỏ <b>động từ</b> hoặc <b>tân ngữ</b> thì câu không còn nghĩa.</p>
+  <div class="ex">
+    <div class="ok"><span class="en">I (usually) order coffee.</span><span class="vi">S + V + O</span></div>
+    <div class="no"><span class="en">I usually coffee. / I usually order.</span><span class="vi">thiếu động từ / thiếu tân ngữ</span></div>
+    <div class="no"><span class="en">I free time at 2 p.m.</span><span class="vi">thiếu động từ</span></div>
+    <div class="ok"><span class="en">I have free time at 2 p.m. / I'm free at 2 p.m.</span></div>
+    <div class="no"><span class="en">I don't have drink coffee every day.</span><span class="vi">thừa động từ: “have” và “drink”</span></div>
+    <div class="ok"><span class="en">I don't drink coffee every day.</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">05. Một từ, nhiều nghĩa</div>
+  <h2 class="c-abs">order, present</h2>
+  <p class="desc">Có từ viết giống nhau, đọc giống hoặc khác nhau, nhưng mang nhiều nghĩa. Học hết nghĩa của một từ có lợi hơn học thêm nhiều từ mới.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Từ</th><th>Phát âm</th><th>Nghĩa</th><th>Ví dụ</th></tr></thead>
+    <tbody>
+      <tr><td class="k">order</td><td>/ˈɔːrdər/</td><td>(v) đặt · (n) đơn hàng</td><td>I ordered a laptop. · The order arrived today.</td></tr>
+      <tr><td class="k">present (n, adj)</td><td>/ˈpreznt/</td><td>món quà · hiện tại · có mặt</td><td>a birthday present · at present · All my family was present at my wedding.</td></tr>
+      <tr><td class="k">present (v)</td><td>/prɪˈzent/</td><td>trình bày, thuyết trình</td><td>She will present the new plan.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="danger-list">
+    <div class="row"><span class="ic key">ˈ</span><div>Với nhiều cặp danh từ/động từ cùng chữ viết, danh từ nhấn âm đầu (PREsent), động từ nhấn âm sau (preSENT).</div></div>
+  </div>
+</section>
+
+<section class="extra-sec">
+  <div class="extra-badge">＋ NGOÀI LỀ · kiến thức bổ sung, không có trong buổi học</div>
+  <h2 class="c-key">Thêm vài từ một chữ nhiều nghĩa</h2>
+  <div class="tbl"><table><thead><tr><th>Từ</th><th>Danh từ</th><th>Động từ</th></tr></thead><tbody><tr><td class="k">book</td><td>quyển sách</td><td>đặt chỗ (book a room)</td></tr><tr><td class="k">check</td><td>hoá đơn ở nhà hàng (US)</td><td>kiểm tra</td></tr><tr><td class="k">record /ˈrekərd/ – /rɪˈkɔːrd/</td><td>hồ sơ, kỷ lục</td><td>ghi lại, thu âm</td></tr><tr><td class="k">contract /ˈkɑːntrækt/</td><td>hợp đồng</td><td>co lại; mắc (bệnh)</td></tr><tr><td class="k">ship</td><td>con tàu</td><td>gửi hàng, vận chuyển</td></tr></tbody></table></div>
+  <div class="danger-list">
+    <div class="row"><span class="ic key">ˈ</span><div><i>record</i> cũng theo quy tắc ở trên: danh từ nhấn âm đầu, động từ nhấn âm sau.</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">06. Đếm được và không đếm được</div>
+  <h2 class="c-enc">Ôn lại và mở rộng</h2>
+  <div class="compare">
+    <div class="card good"><h3>ĐẾM ĐƯỢC</h3><ul><li>a T-shirt, a winter jacket, a jumper (áo len)</li><li>a sandwich, an apple, a banana</li><li>a day, an hour, a minute (đơn vị thời gian)</li><li>a person → two <b>people</b></li></ul></div>
+    <div class="card bad"><h3>KHÔNG ĐẾM ĐƯỢC</h3><ul><li>Chất lỏng: coffee, milk, water</li><li>Gia vị, dạng hạt: salt, sugar, sand</li><li>food, fruit, money, pasta, information</li><li>time khi nói về thời gian nói chung</li></ul></div>
+  </div>
+  <div class="danger-list">
+    <div class="row"><span class="ic key">a/an</span><div><b>an</b> trước âm nguyên âm (/æ e ɪ ɒ ʌ/…): an old warehouse, an hour, an email. <b>a</b> trước âm phụ âm: a sandwich, a customer.</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">07. some · any · much · many · a lot of</div>
+  <h2 class="c-key">Chọn lượng từ theo loại danh từ và loại câu</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Từ</th><th>Đếm được</th><th>Không đếm được</th><th>Câu thường gặp</th></tr></thead>
+    <tbody>
+      <tr><td class="k">a lot of</td><td>✓</td><td>✓</td><td>khẳng định (nhiều)</td></tr>
+      <tr><td class="k">some</td><td>✓</td><td>✓</td><td>khẳng định (một vài, một ít); lời mời, đề nghị</td></tr>
+      <tr><td class="k">any</td><td>✓</td><td>✓</td><td>phủ định và câu hỏi</td></tr>
+      <tr><td class="k">many</td><td>✓</td><td>—</td><td>phủ định, câu hỏi (cũng dùng được ở khẳng định)</td></tr>
+      <tr><td class="k">much</td><td>—</td><td>✓</td><td>phủ định, câu hỏi</td></tr>
+    </tbody>
+  </table></div>
+  <div class="compare">
+    <div class="card abs"><h3>NOT … MUCH / MANY</h3><ul><li>Có, nhưng không nhiều.</li><li><i>We don't sell much coffee.</i></li><li><i>I don't drink much tea, just one cup in the morning.</i></li><li><i>We don't get many complaints, maybe two or three a month.</i></li></ul></div>
+    <div class="card bad"><h3>NOT … ANY</h3><ul><li>Không có chút nào.</li><li><i>We don't sell any coffee.</i></li><li><i>I didn't get any emails this morning.</i></li><li><i>There isn't any milk left in the fridge.</i></li></ul></div>
+  </div>
+  <div class="ex">
+    <div class="ok"><span class="en">Do you have any ideas? / Do you have any questions? / Do you have any concerns?</span></div>
+    <div class="ok"><span class="en">I don't have any solutions for this problem.</span></div>
+    <div class="ok"><span class="en">Did you get any information from her?</span><span class="vi">bỏ <i>any</i> vẫn đúng, nhưng có <i>any</i> thì câu hỏi tự nhiên hơn</span></div>
+    <div class="ok"><span class="en">Would you like some coffee? / Would you like coffee or tea?</span><span class="vi">lời mời dùng <b>some</b>, không dùng any</span></div>
+    <div class="ok"><span class="en">Our team drinks a lot of coffee. We buy a big bag every week.</span></div>
+    <div class="ok"><span class="en">I usually have some rice, some vegetables and an egg for lunch.</span></div>
+    <div class="ok"><span class="en">This is an old building, but some teams still work here.</span></div>
+  </div>
+</section>
+
+<section class="extra-sec">
+  <div class="extra-badge">＋ NGOÀI LỀ · kiến thức bổ sung, không có trong buổi học</div>
+  <h2 class="c-key">a few, a little, enough</h2>
+  <div class="tbl"><table><thead><tr><th>Từ</th><th>Dùng với</th><th>Nghĩa</th></tr></thead><tbody><tr><td class="k">a few</td><td>đếm được</td><td>một vài (đủ dùng)</td></tr><tr><td class="k">few</td><td>đếm được</td><td>rất ít, gần như không có</td></tr><tr><td class="k">a little</td><td>không đếm được</td><td>một chút (đủ dùng)</td></tr><tr><td class="k">little</td><td>không đếm được</td><td>rất ít, gần như không có</td></tr><tr><td class="k">enough</td><td>cả hai</td><td>đủ</td></tr></tbody></table></div>
+  <div class="ex">
+    <div class="ok"><span class="en">I have a few questions about the order.</span><span class="vi">có vài câu hỏi</span></div>
+    <div class="ok"><span class="en">Few customers complained.</span><span class="vi">hầu như không ai phàn nàn</span></div>
+    <div class="ok"><span class="en">We still have a little time.</span><span class="vi">còn chút thời gian</span></div>
+    <div class="ok"><span class="en">We don't have enough boxes for this order.</span><span class="vi">không đủ</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">08. How much / How many</div>
+  <h2 class="c-sdk">Hỏi số lượng</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Câu hỏi</th><th>Trả lời mẫu</th></tr></thead>
+    <tbody>
+      <tr><td class="k">How many people work in your company?</td><td>About 120 in my office. / Almost 3,000 in the whole company.</td></tr>
+      <tr><td class="k">How much money do you spend on travel each week?</td><td>Quite a lot. I ride my motorbike every day, so I spend a lot on gas.</td></tr>
+      <tr><td class="k">How many emails do you receive every day?</td><td>About 40. On some days I don't get any.</td></tr>
+      <tr><td class="k">How much time do you have for lunch at work?</td><td>Not much. About an hour for lunch and a short nap.</td></tr>
+      <tr><td class="k">How much coffee do you drink every day?</td><td>Quite a lot. It helps me concentrate. / I don't drink coffee every day.</td></tr>
+      <tr><td class="k">How many hours do you work each week?</td><td>About 40, from Monday to Friday.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="danger-list">
+    <div class="row"><span class="ic key">?</span><div><i>time</i> nói chung không đếm được (<b>how much</b> time), nhưng <i>hours, days, minutes</i> đếm được (<b>how many</b> hours).</div></div>
+    <div class="row"><span class="ic key">≈</span><div><i>receive</i> đọc /rɪˈsiːv/; <i>warehouse</i> /ˈwerhaʊs/.</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">09. Tự kiểm tra</div>
+  <h2 class="c-key">Chọn từ đúng</h2>
+  <details class="q"><summary>We don't have ___ (much / many) time before the deadline.</summary><p>much: time nói chung không đếm được.</p></details>
+  <details class="q"><summary>“We don't sell much coffee” khác “We don't sell any coffee” thế nào?</summary><p>much: có bán nhưng không nhiều; any: không bán chút nào.</p></details>
+  <details class="q"><summary>How ___ suppliers did you contact this week?</summary><p>many</p></details>
+  <details class="q"><summary>Sửa câu: “I free at 3 p.m.”</summary><p>I'm free at 3 p.m. (thiếu động từ to be)</p></details>
+  <details class="q"><summary>Mời đồng nghiệp uống cà phê: some hay any?</summary><p>Would you like some coffee?</p></details>
+</section>
+
+<section>
+  <div class="tag">10. Bài tập về nhà</div>
+  <div class="hw"><b>1. Viết lại cho lịch sự</b> các câu quá thẳng trong file (ví dụ “Give me the sales report.” → “Could you please send me the sales report?”).<br><b>2. Hội thoại tình huống:</b> chọn 2 trong 4 tình huống công việc (nhờ đồng nghiệp kiểm tra, gọi xác nhận cuộc hẹn…), viết đoạn hội thoại 4–6 câu giữa A và B.<br><b>3. Bài tập ngữ pháp</b> some/any/much/many trong file.<br><b>4. Nói 1–2 phút: A problem at work.</b> Vấn đề là gì (đã xảy ra hay đang xảy ra), bạn đã hoặc sẽ giải quyết thế nào, bạn cảm thấy ra sao. Có thể thay đổi chi tiết để giữ riêng tư.<br><b>5.</b> Nghe trước bài nghe giáo viên gửi để chuẩn bị cho buổi sau.</div>
+</section>
+
+</div>
+<footer>Tổng hợp từ bản ghi buổi học ngày 21/12/2026 · khoá A2 cho người đi làm.<br>Tên và thông tin cá nhân của học viên trong buổi học đã được lược bỏ.<br>Các mục có nhãn <b>＋ NGOÀI LỀ</b> là kiến thức bổ sung, không có trong buổi học.</footer>
+
+<!-- sdn:foot -->
+<nav class="sdn-nav" aria-label="Bài trước, bài sau" data-root="../../../" data-lesson-id="english/a2-cho-nguoi-di-lam/en-10.html"></nav>
+<script>document.write('<script src="../../../lessons/lessons.js?t=' + Date.now() + '"><\/script>')</script>
+<script src="../../../assets/app.js"></script>
+<!-- /sdn:foot -->
+</body>
+</html>

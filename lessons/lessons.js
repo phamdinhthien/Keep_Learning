@@ -158,6 +158,19 @@ window.LESSONS = [
     "readTime": "12 phút đọc"
   },
   {
+    "id": "en-10",
+    "path": "english/a2-cho-nguoi-di-lam/en-10.html",
+    "khoa": "English",
+    "khoaSlug": "english",
+    "lop": "A2 - Cho người đi làm",
+    "lopSlug": "a2-cho-nguoi-di-lam",
+    "lopOrder": 1,
+    "order": 10,
+    "title": "Buổi 10: Đơn hàng, giao hàng và some/any/much/many",
+    "description": "Ôn small talk và nhờ vả lịch sự, nối âm I'll; từ vựng order/deliver/supplier/warehouse; câu luôn cần động từ (S + V + O); từ đa nghĩa order, present; danh từ đếm được và không đếm được; some/any/much/many/a lot of; how much/how many.",
+    "readTime": "11 phút đọc"
+  },
+  {
     "id": "md-01",
     "path": "frontend/modern-devtools/md-01.html",
     "khoa": "Frontend",
