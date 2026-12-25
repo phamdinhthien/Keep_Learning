@@ -171,6 +171,19 @@ window.LESSONS = [
     "readTime": "11 phút đọc"
   },
   {
+    "id": "en-11",
+    "path": "english/a2-cho-nguoi-di-lam/en-11.html",
+    "khoa": "English",
+    "khoaSlug": "english",
+    "lop": "A2 - Cho người đi làm",
+    "lopSlug": "a2-cho-nguoi-di-lam",
+    "lopOrder": 1,
+    "order": 11,
+    "title": "Buổi 11: Ngữ điệu, trọng âm câu và email hỏi về đơn hàng",
+    "description": "Ngữ điệu xuống (câu trần thuật, Wh-question) và lên (Yes/No, nhờ vả, hỏi lại), lựa chọn và liệt kê; trọng âm câu và từ đọc lướt; ngắt nhịp khi nói dài; exchange/return/refund/purchase; email inquiry; can/can't; there is/are + some/any.",
+    "readTime": "11 phút đọc"
+  },
+  {
     "id": "md-01",
     "path": "frontend/modern-devtools/md-01.html",
     "khoa": "Frontend",

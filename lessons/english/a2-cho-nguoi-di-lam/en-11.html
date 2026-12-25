@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buổi 11: Ngữ điệu, trọng âm câu và email hỏi về đơn hàng</title>
+<meta name="description" content="Ngữ điệu xuống (câu trần thuật, Wh-question) và lên (Yes/No, nhờ vả, hỏi lại), lựa chọn và liệt kê; trọng âm câu và từ đọc lướt; ngắt nhịp khi nói dài; exchange/return/refund/purchase; email inquiry; can/can&#x27;t; there is/are + some/any.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#101418; --panel:#181d23; --line:#2b333c; --ink:#e6ebf0; --ink-dim:#94a1ae;
+    --abs:#60a5fa; --enc:#5eead4; --bad:#fb7185; --sdk:#f5a524; --key:#c084fc;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.6;padding:0 0 60px;overflow-x:hidden}
+  .wrap{max-width:860px;margin:0 auto;padding:0 16px}
+  header{padding:48px 16px 20px;text-align:center;max-width:900px;margin:0 auto}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:14px}
+  h1{font-size:clamp(26px,5.6vw,40px);font-weight:800;letter-spacing:-.01em;max-width:720px;margin:0 auto 14px;line-height:1.2}
+  h1 .a{color:var(--abs)} h1 .b{color:var(--enc)}
+  .lead-sub{color:var(--ink-dim);font-size:15px;max-width:620px;margin:0 auto}
+  .fig{margin:24px 0 22px}
+  .fig-card{background:#fff;border-radius:20px;padding:22px 24px;box-shadow:0 14px 36px rgba(0,0,0,.35);color:#1e293b}
+  @media (max-width:520px){.fig-card{padding:12px 8px;border-radius:14px}}
+  .fig-card svg.diagram{width:100%;height:auto;display:block;font-family:'Inter',sans-serif}
+  .fig-cap{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-dim);letter-spacing:.06em;text-align:center;margin-top:10px}
+  .cls{fill:#fff;stroke:#334155;stroke-width:2}
+  .sep{stroke:#334155;stroke-width:1.5}
+  .cname{font-size:16px;font-weight:700;fill:#1e293b}
+  .cname.it,.mem.it{font-style:italic}
+  .stereo{font-size:12px;font-weight:600;fill:#7c3aed;font-family:'JetBrains Mono',monospace}
+  .mem{font-size:13.5px;fill:#1e293b;font-family:'JetBrains Mono',monospace}
+  .mem.ul{text-decoration:underline}
+  .rel{fill:none;stroke:#334155;stroke-width:2}
+  .rel.dash{stroke-dasharray:8 6}
+  .mult{font-size:14px;font-weight:700;fill:#ea580c;font-family:'JetBrains Mono',monospace}
+  .rlabel{font-size:13px;font-weight:600;fill:#475569;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+  section{padding:40px 0;border-top:1px solid var(--line)}
+  .tag{font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:10px}
+  h2{font-size:22px;font-weight:700;margin-bottom:10px;line-height:1.3}
+  .c-abs{color:var(--abs)} .c-enc{color:var(--enc)} .c-bad{color:var(--bad)} .c-sdk{color:var(--sdk)} .c-key{color:var(--key)}
+  p.desc{color:var(--ink-dim);font-size:14.5px;margin-bottom:16px;max-width:680px}
+  p.desc b{color:var(--ink)}
+  code{font-family:'IBM Plex Mono',monospace;font-size:12.5px;background:rgba(255,255,255,.05);padding:1px 5px;border-radius:4px}
+  .list-lbl{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin:18px 0 10px}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+  @media (max-width:560px){.compare{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .card h3{font-family:'IBM Plex Mono',monospace;font-size:13px;margin-bottom:10px;letter-spacing:.04em}
+  .card.abs{border-top:2px solid var(--abs)} .card.abs h3{color:var(--abs)}
+  .card.enc{border-top:2px solid var(--enc)} .card.enc h3{color:var(--enc)}
+  .card.sdk{border-top:2px solid var(--sdk)} .card.sdk h3{color:var(--sdk)}
+  .card.bad h3{color:var(--bad)} .card.good h3{color:var(--enc)}
+  .card ul{padding-left:18px;font-size:13px;color:var(--ink-dim)}
+  .card ul li{margin-bottom:6px} .card ul li b{color:var(--ink);font-weight:600}
+  .formula{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink);background:#000;border:1px solid var(--line);padding:9px 11px;border-radius:6px;margin-bottom:12px;display:block;white-space:pre;overflow-x:auto;line-height:1.55}
+  .formula .c{color:#6b7785} .formula .k{color:var(--key)} .formula .e{color:var(--bad)} .formula .g{color:var(--enc)}
+  .chain{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-bottom:8px}
+  .chain-step{flex:1 1 160px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+  .chain-step .n{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--sdk);letter-spacing:.08em;margin-bottom:6px}
+  .chain-step h4{font-size:14px;margin-bottom:6px}
+  .chain-step p{font-size:12.5px;color:var(--ink-dim)}
+  .danger-list{display:flex;flex-direction:column;gap:8px}
+  .danger-list .row{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-size:13.5px}
+  .danger-list .ic{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:700;font-family:'IBM Plex Mono',monospace}
+  .ic.bad{background:rgba(251,113,133,.14);color:var(--bad)}
+  .ic.good{background:rgba(94,234,212,.12);color:var(--enc)}
+  .ic.key{background:rgba(192,132,252,.14);color:var(--key)}
+  .ic.sdk{background:rgba(245,165,36,.14);color:var(--sdk)}
+  .danger-list .row span.dim{color:var(--ink-dim)}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:18px;border:1px solid var(--line)}
+  th,td{text-align:left;padding:10px 12px;border:1px solid var(--line);vertical-align:top}
+  th{font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-dim);background:var(--panel)}
+  td.k{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink);white-space:nowrap}
+  .tbl{overflow-x:auto}
+  footer{text-align:center;padding:40px 20px 0;color:var(--ink-dim);font-size:12.5px;font-family:'IBM Plex Mono',monospace}
+  footer b{color:var(--ink)}
+
+  .ipa{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700;color:var(--enc)}
+  .card .ipa{font-size:18px}
+  .ex{display:flex;flex-direction:column;gap:8px;margin:10px 0 16px}
+  .ex div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px}
+  .ex .en{color:var(--ink);font-weight:600} .ex .vi{color:var(--ink-dim);font-size:13px;display:block;margin-top:2px}
+  .ex .no{border-left:3px solid var(--bad)} .ex .ok{border-left:3px solid var(--enc)}
+  .ex .no .en{text-decoration:line-through;text-decoration-color:var(--bad)}
+  .hw{background:rgba(245,165,36,.08);border:1px solid rgba(245,165,36,.35);border-radius:12px;padding:14px 18px;font-size:14px}
+  .hw b{color:var(--sdk)}
+  details.q{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:14px}
+  details.q summary{cursor:pointer;color:var(--ink)} details.q p{color:var(--enc);margin-top:8px}
+  section.extra-sec{border-top:1px dashed rgba(192,132,252,.55);background:linear-gradient(180deg,rgba(192,132,252,.06),transparent 70%);margin:0 -16px;padding:32px 16px}
+  .extra-badge{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.04em;color:var(--key);background:rgba(192,132,252,.12);border:1px solid rgba(192,132,252,.45);border-radius:999px;padding:4px 12px;margin-bottom:12px}
+</style>
+
+
+<!-- sdn:head -->
+  <meta name="lesson:id" content="en-11">
+  <meta name="lesson:title" content="Buổi 11: Ngữ điệu, trọng âm câu và email hỏi về đơn hàng">
+  <meta name="lesson:description" content="Ngữ điệu xuống (câu trần thuật, Wh-question) và lên (Yes/No, nhờ vả, hỏi lại), lựa chọn và liệt kê; trọng âm câu và từ đọc lướt; ngắt nhịp khi nói dài; exchange/return/refund/purchase; email inquiry; can/can&#x27;t; there is/are + some/any.">
+  <meta name="lesson:order" content="11">
+  <meta name="lesson:khoa" content="English">
+  <meta name="lesson:lop" content="A2 - Cho người đi làm">
+  <meta name="lesson:lop-order" content="1">
+  <meta name="lesson:read-time" content="11 phút đọc">
+  <meta name="lesson:source" content="">
+  <link rel="stylesheet" href="../../../assets/shell.css">
+<!-- /sdn:head -->
+</head>
+<body>
+<!-- sdn:bar -->
+<nav class="sdn-bar" aria-label="Điều hướng"><a class="sdn-brand" href="../../../index.html">System Design Notes</a><span class="sdn-crumbs"><a href="../../../index.html">Category</a><span>›</span><a href="../../../index.html#/english">English</a><span>›</span><a href="../../../index.html#/english/a2-cho-nguoi-di-lam">A2 - Cho người đi làm</a></span></nav>
+<!-- /sdn:bar -->
+
+
+<header>
+  <div class="eyebrow">English A2 · Cho người đi làm · Buổi 11 · 23/12/2026</div>
+  <h1><span class="a">Ngữ điệu</span>, trọng âm câu và <span class="b">email hỏi đơn hàng</span></h1>
+  <div class="lead-sub">Khi nào lên giọng, khi nào xuống giọng, nhấn vào từ nào, ngắt nhịp ở đâu; từ vựng đổi, trả hàng, hoàn tiền; can/can't và there is/there are với some/any.</div>
+</header>
+<div class="wrap">
+<section>
+  <div class="tag">01. Khởi động</div>
+  <h2 class="c-abs">Kể một ngày bận rộn</h2>
+  <div class="ex">
+    <div class="ok"><span class="en">I'm very busy today. I have a lot of tasks.</span><span class="vi">many tasks / a lot of tasks, không nói “I have many today”</span></div>
+    <div class="ok"><span class="en">I contacted suppliers and made purchase orders.</span></div>
+    <div class="ok"><span class="en">The system was down today, so we had to wait for a long time.</span><span class="vi">system is down / broken: hệ thống bị lỗi</span></div>
+    <div class="ok"><span class="en">I feel a bit sleepy, but I'm still OK.</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">02. Nhấn từ đổi nghĩa câu</div>
+  <h2 class="c-key">Cùng một câu, nhấn chỗ khác là nói ý khác</h2>
+  <p class="desc">Tiếng Anh không có dấu thanh như tiếng Việt, nên người nghe bắt ý qua chỗ bạn <b>nhấn</b> và cách bạn <b>lên/xuống giọng</b>. Ví dụ quen thuộc với câu “Tôi không lấy cắp tiền”:</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Nhấn vào</th><th>Ý muốn nói</th></tr></thead>
+    <tbody>
+      <tr><td class="k"><b>I</b> didn't steal the money.</td><td>Người khác lấy, không phải tôi.</td></tr>
+      <tr><td class="k">I <b>didn't</b> steal the money.</td><td>Tôi phủ nhận: tôi không hề làm.</td></tr>
+      <tr><td class="k">I didn't <b>steal</b> the money.</td><td>Tôi mượn hoặc được cho, chứ không lấy cắp.</td></tr>
+      <tr><td class="k">I didn't steal <b>the</b> money.</td><td>Không phải khoản tiền này (có thể là khoản khác).</td></tr>
+      <tr><td class="k">I didn't steal the <b>money</b>.</td><td>Tôi không lấy tiền (có thể lấy thứ khác).</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <div class="tag">03. Xuống giọng ↘</div>
+  <h2 class="c-enc">Câu trần thuật và câu hỏi Wh-</h2>
+  <div class="ex">
+    <div class="ok"><span class="en">I'm working on the report. ↘</span><span class="vi">câu nói bình thường</span></div>
+    <div class="ok"><span class="en">What do you need? ↘ · What time is the meeting? ↘</span><span class="vi">what, where, when, who, why, which, how</span></div>
+    <div class="ok"><span class="en">How's your week going? ↘ — It was busy. ↘</span><span class="vi">was đọc nhẹ /wəz/; were /wər/</span></div>
+    <div class="ok"><span class="en">I'm afraid I can't. ↘</span><span class="vi">câu trần thuật, dù nghe như lời từ chối vẫn xuống giọng</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">04. Lên giọng ↗</div>
+  <h2 class="c-sdk">Yes/No, nhờ vả, hỏi lại</h2>
+  <div class="ex">
+    <div class="ok"><span class="en">Are you free at the weekend? ↗ · Can you hear me? ↗</span><span class="vi">câu hỏi Yes/No</span></div>
+    <div class="ok"><span class="en">Could you help me with this? ↗ · Do you mind checking this file? ↗</span><span class="vi">nhờ vả lịch sự: could, can, do you mind</span></div>
+    <div class="ok"><span class="en">Excuse me, could you say that again? ↗ · Could you repeat that? ↗</span><span class="vi">hỏi lại khi chưa nghe rõ</span></div>
+  </div>
+  <div class="list-lbl">Vừa lên vừa xuống: lựa chọn và liệt kê</div>
+  <div class="ex">
+    <div class="ok"><span class="en">Shall we meet on Monday ↗ or Tuesday? ↘</span><span class="vi">lựa chọn đầu lên, lựa chọn cuối xuống</span></div>
+    <div class="ok"><span class="en">Would you like coffee ↗ or tea? ↘</span></div>
+    <div class="ok"><span class="en">I need the slides ↗ and the report. ↘</span><span class="vi">liệt kê: các mục trước lên, mục cuối xuống</span></div>
+  </div>
+  <div class="danger-list">
+    <div class="row"><span class="ic sdk">!</span><div>Xuống giọng ở cuối lựa chọn thứ hai là phần khó nhất, cả lớp hay để giọng vẫn đi lên. Luyện chậm với câu <i>Wednesday morning ↗ or Thursday afternoon? ↘</i></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">05. Trọng âm câu</div>
+  <h2 class="c-abs">Nhấn từ mang thông tin, lướt từ chức năng</h2>
+  <div class="danger-list">
+    <div class="row"><span class="ic key">1</span><div>Nhấn <b>động từ chính</b>, <b>danh từ</b>, <b>thời gian</b> và các từ mang ý chính (almost, soon, overloaded…).</div></div>
+    <div class="row"><span class="ic key">2</span><div>Đọc lướt, gần như dính vào từ sau: <b>a, the, to, for, of</b>, đại từ <i>it</i>. <i>the report</i> nghe như “thơ-report”, <i>a dog</i> nghe như “ơ-dog”.</div></div>
+  </div>
+  <div class="ex">
+    <div class="ok"><span class="en">Could you SEND me the REPORT by FRIDAY?</span></div>
+    <div class="ok"><span class="en">Let's MEET at TWO on the SECOND FLOOR.</span></div>
+    <div class="ok"><span class="en">It's ALMOST done. I'll SEND it SOON.</span><span class="vi">send it nối liền: “sen-dit”</span></div>
+    <div class="ok"><span class="en">When is the DEADLINE for this TASK?</span></div>
+    <div class="ok"><span class="en">I'm very BUSY during the WEEKEND. Sometimes I feel OVERLOADED.</span></div>
+  </div>
+  <div class="list-lbl">Đổi chỗ nhấn, đổi điều muốn nhấn mạnh</div>
+  <div class="ex">
+    <div class="ok"><span class="en">I need the REPORT by Friday.</span><span class="vi">nhấn vào thứ cần (báo cáo)</span></div>
+    <div class="ok"><span class="en">I need the report by FRIDAY.</span><span class="vi">nhấn vào hạn chót</span></div>
+    <div class="ok"><span class="en"><u>I</u> need the report by Friday.</span><span class="vi">nhấn vào người cần (tôi)</span></div>
+  </div>
+  <div class="danger-list">
+    <div class="row"><span class="ic bad">!</span><div>Lỗi phát âm của lớp trong phần luyện: <i>finish</i> /ˈfɪnɪʃ/ (âm cuối /ʃ/), <i>this task</i> (đọc rõ /s/ và /k/), <i>file</i>.</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">06. Ngắt nhịp khi nói dài</div>
+  <h2 class="c-enc">Chia câu thành cụm ý, nghỉ ngắn giữa các cụm</h2>
+  <p class="desc">Nói một mạch từ đầu đến cuối khiến người nghe khó bắt từ khoá. Hãy nghỉ ngắn (/) sau mỗi cụm ý: sau lời chào, sau tên, trước cụm giới từ dài, trước <i>and</i>.</p>
+  <div class="ex">
+    <div class="ok"><span class="en">Hi everyone. / My name is Minh, / and I'm happy to join the team / as the new purchasing officer.</span></div>
+    <div class="ok"><span class="en">In my new role, / I'll be tracking delivery dates / and supporting communication between departments.</span></div>
+  </div>
+  <div class="danger-list">
+    <div class="row"><span class="ic good">✓</span><div>Bài nói tốt có <b>nhấn</b> đúng chỗ và <b>nghỉ nhịp</b> hợp lý; không cần hoàn hảo, nhưng nên có. Áp dụng ngay trong bài speaking sau.</div></div>
+  </div>
+</section>
+
+<section class="extra-sec">
+  <div class="extra-badge">＋ NGOÀI LỀ · kiến thức bổ sung, không có trong buổi học</div>
+  <h2 class="c-key">Câu hỏi đuôi và câu ngạc nhiên</h2>
+  <div class="ex">
+    <div class="ok"><span class="en">The meeting is at three, isn't it? ↘</span><span class="vi">xuống giọng ở đuôi: bạn gần như chắc chắn, chỉ muốn xác nhận</span></div>
+    <div class="ok"><span class="en">The meeting is at three, isn't it? ↗</span><span class="vi">lên giọng ở đuôi: bạn không chắc, đang hỏi thật</span></div>
+    <div class="ok"><span class="en">You finished it already? ↗</span><span class="vi">câu trần thuật nhưng lên giọng → thể hiện ngạc nhiên, hỏi lại</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">07. Đổi, trả hàng và hoàn tiền</div>
+  <h2 class="c-sdk">exchange · return · refund · purchase</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Từ</th><th>Nghĩa</th><th>Ví dụ (tự đặt)</th></tr></thead>
+    <tbody>
+      <tr><td class="k">exchange</td><td>đổi lấy món khác</td><td>Can I exchange this shirt for a bigger size?</td></tr>
+      <tr><td class="k">return</td><td>trả hàng lại</td><td>I'd like to return these shoes.</td></tr>
+      <tr><td class="k">refund</td><td>hoàn tiền (n, v)</td><td>Could I get a refund, please?</td></tr>
+      <tr><td class="k">purchase</td><td>(n) món đã mua · (v) mua (= buy, trang trọng)</td><td>Thank you for your purchase.</td></tr>
+      <tr><td class="k">wrong size / colour / model</td><td>sai cỡ / màu / mẫu</td><td>I received the wrong colour.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="ex">
+    <div class="ok"><span class="en">I sometimes return things I bought online because they're the wrong size.</span><span class="vi">bought (quá khứ), không phải buy</span></div>
+    <div class="ok"><span class="en">I prefer to exchange it, because I still want to use that item.</span></div>
+    <div class="ok"><span class="en">I mostly buy clothes and cosmetics online.</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">08. Email hỏi về đơn hàng</div>
+  <h2 class="c-key">Inquiry emails</h2>
+  <p class="desc"><b>Inquiry</b>: câu hỏi, yêu cầu thông tin. Email hỏi về phí giao hàng, giảm giá cho đơn lớn, huỷ đơn, cách trả hàng… đều là inquiry email. Một số từ hay gặp trong câu trả lời:</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Cụm</th><th>Nghĩa</th></tr></thead>
+    <tbody>
+      <tr><td class="k">a delivery charge</td><td>phí giao hàng</td></tr>
+      <tr><td class="k">orders under / over 50 euros</td><td>đơn dưới / trên 50 euro</td></tr>
+      <tr><td class="k">a discount for large / big / huge orders</td><td>giảm giá cho đơn lớn</td></tr>
+      <tr><td class="k">cancel an order</td><td>huỷ đơn</td></tr>
+      <tr><td class="k">In response to your inquiry, …</td><td>Trả lời câu hỏi của bạn, …</td></tr>
+      <tr><td class="k">Please see the attached file.</td><td>Vui lòng xem tệp đính kèm.</td></tr>
+      <tr><td class="k">Thank you for contacting us.</td><td>Cảm ơn bạn đã liên hệ.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="danger-list">
+    <div class="row"><span class="ic key">-ed</span><div><i>attached</i> đọc /əˈtætʃt/: âm cuối /tʃ/ vô thanh nên -ed đọc /t/, không phải /ɪd/. Chỉ đọc /ɪd/ sau /t/ và /d/: wanted, divided.</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">09. can / can't</div>
+  <h2 class="c-abs">Có thể và không thể</h2>
+  <div class="ex">
+    <div class="ok"><span class="en">We can deliver the order on Monday. ↘</span><span class="vi">nhấn deliver, order, Monday; <i>can</i> đọc nhẹ /kən/</span></div>
+    <div class="ok"><span class="en">I'm afraid we can't deliver it this week. ↘</span><span class="vi"><i>can't</i> đọc rõ và nhấn: /kænt/ (US) — để không bị nghe nhầm thành <i>can</i></span></div>
+    <div class="ok"><span class="en">Can you deliver it on Monday? ↗</span><span class="vi">câu hỏi Yes/No</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">10. there is / there are + some / any</div>
+  <h2 class="c-enc">Ba dạng câu</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Dạng</th><th>Số ít / không đếm được</th><th>Số nhiều</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Khẳng định</td><td>There is a delivery charge.</td><td>There are some cafés near my office.</td></tr>
+      <tr><td class="k">Phủ định</td><td>There isn't any space for boxes.</td><td>There aren't any delivery charges within the EU.</td></tr>
+      <tr><td class="k">Câu hỏi</td><td>Is there a car park?</td><td>Are there any cafés near your office?</td></tr>
+    </tbody>
+  </table></div>
+  <div class="danger-list">
+    <div class="row"><span class="ic bad">✗</span><div>Không dùng <b>some</b> trong câu phủ định: <i>There aren't some charges</i> → <i>There aren't any charges</i>.</div></div>
+    <div class="row"><span class="ic key">?</span><div><i>boxes</i> đếm được → <i>there aren't</i>; <i>space</i> không đếm được → <i>there isn't</i>.</div></div>
+  </div>
+</section>
+
+<section class="extra-sec">
+  <div class="extra-badge">＋ NGOÀI LỀ · kiến thức bổ sung, không có trong buổi học</div>
+  <h2 class="c-key">Câu hay dùng: email đổi, trả hàng</h2>
+  <div class="ex">
+    <div class="ok"><span class="en">I'm writing about my order #1234, which arrived yesterday.</span><span class="vi">nêu mã đơn ngay câu đầu</span></div>
+    <div class="ok"><span class="en">Unfortunately, the item I received is damaged.</span><span class="vi">damaged: bị hỏng, móp</span></div>
+    <div class="ok"><span class="en">I ordered a size M, but I received a size L.</span></div>
+    <div class="ok"><span class="en">Could you please exchange it for the correct size?</span></div>
+    <div class="ok"><span class="en">If that's not possible, I would like a full refund.</span></div>
+    <div class="ok"><span class="en">I have attached a photo of the product.</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">11. Tự kiểm tra</div>
+  <h2 class="c-key">Lên hay xuống giọng?</h2>
+  <details class="q"><summary>“Where is the meeting room?”</summary><p>Xuống (Wh-question).</p></details>
+  <details class="q"><summary>“Could you please check this file?”</summary><p>Lên (nhờ vả lịch sự).</p></details>
+  <details class="q"><summary>“Would you like coffee or tea?”</summary><p>coffee lên, tea xuống.</p></details>
+  <details class="q"><summary>Trong “I'll send it soon”, nhấn vào từ nào?</summary><p>send và soon.</p></details>
+  <details class="q"><summary>There ___ any boxes left. / There ___ any space left.</summary><p>aren't / isn't</p></details>
+</section>
+
+<section>
+  <div class="tag">12. Bài tập về nhà</div>
+  <div class="hw"><b>1. Bài tập ngữ điệu</b> trong file.<br><b>2. Shadowing:</b> xem video ngắn giáo viên gửi và nói lại theo, bắt chước đúng chỗ lên, xuống giọng và nhấn.<br><b>3. Writing:</b> viết email phàn nàn về món hàng bạn nhận được (sai cỡ, sai màu, sai mẫu…) và đề nghị exchange, return hoặc refund.<br><b>4.</b> Nộp bài nói <i>A problem at work</i> nếu chưa nộp.</div>
+</section>
+
+</div>
+<footer>Tổng hợp từ bản ghi buổi học ngày 23/12/2026 · khoá A2 cho người đi làm.<br>Tên và thông tin cá nhân của học viên trong buổi học đã được lược bỏ.<br>Các mục có nhãn <b>＋ NGOÀI LỀ</b> là kiến thức bổ sung, không có trong buổi học.</footer>
+
+<!-- sdn:foot -->
+<nav class="sdn-nav" aria-label="Bài trước, bài sau" data-root="../../../" data-lesson-id="english/a2-cho-nguoi-di-lam/en-11.html"></nav>
+<script>document.write('<script src="../../../lessons/lessons.js?t=' + Date.now() + '"><\/script>')</script>
+<script src="../../../assets/app.js"></script>
+<!-- /sdn:foot -->
+</body>
+</html>
